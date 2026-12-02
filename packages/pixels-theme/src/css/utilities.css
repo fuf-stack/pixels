@@ -11,6 +11,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Scrollable rows that stay scrollable without a visible scrollbar, such as tab lists */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Transitions use the application’s default duration and easing. */
 @utility transition-background {
   transition-property: background-color;

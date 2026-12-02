@@ -7,7 +7,7 @@ Install this package as a direct dependency of the application that builds your 
 @import '@fuf-stack/pixels-theme/theme.css';
 ```
 
-The theme stylesheet defines the light and dark palettes and their Tailwind mappings. It imports `utilities.css` for interaction states, transitions, and striped backgrounds. The sources live in `src/css/theme.css` and `src/css/utilities.css`; the build copies both into `dist/`.
+The theme stylesheet defines the light and dark palettes and their Tailwind mappings. It imports `utilities.css` for interaction states, hidden scrollbars, transitions, and striped backgrounds. The sources live in `src/css/theme.css` and `src/css/utilities.css`; the build copies both into `dist/`.
 
 The optional `pixelsTwClassMergeConfig` plugin from `@fuf-stack/pixels-theme/vite` reads the application stylesheet, including this theme, to configure class merging for project tokens.
 
