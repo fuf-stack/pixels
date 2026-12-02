@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0-next.6](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.5...atelier-v1.0.0-next.6) (2026-12-02)
+
+
+### Features
+
+* **atelier:** add Login and UserMenu, rework Frame layout ([1cce300](https://github.com/fuf-stack/pixels/commit/1cce300113692c8957555fe9ab6714a47874fc46))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 2.0.0-next.4
+    * @fuf-stack/pixels bumped to 2.0.0-next.6
+    * @fuf-stack/uniform bumped to 2.0.0-next.7
+  * devDependencies
+    * @fuf-stack/megapixels bumped to 2.0.0-next.5
+
 ## [1.0.0-next.5](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.4...atelier-v1.0.0-next.5) (2026-11-27)
 
 

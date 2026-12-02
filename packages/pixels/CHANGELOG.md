@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.0-next.6](https://github.com/fuf-stack/pixels/compare/pixels-v2.0.0-next.5...pixels-v2.0.0-next.6) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 2.0.0-next.4
+
 ## [2.0.0-next.5](https://github.com/fuf-stack/pixels/compare/pixels-v2.0.0-next.4...pixels-v2.0.0-next.5) (2026-11-27)
 
 
