@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.0.0-next.7](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.6...uniform-v2.0.0-next.7) (2026-12-02)
+
+
+### Features
+
+* **uniform:** support email inputs and autofill hints on Input ([1f01421](https://github.com/fuf-stack/pixels/commit/1f01421664f7ddf5975cc4f0eb8f778138fca1fc))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 2.0.0-next.4
+    * @fuf-stack/pixels bumped to 2.0.0-next.6
+
 ## [2.0.0-next.6](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.5...uniform-v2.0.0-next.6) (2026-11-27)
 
 
