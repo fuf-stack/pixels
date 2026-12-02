@@ -21,7 +21,7 @@ export interface AtelierUser {
 }
 
 /**
- * Runtime auth snapshot passed into `AtelierFrame`.
+ * Runtime auth snapshot passed into `Frame`.
  */
 export interface AtelierAuthState {
   /** Optional error message used when `status === "error"`. */
@@ -88,7 +88,7 @@ export interface AtelierNavigationSection {
 }
 
 /**
- * Full navigation tree shown by `AtelierFrame`.
+ * Full navigation tree shown by `Frame`.
  */
 export type AtelierNavigation = AtelierNavigationSection[];
 
@@ -147,10 +147,14 @@ export interface AtelierResourceDefinition<TData = unknown> {
 export interface AtelierFrameSlots {
   /** Header-right action area content. */
   headerActions?: ReactNode;
+  /** Replaces the resource label beside the sidebar toggle */
+  headerContent?: ReactNode;
   /** Optional element rendered before the resource body. */
   pageChrome?: ReactNode;
   /** Sidebar footer content. */
   sidebarFooter?: ReactNode;
+  /** Replaces the default sidebar branding */
+  sidebarHeader?: ReactNode;
   /** User menu node shown in the top bar. */
   userMenu?: ReactNode;
 }

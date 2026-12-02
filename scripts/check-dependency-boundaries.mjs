@@ -29,6 +29,8 @@ const allowedRuntimeDependencies = {
   '@fuf-stack/atelier': new Set([
     '@fuf-stack/pixel-utils',
     '@fuf-stack/pixels',
+    '@fuf-stack/uniform',
+    '@fuf-stack/veto',
   ]),
   '@fuf-stack/megapixels': new Set([
     '@fuf-stack/pixel-motion',

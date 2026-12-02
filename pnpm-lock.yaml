@@ -224,7 +224,16 @@ importers:
       '@fuf-stack/pixels':
         specifier: workspace:*
         version: link:../pixels
+      '@fuf-stack/uniform':
+        specifier: workspace:*
+        version: link:../uniform
+      '@fuf-stack/veto':
+        specifier: workspace:*
+        version: link:../veto
     devDependencies:
+      '@fuf-stack/megapixels':
+        specifier: workspace:*
+        version: link:../megapixels
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0

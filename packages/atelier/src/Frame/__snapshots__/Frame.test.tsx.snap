@@ -1,0 +1,1984 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Story Snapshots > AdminView 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Projects
+            </span>
+          </button>
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Admin
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Profile
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <button
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="User menu"
+            class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            data-slot="trigger"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            <span
+              class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+              data-component="avatar"
+              data-slot="base"
+              tabindex="-1"
+            >
+              <div
+                aria-label="avatar"
+                class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+                data-slot="fallback"
+                role="img"
+              >
+                GH
+              </div>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+          <div
+            class="text-sm text-default-700"
+          >
+            Table renderer showing 
+            3
+             rows
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > Collapsed 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex w-20 px-3"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="sr-only"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="sr-only"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            aria-label="Dashboard"
+            class="flex min-h-10 w-full items-center gap-2 rounded-lg text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700 justify-center px-0"
+            title="Dashboard"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            >
+              D
+            </span>
+            <span
+              class="sr-only"
+            >
+              Dashboard
+            </span>
+          </button>
+          <button
+            aria-label="Projects"
+            class="flex min-h-10 w-full items-center gap-2 rounded-lg text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100 justify-center px-0"
+            title="Projects"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            >
+              P
+            </span>
+            <span
+              class="sr-only"
+            >
+              Projects
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="sr-only"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            aria-label="Profile"
+            class="flex min-h-10 w-full items-center gap-2 rounded-lg text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100 justify-center px-0"
+            title="Profile"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            >
+              P
+            </span>
+            <span
+              class="sr-only"
+            >
+              Profile
+            </span>
+          </button>
+          <button
+            aria-label="Help"
+            class="flex min-h-10 w-full items-center gap-2 rounded-lg text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100 justify-center px-0"
+            title="Help"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            >
+              H
+            </span>
+            <span
+              class="sr-only"
+            >
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="false"
+            aria-label="Expand sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <button
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="User menu"
+            class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            data-slot="trigger"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            <span
+              class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+              data-component="avatar"
+              data-slot="base"
+              tabindex="-1"
+            >
+              <div
+                aria-label="avatar"
+                class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+                data-slot="fallback"
+                role="img"
+              >
+                AL
+              </div>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+          <div
+            class="text-sm text-default-700"
+          >
+            Table renderer showing 
+            3
+             rows
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > CustomSlotsAndStyles 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 text-foreground h-screen min-h-0 rounded-none border-0 bg-gradient-to-br from-background to-primary-50/30"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r p-4 md:flex border-primary-200 bg-primary-50/40"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Projects
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Profile
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mt-auto border-t border-default-200 pt-4 text-xs text-default-600"
+      >
+        <div>
+          Tenant: 
+          <strong>
+            fuf-stack
+          </strong>
+        </div>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 px-4 md:px-6 bg-transparent"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <span
+            class="text-xs text-default-600"
+          >
+            Preview mode
+          </span>
+          <button
+            class="text-xs underline"
+            type="button"
+          >
+            Sign out
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+          <div
+            class="mb-2 rounded-md bg-default-100 p-2 text-xs text-default-600"
+          >
+            Custom page chrome slot
+          </div>
+          <div
+            class="text-sm text-default-700"
+          >
+            Table renderer showing 
+            3
+             rows
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > Default 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Projects
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Profile
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <button
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="User menu"
+            class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            data-slot="trigger"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            <span
+              class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+              data-component="avatar"
+              data-slot="base"
+              tabindex="-1"
+            >
+              <div
+                aria-label="avatar"
+                class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+                data-slot="fallback"
+                role="img"
+              >
+                AL
+              </div>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+          <div
+            class="text-sm text-default-700"
+          >
+            Table renderer showing 
+            3
+             rows
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > LoggedOut 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        />
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+          <div
+            class="text-sm text-default-700"
+          >
+            Table renderer showing 
+            3
+             rows
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > MobileLayout 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Projects
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Profile
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <button
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="User menu"
+            class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            data-slot="trigger"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            <span
+              class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+              data-component="avatar"
+              data-slot="base"
+              tabindex="-1"
+            >
+              <div
+                aria-label="avatar"
+                class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+                data-slot="fallback"
+                role="img"
+              >
+                AL
+              </div>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+          <div
+            class="text-sm text-default-700"
+          >
+            Table renderer showing 
+            3
+             rows
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > ResourceEmpty 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Projects
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Profile
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <button
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="User menu"
+            class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            data-slot="trigger"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            <span
+              class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+              data-component="avatar"
+              data-slot="base"
+              tabindex="-1"
+            >
+              <div
+                aria-label="avatar"
+                class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+                data-slot="fallback"
+                role="img"
+              >
+                AL
+              </div>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > ResourceError 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Projects
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Profile
+            </span>
+          </button>
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        >
+          <button
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="User menu"
+            class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            data-slot="trigger"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            <span
+              class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+              data-component="avatar"
+              data-slot="base"
+              tabindex="-1"
+            >
+              <div
+                aria-label="avatar"
+                class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+                data-slot="fallback"
+                role="img"
+              >
+                AL
+              </div>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`Story Snapshots > SessionLoading 1`] = `
+<div>
+  <section
+    class="flex w-full overflow-hidden border-default-200 bg-background text-foreground h-screen min-h-0 rounded-none border-0"
+    data-component="atelier-frame"
+    data-testid="atelier-frame"
+  >
+    <aside
+      aria-label="Sidebar"
+      class="hidden w-64 shrink-0 flex-col border-r border-default-200 bg-content1 p-4 md:flex"
+      data-testid="atelier-frame__sidebar"
+      id="«replaced-aria-id»"
+    >
+      <div
+        class="mb-8 flex min-h-8 items-center gap-3 px-1"
+      >
+        <span
+          aria-hidden="true"
+          class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground"
+        >
+          f
+        </span>
+        <span
+          class="text-sm font-semibold tracking-tight text-foreground"
+        >
+          fuf atelier
+        </span>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-workspace"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Workspace
+        </div>
+        <nav
+          aria-label="Workspace"
+          class="grid gap-1"
+        >
+          <button
+            aria-current="page"
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary bg-primary-50 font-medium text-primary-700"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Dashboard
+            </span>
+          </button>
+        </nav>
+      </div>
+      <div
+        class="mb-6"
+        data-testid="atelier-frame__section-settings"
+      >
+        <div
+          class="mb-2 px-3 text-xs font-medium text-default-500"
+        >
+          Settings
+        </div>
+        <nav
+          aria-label="Settings"
+          class="grid gap-1"
+        >
+          <button
+            class="flex min-h-10 w-full items-center justify-start gap-2 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary text-default-600 hover:bg-default-100"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="inline-flex"
+            />
+            <span>
+              Help
+            </span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <div
+      class="flex min-w-0 flex-1 flex-col"
+    >
+      <header
+        class="flex min-h-16 shrink-0 items-center gap-4 border-b border-default-200 bg-content1 px-4 md:px-6"
+      >
+        <div
+          class="flex min-w-0 items-center gap-3"
+        >
+          <button
+            class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-8 min-w-16 gap-2 rounded-small px-3 text-tiny [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default/40 text-default-700 data-[hover=true]:opacity-hover md:hidden"
+            data-component="button"
+            data-rac=""
+            data-react-aria-pressable="true"
+            id="react-aria-«replaced-aria-id»"
+            tabindex="0"
+            type="button"
+          >
+            Menu
+          </button>
+          <button
+            aria-controls="«replaced-aria-id»"
+            aria-expanded="true"
+            aria-label="Collapse sidebar"
+            class="hidden size-8 items-center justify-center rounded-md text-default-600 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-primary md:inline-flex"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="18"
+            >
+              <rect
+                height="16"
+                rx="2"
+                width="18"
+                x="3"
+                y="4"
+              />
+              <path
+                d="M9 4v16"
+              />
+            </svg>
+          </button>
+          <span
+            class="text-sm font-semibold tracking-tight text-foreground md:hidden"
+          >
+            fuf atelier
+          </span>
+          <span
+            class="hidden items-center gap-3 text-sm text-default-600 md:flex"
+          >
+            <span
+              aria-hidden="true"
+            >
+              /
+            </span>
+            Projects
+          </span>
+        </div>
+        <div
+          class="ml-auto flex items-center gap-3"
+        />
+      </header>
+      <div
+        class="flex min-h-0 flex-1 flex-col"
+      >
+        <main
+          class="min-w-0 flex-1 p-5 md:p-8"
+        >
+          <h1
+            class="mb-6 text-2xl font-semibold tracking-tight"
+          >
+            Projects
+          </h1>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+`;

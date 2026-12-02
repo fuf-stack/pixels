@@ -130,7 +130,7 @@ async function verifyWorkspaceTailwind() {
 
   // source discovery must reach package components and standalone recipe files
   for (const source of [
-    'atelier/src/AtelierFrame/AtelierFrame.tsx',
+    'atelier/src/Frame/Frame.tsx',
     'megapixels/src/DataTable/DataTable.tsx',
     'pixels/src/Button/Button.tsx',
     'pixels/src/Button/buttonVariants.ts',

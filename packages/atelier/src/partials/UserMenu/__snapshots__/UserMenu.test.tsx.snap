@@ -1,0 +1,201 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Story Snapshots > Default 1`] = `
+<div>
+  <div
+    class=" rounded-xl bg-background p-8 text-foreground"
+  >
+    <button
+      aria-controls="react-aria-«replaced-aria-id»"
+      aria-expanded="true"
+      aria-haspopup="true"
+      aria-label="User menu"
+      class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+      data-component="button"
+      data-hover="true"
+      data-hovered="true"
+      data-pressed="true"
+      data-rac=""
+      data-react-aria-pressable="true"
+      data-slot="trigger"
+      id="react-aria-«replaced-aria-id»"
+      tabindex="0"
+      type="button"
+    >
+      <span
+        class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+        data-component="avatar"
+        data-slot="base"
+        tabindex="-1"
+      >
+        <div
+          aria-label="avatar"
+          class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+          data-slot="fallback"
+          role="img"
+        >
+          AL
+        </div>
+      </span>
+    </button>
+  </div>
+  <span
+    data-focus-scope-start="true"
+    hidden=""
+  />
+  <div
+    data-component="menu"
+    style="position: absolute; z-index: 100000; max-height: 0px; left: 12px; top: 7px;"
+  >
+    <div
+      class="relative z-10 box-border flex w-full flex-col items-center justify-center rounded-large bg-content1 p-1 text-small subpixel-antialiased shadow-medium outline-none min-w-56 text-foreground"
+      style="opacity: 1; transform: none;"
+    >
+      <div
+        class="relative flex w-full flex-col gap-1 overflow-clip p-1"
+      >
+        <template />
+        <span
+          data-focus-scope-start="true"
+          hidden=""
+        />
+        <div
+          aria-labelledby="react-aria-«replaced-aria-id»"
+          class="flex w-full flex-col gap-0.5 outline-transparent outline-solid"
+          data-collection="react-aria-«replaced-aria-id»"
+          data-rac=""
+          id="react-aria-«replaced-aria-id»"
+          role="menu"
+          tabindex="0"
+        >
+          <section
+            aria-labelledby="react-aria-«replaced-aria-id»"
+            class="relative mb-0"
+            data-rac=""
+            role="group"
+          >
+            <header
+              class="block text-tiny text-foreground-500 leading-5 mb-1 border-b border-default-200 px-2 pt-1 pb-2"
+              id="react-aria-«replaced-aria-id»"
+              role="presentation"
+            >
+              <span
+                class="flex min-w-0 flex-col normal-case"
+              >
+                <span
+                  class="truncate text-sm font-semibold text-foreground"
+                >
+                  Ada Lovelace
+                </span>
+                <span
+                  class="truncate text-xs font-normal text-default-600"
+                >
+                  ada@atelier.example
+                </span>
+              </span>
+            </header>
+            <div
+              aria-labelledby="react-aria-«replaced-aria-id»"
+              class="group relative box-border flex h-full w-full cursor-pointer items-center justify-between gap-2 rounded-small px-2 py-1.5 subpixel-antialiased outline-transparent outline-solid data-[focus-visible]:z-10 data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-focus data-[focused]:bg-default data-[focused]:text-default-foreground data-[hovered]:bg-default data-[hovered]:text-default-foreground data-[hovered]:transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled"
+              data-collection="react-aria-«replaced-aria-id»"
+              data-key="theme"
+              data-rac=""
+              data-react-aria-pressable="true"
+              data-testid="theme"
+              id="react-aria-«replaced-aria-id»"
+              role="menuitem"
+              tabindex="-1"
+            >
+              <span
+                class="w-full flex-1 truncate text-small font-normal"
+                id="react-aria-«replaced-aria-id»"
+                slot="label"
+              >
+                Dark mode
+              </span>
+            </div>
+            <div
+              aria-labelledby="react-aria-«replaced-aria-id»"
+              class="group relative box-border flex h-full w-full cursor-pointer items-center justify-between gap-2 rounded-small px-2 py-1.5 subpixel-antialiased outline-transparent outline-solid data-[focus-visible]:z-10 data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-focus data-[focused]:bg-default data-[focused]:text-default-foreground data-[hovered]:bg-default data-[hovered]:text-default-foreground data-[hovered]:transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled"
+              data-collection="react-aria-«replaced-aria-id»"
+              data-key="sign-out"
+              data-rac=""
+              data-react-aria-pressable="true"
+              data-testid="sign_out"
+              id="react-aria-«replaced-aria-id»"
+              role="menuitem"
+              tabindex="-1"
+            >
+              <span
+                class="w-full flex-1 truncate text-small font-normal"
+                id="react-aria-«replaced-aria-id»"
+                slot="label"
+              >
+                Sign out
+              </span>
+            </div>
+          </section>
+        </div>
+        <span
+          data-focus-scope-end="true"
+          hidden=""
+        />
+      </div>
+      <div
+        style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+      >
+        <button
+          aria-label="Dismiss"
+          id="react-aria-«replaced-aria-id»"
+          style="width: 1px; height: 1px;"
+          tabindex="-1"
+        />
+      </div>
+    </div>
+  </div>
+  <span
+    data-focus-scope-end="true"
+    hidden=""
+  />
+</div>
+`;
+
+exports[`Story Snapshots > ThemeAndSignOut 1`] = `
+<div>
+  <div
+    class="dark rounded-xl bg-background p-8 text-foreground"
+  >
+    <button
+      aria-expanded="false"
+      aria-haspopup="true"
+      aria-label="User menu"
+      class="group tap-highlight-transparent group tap-highlight-transparent group relative box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus gap-2 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none data-[hover=true]:bg-default/40 z-auto subpixel-antialiased aria-expanded:!scale-[0.97] aria-expanded:!opacity-70 size-10 min-w-10 shrink-0 rounded-full border border-default-200 bg-content1 p-0 text-foreground data-[hover=true]:opacity-100"
+      data-component="button"
+      data-focus="true"
+      data-focused="true"
+      data-rac=""
+      data-react-aria-pressable="true"
+      data-slot="trigger"
+      id="react-aria-«replaced-aria-id»"
+      tabindex="0"
+      type="button"
+    >
+      <span
+        class="relative z-0 box-border flex items-center justify-center overflow-hidden align-middle outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus rounded-full text-tiny size-10 bg-primary-100 text-primary-800"
+        data-component="avatar"
+        data-slot="base"
+        tabindex="-1"
+      >
+        <div
+          aria-label="avatar"
+          class="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-sm font-semibold"
+          data-slot="fallback"
+          role="img"
+        >
+          AL
+        </div>
+      </span>
+    </button>
+  </div>
+</div>
+`;

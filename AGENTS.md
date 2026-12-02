@@ -19,7 +19,8 @@ cross-referenced documentation. Preserve the user's current review/commit flow.
 - Styling helpers: `pixel-utils` reads theme CSS at build time and has no runtime dependency on a published workspace package.
 - Components: `pixels` may depend on `pixel-utils` and `pixel-motion`.
 - Form components: `uniform` may depend on the foundations and `pixels`.
-- Applications: `atelier` may depend on `pixels` and `pixel-utils`;
+- Applications: `atelier` may depend on `pixels`, `pixel-utils`, `uniform`, and `veto`
+  for its application shell and validated forms;
   `megapixels` may depend on any published workspace package.
 - `packages/config/*` are private build tooling. Published runtime packages
   must not expose or depend on `@repo/*` packages at runtime.

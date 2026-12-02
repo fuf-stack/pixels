@@ -48,7 +48,7 @@ The current set contains **121 stories / 242 theme comparisons**.
 | [DatePicker](../packages/uniform/src/DatePicker/stories/)                                         | Disabled, Invalid, With Utc Time Zone, Open Calendar       |
 | [FieldArray](../packages/uniform/src/FieldArray/stories/)                                         | With Initial Value, Invalid, All Features                  |
 | [FieldCard](../packages/uniform/src/FieldCard/stories/)                                           | Default, Object Level Error                                |
-| [FieldReset](../packages/uniform/src/FieldReset/stories/) | Changed |
+| [FieldReset](../packages/uniform/src/FieldReset/stories/)                                         | Changed                                                    |
 | [Form](../packages/uniform/src/Form/stories/)                                                     | Default Layout                                             |
 | [Grid](../packages/uniform/src/Grid/stories/)                                                     | Responsive Columns, Narrow Columns                         |
 | [Input](../packages/uniform/src/Input/stories/)                                                   | With Label, Disabled, Invalid, Number, Password, All Sizes |
@@ -76,9 +76,11 @@ The current set contains **121 stories / 242 theme comparisons**.
 
 ## Atelier
 
-| Component                                                     | Captured stories                                                                    |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [AtelierFrame](../packages/atelier/src/AtelierFrame/stories/) | Default, Logged Out, Session Loading, Resource Empty, Resource Error, Mobile Layout |
+| Component                                                               | Captured stories                                                                               |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Frame](../packages/atelier/src/Frame/stories/)                         | Default, Logged Out, Session Loading, Collapsed, Resource Empty, Resource Error, Mobile Layout |
+| [Login](../packages/atelier/src/Login/stories/)                         | Centered, Split, Error                                                                         |
+| [partials/UserMenu](../packages/atelier/src/partials/UserMenu/stories/) | Default                                                                                        |
 
 ## APIs without a separate surface
 

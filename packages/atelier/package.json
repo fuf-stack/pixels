@@ -10,8 +10,10 @@
   "sideEffects": false,
   "exports": {
     ".": "./dist/index.mjs",
-    "./AtelierFrame": "./dist/AtelierFrame/index.mjs",
     "./core": "./dist/core/index.mjs",
+    "./Frame": "./dist/Frame/index.mjs",
+    "./Login": "./dist/Login/index.mjs",
+    "./partials/UserMenu": "./dist/partials/UserMenu/index.mjs",
     "./package.json": "./package.json"
   },
   "files": [
@@ -39,9 +41,12 @@
   },
   "dependencies": {
     "@fuf-stack/pixel-utils": "workspace:*",
-    "@fuf-stack/pixels": "workspace:*"
+    "@fuf-stack/pixels": "workspace:*",
+    "@fuf-stack/uniform": "workspace:*",
+    "@fuf-stack/veto": "workspace:*"
   },
   "devDependencies": {
+    "@fuf-stack/megapixels": "workspace:*",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",
