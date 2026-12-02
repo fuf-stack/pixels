@@ -31,7 +31,7 @@ export interface UseUniformFieldParams<
   /** Optional value transformation between form and display values */
   transform?: InputValueTransform<TDisplay>;
   /** Input type for special number handling */
-  type?: 'text' | 'number' | 'password';
+  type?: 'text' | 'email' | 'number' | 'password';
 }
 
 /** Values, interactions and metadata for one bound Uniform field */

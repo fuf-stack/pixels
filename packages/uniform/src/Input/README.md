@@ -1,6 +1,6 @@
 # Input
 
-Text, password and number input connected to a Uniform form.
+Text, email, password and number input connected to a Uniform form.
 
 ## Usage
 
@@ -18,6 +18,7 @@ import Input from '@fuf-stack/uniform/Input';
 - Edits update the display immediately and form state after 300 ms by default; blur flushes pending edits. Use `debounceDelay` to change the delay.
 - Accessible names use `ariaLabel`, the visible label, a nonblank placeholder, then the field name, in that order.
 - `type="number"` stores numeric values. Empty values stay visually empty; zero stays visible.
+- Autofill is off by default. Set `autoComplete`, for example `username` or `current-password`, on login fields so browsers and password managers can fill them.
 - `clearable` adds a clear action that cancels pending edits and restores input focus.
 
 ## Styling

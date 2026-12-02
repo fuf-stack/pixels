@@ -14,6 +14,23 @@ Set `hidePasswordToggle={true}` to keep a password input masked without a toggle
 Custom `endContent` appears alongside the toggle. Disabled inputs disable the
 toggle, and `clearable` password inputs offer separate clear and reveal buttons.
 
+## Credential autofill
+
+`Input` turns browser autofill off by default. On login forms, set `type="email"`
+and `autoComplete="username"` on the email field and
+`autoComplete="current-password"` on the password field so browsers and password
+managers can fill them:
+
+```tsx
+<Input autoComplete="username" label="Email" name="email" type="email" />
+<Input
+  autoComplete="current-password"
+  label="Password"
+  name="password"
+  type="password"
+/>
+```
+
 ## Sensitive debug values
 
 Password inputs are automatically redacted as `[REDACTED]` in Uniform's debug

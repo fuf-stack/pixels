@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import type { InputValueTransform } from '../hooks/useInputValueTransform';
 import type { ClassName } from './inputVariants';
 
@@ -11,6 +11,8 @@ export { default as inputVariants } from './inputVariants';
 export interface InputProps {
   /** Custom accessible name */
   ariaLabel?: string;
+  /** Sets the browser autofill hint, for example username or current-password (default: off) */
+  autoComplete?: InputHTMLAttributes<HTMLInputElement>['autoComplete'];
   /** CSS class name */
   className?: ClassName;
   /** Shows a clear button when the input has a value */
@@ -45,23 +47,24 @@ export interface InputProps {
   testId?: string;
   /** Conversion between display and form values */
   transform?: InputValueTransform<string>;
-  /** Input type */
-  type?: 'number' | 'password';
+  /** Switches the field to email, number or password entry; defaults to plain text */
+  type?: 'email' | 'number' | 'password';
 }
 
-/** Form input field for text, passwords or numbers */
+/** Form input field for text, email, passwords or numbers */
 const Input = ({
+  autoComplete = 'off',
   className = undefined,
   clearable = false,
   debounceDelay = 300,
   endContent = undefined,
-  startContent = undefined,
-  size = 'md',
-  type = undefined,
   hidePasswordToggle = false,
   name,
   onClear = undefined,
   placeholder = ' ',
+  size = 'md',
+  startContent = undefined,
+  type = undefined,
   ...uniformProps
 }: InputProps) => {
   const { field, formReset } = useUniformField({
@@ -84,6 +87,7 @@ const Input = ({
   return (
     <InputControl
       key={`${name}-${type}-${hidePasswordToggle}`}
+      autoComplete={autoComplete}
       className={className}
       clearable={clearable}
       endContent={endContent}

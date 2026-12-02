@@ -15,6 +15,7 @@ import InputWrapper from './InputWrapper';
 /** Presentation receives values and callbacks; it never registers a form field. */
 export interface InputControlProps extends Pick<
   InputProps,
+  | 'autoComplete'
   | 'className'
   | 'clearable'
   | 'endContent'

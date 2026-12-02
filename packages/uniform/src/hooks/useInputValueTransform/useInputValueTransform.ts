@@ -11,7 +11,7 @@ export interface UseInputValueTransformOptions<TDisplay = unknown> {
   /** Value transformation functions */
   transform?: InputValueTransform<TDisplay>;
   /** Input type for special number handling */
-  type?: 'text' | 'number' | 'password';
+  type?: 'text' | 'email' | 'number' | 'password';
 }
 
 export interface UseInputValueTransformReturn<TDisplay = unknown> {

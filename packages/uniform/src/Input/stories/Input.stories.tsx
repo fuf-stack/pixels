@@ -543,3 +543,17 @@ export const PasswordClearable: Story = {
     ).toBeVisible();
   },
 };
+
+export const CredentialAutofill: Story = {
+  args: {
+    autoComplete: 'username',
+    label: 'Email',
+    name: 'email',
+    type: 'email',
+  },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByTestId('email');
+    await expect(input).toHaveAttribute('type', 'email');
+    await expect(input).toHaveAttribute('autocomplete', 'username');
+  },
+};

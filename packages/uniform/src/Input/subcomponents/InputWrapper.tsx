@@ -12,6 +12,7 @@ import InputStepper from './InputStepper';
 
 type InputWrapperProps = Pick<
   InputControlProps,
+  | 'autoComplete'
   | 'field'
   | 'clearable'
   | 'endContent'
@@ -52,9 +53,14 @@ type InputWrapperProps = Pick<
  * @see https://react-aria.adobe.com/NumberField (Input and stepper composition)
  */
 const InputWrapper = ({
-  field,
+  autoComplete = 'off',
+  className,
   clearable = false,
   endContent,
+  field,
+  focused,
+  focusProps,
+  hasValue,
   hidePasswordToggle,
   inputRef,
   onClear,
@@ -64,10 +70,6 @@ const InputWrapper = ({
   placeholder,
   startContent,
   type,
-  className,
-  focused,
-  focusProps,
-  hasValue,
 }: InputWrapperProps) => {
   const { disabled, onChange: onValueChange, testId } = field;
 
@@ -108,7 +110,7 @@ const InputWrapper = ({
         <AriaInput
           {...controlProps}
           ref={inputRef}
-          autoComplete="off"
+          autoComplete={autoComplete}
           className={className.input}
           data-filled={hasValue || undefined}
           data-has-end-content={
