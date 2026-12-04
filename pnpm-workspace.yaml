@@ -81,5 +81,5 @@ overrides:
   # tv(..., { extend }) can merge classes inconsistently across packages and drop
   # variant classes (e.g. bordered/ghost/faded losing `border-medium` in snapshots).
   # Pinning both avoids that split runtime behavior.
-  tailwind-merge: 3.7.0
+  tailwind-merge: 3.7.1
   tailwind-variants: 3.2.2
