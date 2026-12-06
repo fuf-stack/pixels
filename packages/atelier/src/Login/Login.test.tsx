@@ -1,7 +1,7 @@
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test } from 'vitest';
 
 import storySnapshots from '@repo/storybook-config/story-snapshots';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 import Login from './Login';
 import * as stories from './stories/Login.stories';
@@ -11,129 +11,71 @@ describe('Story Snapshots', () => {
 });
 
 describe('Login', () => {
-  test('submits credentials without navigation and supports autofill', async () => {
-    const onSignIn = vi.fn();
-    render(<Login appName="Atelier" onSignIn={onSignIn} />);
-    const email = screen.getByLabelText('Email');
-    const password = screen.getByLabelText('Password');
-    expect(email).toHaveAttribute('autocomplete', 'username');
-    expect(password).toHaveAttribute('autocomplete', 'current-password');
-    fireEvent.change(email, { target: { value: 'ada@example.com' } });
-    fireEvent.change(password, { target: { value: 'secret' } });
-    fireEvent.submit(screen.getByTestId('sign_in'));
-    await waitFor(() => {
-      expect(onSignIn).toHaveBeenCalledWith({
-        password: 'secret',
-        username: 'ada@example.com',
-      });
-    });
+  test('frames any form passed as children', () => {
+    render(
+      <Login appName="Atelier" description="Use your access code.">
+        <form aria-label="Access code">
+          <input aria-label="Code" />
+        </form>
+      </Login>,
+    );
+
+    expect(screen.getByText('Atelier')).toBeVisible();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Welcome back' }),
+    ).toBeVisible();
+    expect(screen.getByText('Use your access code.')).toBeVisible();
+    expect(screen.getByRole('form', { name: 'Access code' })).toContainElement(
+      screen.getByLabelText('Code'),
+    );
   });
 
-  test('passes the password exactly as entered', async () => {
-    const onSignIn = vi.fn();
-    render(<Login appName="Atelier" onSignIn={onSignIn} />);
-    fireEvent.change(screen.getByLabelText('Email'), {
-      target: { value: 'ada@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText('Password'), {
-      target: { value: ' secret ' },
-    });
-    fireEvent.submit(screen.getByTestId('sign_in'));
-    await waitFor(() => {
-      expect(onSignIn).toHaveBeenCalledWith({
-        password: ' secret ',
-        username: 'ada@example.com',
-      });
-    });
+  test('shows the default description and no divider without providers', () => {
+    render(<Login appName="Atelier" />);
+
+    expect(screen.getByText('Sign in to your account.')).toBeVisible();
+    expect(screen.queryByText('Or')).not.toBeInTheDocument();
   });
 
-  test('prevents duplicate submissions while pending', () => {
-    const onSignIn = vi.fn();
-    render(<Login appName="Atelier" loading onSignIn={onSignIn} />);
-    expect(screen.getByLabelText('Email')).toBeDisabled();
-    expect(screen.getByLabelText('Password')).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Sign in' })).toBeDisabled();
-    fireEvent.submit(screen.getByTestId('sign_in'));
-    expect(onSignIn).not.toHaveBeenCalled();
+  test('separates providers from the form with the divider label', () => {
+    const { rerender } = render(
+      <Login
+        appName="Atelier"
+        providers={<button type="button">Use SSO</button>}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Use SSO' })).toBeVisible();
+    expect(screen.getByText('Or')).toBeVisible();
+
+    rerender(
+      <Login
+        appName="Atelier"
+        dividerLabel="Or use your login name"
+        providers={<button type="button">Use SSO</button>}
+      />,
+    );
+
+    expect(screen.getByText('Or use your login name')).toBeVisible();
   });
 
-  test('announces errors and accepts alternative sign-in and recovery content', () => {
+  test('accepts a custom title, aside and footer in the split layout', () => {
     render(
       <Login
         appName="Atelier"
-        errorMessage="Invalid credentials"
+        aside={<p>Team notes</p>}
         footer={<a href="/recover">Reset password</a>}
-        onSignIn={vi.fn()}
-        providers={<button type="button">Use SSO</button>}
+        title="Hello again"
         variant="split"
       />,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent('Invalid credentials');
-    expect(screen.getByRole('button', { name: 'Use SSO' })).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Hello again' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Team notes')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Reset password' }),
     ).toHaveAttribute('href', '/recover');
   });
-});
-
-test('rejects invalid credentials through Uniform validation', async () => {
-  const onSignIn = vi.fn();
-  render(<Login appName="Atelier" onSignIn={onSignIn} />);
-  fireEvent.change(screen.getByLabelText('Email'), {
-    target: { value: 'invalid-email' },
-  });
-  fireEvent.change(screen.getByLabelText('Password'), {
-    target: { value: 'secret' },
-  });
-  fireEvent.submit(screen.getByTestId('sign_in'));
-  await waitFor(() => {
-    expect(screen.getByText('Enter a valid email address')).toBeVisible();
-  });
-  expect(onSignIn).not.toHaveBeenCalled();
-});
-
-test('accepts a username that is not an email address', async () => {
-  const onSignIn = vi.fn();
-  render(
-    <Login
-      appName="Atelier"
-      onSignIn={onSignIn}
-      usernameLabel="Login name"
-      usernameType="text"
-    />,
-  );
-  const username = screen.getByLabelText('Login name');
-  expect(username).toHaveAttribute('type', 'text');
-  expect(username).toHaveAttribute('autocomplete', 'username');
-  fireEvent.change(username, { target: { value: 'ada' } });
-  fireEvent.change(screen.getByLabelText('Password'), {
-    target: { value: 'secret' },
-  });
-  fireEvent.submit(screen.getByTestId('sign_in'));
-  await waitFor(() => {
-    expect(onSignIn).toHaveBeenCalledWith({
-      password: 'secret',
-      username: 'ada',
-    });
-  });
-});
-
-test('asks for a missing username by its label', async () => {
-  const onSignIn = vi.fn();
-  render(
-    <Login
-      appName="Atelier"
-      onSignIn={onSignIn}
-      usernameLabel="Login name"
-      usernameType="text"
-    />,
-  );
-  fireEvent.change(screen.getByLabelText('Password'), {
-    target: { value: 'secret' },
-  });
-  fireEvent.submit(screen.getByTestId('sign_in'));
-  await waitFor(() => {
-    expect(screen.getByText('Enter your login name')).toBeVisible();
-  });
-  expect(onSignIn).not.toHaveBeenCalled();
 });

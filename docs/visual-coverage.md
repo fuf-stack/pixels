@@ -80,6 +80,7 @@ The current set contains **121 stories / 242 theme comparisons**.
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | [Frame](../packages/atelier/src/Frame/stories/)                         | Default, Logged Out, Session Loading, Collapsed, Resource Empty, Resource Error, Mobile Layout |
 | [Login](../packages/atelier/src/Login/stories/)                         | Centered, Split, Error                                                                         |
+| [LoginForm](../packages/atelier/src/LoginForm/stories/)                 | Default                                                                                        |
 | [partials/UserMenu](../packages/atelier/src/partials/UserMenu/stories/) | Default                                                                                        |
 
 ## APIs without a separate surface

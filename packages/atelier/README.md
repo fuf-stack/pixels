@@ -70,34 +70,53 @@ authorization and decides when to render its login or loading page.
 ## Login page
 
 ```tsx
-import { Login } from '@fuf-stack/atelier';
+import { Login, LoginForm } from '@fuf-stack/atelier';
 
 export function LoginPage() {
   return (
-    <Login
-      appName="My workspace"
-      variant="split"
-      onSignIn={({ password, username }) => {
-        // Forward the credentials to your auth integration
-      }}
-    />
+    <Login appName="My workspace" variant="split">
+      <LoginForm
+        onSignIn={({ password, username }) => {
+          // Forward the credentials to your auth integration
+        }}
+      />
+    </Login>
   );
 }
 ```
 
-`variant` is `centered` by default. `split` adds an introduction panel beside
-the form on wide screens, and `aside` replaces its text. Set `loading` while
-sign-in is pending and `errorMessage` when it fails. `providers` adds SSO
-buttons above the form, and `footer` adds content below it, such as a recovery
-link.
+`Login` is the page frame: the app name, `title`, `description` and the
+sign-in form passed as `children`. `variant` is `centered` by default.
+`split` adds an introduction panel beside the form on wide screens, and
+`aside` replaces its text. `providers` adds SSO buttons above the form,
+separated by a divider labelled `dividerLabel`, and `footer` adds content
+below it, such as a recovery link. Any form can go in `children`.
 
-The username is an email address by default. Set `usernameType="text"` to
-accept any username, such as a login name, and `usernameLabel` to name the
-field. The field is labelled “Email” or “Username”, and the default
-description and the validation messages use the label. The form validates the username and password with Veto and sets the
-autofill hints that browsers and password managers use. Atelier passes the
-credentials to `onSignIn` and stores nothing. It has no authentication backend.
-The component is also exported from `@fuf-stack/atelier/Login`.
+`LoginForm` is the ready-made username and password form. Set `loading`
+while sign-in is pending and `errorMessage` when it fails. The username is an
+email address by default. Set `usernameType="text"` to accept any username,
+such as a login name. Text-mode usernames and passwords are passed exactly as
+entered. The form validates the fields with Veto and sets the autofill hints
+that browsers and password managers use. It passes the credentials to
+`onSignIn` and stores nothing. Atelier has no authentication backend.
+
+All copy is set by plain props with English defaults, and Atelier does not build
+sentences from them. When you rename the username field, also set the messages
+and the page description that mention it:
+
+```tsx
+<Login appName="Acme" description="Sign in with your login name and password.">
+  <LoginForm
+    onSignIn={signIn}
+    usernameLabel="Login name"
+    usernameRequiredMessage="Enter your login name"
+    usernameType="text"
+  />
+</Login>
+```
+
+The components are also exported from `@fuf-stack/atelier/Login` and
+`@fuf-stack/atelier/LoginForm`.
 
 ## User menu and theme
 
