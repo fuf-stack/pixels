@@ -10,7 +10,7 @@ A component does not need a story named Default when a gallery or composition
 already shows its normal appearance. These are selected states, not a requirement
 to snapshot every possible prop combination.
 
-The current set contains **121 stories / 242 theme comparisons**.
+The current set contains **127 stories / 254 theme comparisons**.
 
 ## Pixels
 
