@@ -77,7 +77,7 @@ export function LoginPage() {
     <Login
       appName="My workspace"
       variant="split"
-      onSignIn={({ email, password }) => {
+      onSignIn={({ password, username }) => {
         // Forward the credentials to your auth integration
       }}
     />
@@ -91,7 +91,10 @@ sign-in is pending and `errorMessage` when it fails. `providers` adds SSO
 buttons above the form, and `footer` adds content below it, such as a recovery
 link.
 
-The form validates the email address and password with Veto and sets the
+The username is an email address by default. Set `usernameType="text"` to
+accept any username, such as a login name, and `usernameLabel` to name the
+field. The field is labelled “Email” or “Username”, and the default
+description and the validation messages use the label. The form validates the username and password with Veto and sets the
 autofill hints that browsers and password managers use. Atelier passes the
 credentials to `onSignIn` and stores nothing. It has no authentication backend.
 The component is also exported from `@fuf-stack/atelier/Login`.

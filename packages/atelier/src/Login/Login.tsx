@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { useId } from 'react';
+import { useId, useMemo } from 'react';
 
 import Button from '@fuf-stack/pixels/Button';
 import Form from '@fuf-stack/uniform/Form';
@@ -8,10 +8,10 @@ import Input from '@fuf-stack/uniform/Input';
 import { any, string, veto } from '@fuf-stack/veto';
 
 export interface LoginCredentials {
-  /** Supplies the submitted email address */
-  email: string;
   /** Supplies the submitted password */
   password: string;
+  /** Supplies the submitted username, an email address unless `usernameType` is `text` */
+  username: string;
 }
 
 export interface LoginProps {
@@ -21,7 +21,7 @@ export interface LoginProps {
   aside?: ReactNode;
   /** Adds classes to the outer layout */
   className?: string;
-  /** Shows supporting text below the heading */
+  /** Shows supporting text below the heading; defaults to a sentence naming the username field */
   description?: string;
   /** Shows an authentication error above the submit button */
   errorMessage?: string;
@@ -31,33 +31,34 @@ export interface LoginProps {
   loading?: boolean;
   /** Callback invoked with credentials when the valid login form is submitted */
   onSignIn: (credentials: LoginCredentials) => void;
-  /** Shows alternative sign-in actions above the email form */
+  /** Shows alternative sign-in actions above the username form */
   providers?: ReactNode;
   /** Labels the submit button; defaults to “Sign in” */
   submitLabel?: string;
   /** Sets the login heading; defaults to “Welcome back” */
   title?: string;
+  /** Labels the username field; defaults to “Email”, or “Username” when `usernameType` is `text` */
+  usernameLabel?: string;
+  /** Accepts any username with `text` instead of requiring an email address; defaults to `email` */
+  usernameType?: 'email' | 'text';
   /** Selects a centered form or split introduction layout; defaults to centered */
   variant?: 'centered' | 'split';
 }
 
-const credentialValidation = veto({
-  email: string().email('Enter a valid email address'),
-  // keep the password exactly as entered, string() would trim surrounding spaces
-  password: any().refine(
-    (value: unknown) => {
-      return typeof value === 'string' && value.length > 0;
-    },
-    { message: 'Enter your password' },
-  ),
-});
+// keep the password exactly as entered, string() would trim surrounding spaces
+const passwordValidation = any().refine(
+  (value: unknown) => {
+    return typeof value === 'string' && value.length > 0;
+  },
+  { message: 'Enter your password' },
+);
 
 /** A backend-independent login page with native credential autofill. */
 const Login = ({
   appName,
   aside = undefined,
   className = '',
-  description = 'Sign in with your email address and password.',
+  description = undefined,
   errorMessage = undefined,
   footer = undefined,
   loading = false,
@@ -65,9 +66,34 @@ const Login = ({
   providers = undefined,
   submitLabel = 'Sign in',
   title = 'Welcome back',
+  usernameLabel = undefined,
+  usernameType = 'email',
   variant = 'centered',
 }: LoginProps) => {
   const id = useId();
+
+  const isEmail = usernameType === 'email';
+  const label = usernameLabel ?? (isEmail ? 'Email' : 'Username');
+  const labelText = label.toLowerCase();
+  const intro =
+    description ??
+    (isEmail
+      ? 'Sign in with your email address and password.'
+      : `Sign in with your ${labelText} and password.`);
+
+  const validation = useMemo(() => {
+    return veto({
+      password: passwordValidation,
+      username: isEmail
+        ? string().email('Enter a valid email address')
+        : any().refine(
+            (value: unknown) => {
+              return typeof value === 'string' && value.trim().length > 0;
+            },
+            { message: `Enter your ${labelText}` },
+          ),
+    });
+  }, [isEmail, labelText]);
 
   // pass the credentials on, ignoring repeated submits while sign-in is pending
   const handleSignIn = (data: Record<string, unknown>) => {
@@ -75,8 +101,8 @@ const Login = ({
       return;
     }
     onSignIn({
-      email: String(data.email),
       password: String(data.password),
+      username: String(data.username),
     });
   };
 
@@ -116,13 +142,13 @@ const Login = ({
           >
             {title}
           </h1>
-          <p className="mt-2 text-sm text-default-600">{description}</p>
+          <p className="mt-2 text-sm text-default-600">{intro}</p>
           {providers ? (
             <div className="mt-8">
               {providers}
               <div className="my-6 flex items-center gap-3 text-xs text-default-500">
                 <span className="h-px flex-1 bg-default-200" />
-                Or continue with email
+                Or continue with {labelText}
                 <span className="h-px flex-1 bg-default-200" />
               </div>
             </div>
@@ -132,16 +158,16 @@ const Login = ({
             debug={{ disable: true }}
             name="Sign in"
             onSubmit={handleSignIn}
-            validation={credentialValidation}
+            validation={validation}
           >
             <Input
-              ariaLabel="Email"
+              ariaLabel={label}
               autoComplete="username"
               debounceDelay={0}
               disabled={loading}
-              label="Email"
-              name="email"
-              type="email"
+              label={label}
+              name="username"
+              type={isEmail ? 'email' : undefined}
             />
             <Input
               ariaLabel="Password"

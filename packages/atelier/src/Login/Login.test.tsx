@@ -23,8 +23,8 @@ describe('Login', () => {
     fireEvent.submit(screen.getByTestId('sign_in'));
     await waitFor(() => {
       expect(onSignIn).toHaveBeenCalledWith({
-        email: 'ada@example.com',
         password: 'secret',
+        username: 'ada@example.com',
       });
     });
   });
@@ -41,8 +41,8 @@ describe('Login', () => {
     fireEvent.submit(screen.getByTestId('sign_in'));
     await waitFor(() => {
       expect(onSignIn).toHaveBeenCalledWith({
-        email: 'ada@example.com',
         password: ' secret ',
+        username: 'ada@example.com',
       });
     });
   });
@@ -88,6 +88,52 @@ test('rejects invalid credentials through Uniform validation', async () => {
   fireEvent.submit(screen.getByTestId('sign_in'));
   await waitFor(() => {
     expect(screen.getByText('Enter a valid email address')).toBeVisible();
+  });
+  expect(onSignIn).not.toHaveBeenCalled();
+});
+
+test('accepts a username that is not an email address', async () => {
+  const onSignIn = vi.fn();
+  render(
+    <Login
+      appName="Atelier"
+      onSignIn={onSignIn}
+      usernameLabel="Login name"
+      usernameType="text"
+    />,
+  );
+  const username = screen.getByLabelText('Login name');
+  expect(username).toHaveAttribute('type', 'text');
+  expect(username).toHaveAttribute('autocomplete', 'username');
+  fireEvent.change(username, { target: { value: 'ada' } });
+  fireEvent.change(screen.getByLabelText('Password'), {
+    target: { value: 'secret' },
+  });
+  fireEvent.submit(screen.getByTestId('sign_in'));
+  await waitFor(() => {
+    expect(onSignIn).toHaveBeenCalledWith({
+      password: 'secret',
+      username: 'ada',
+    });
+  });
+});
+
+test('asks for a missing username by its label', async () => {
+  const onSignIn = vi.fn();
+  render(
+    <Login
+      appName="Atelier"
+      onSignIn={onSignIn}
+      usernameLabel="Login name"
+      usernameType="text"
+    />,
+  );
+  fireEvent.change(screen.getByLabelText('Password'), {
+    target: { value: 'secret' },
+  });
+  fireEvent.submit(screen.getByTestId('sign_in'));
+  await waitFor(() => {
+    expect(screen.getByText('Enter your login name')).toBeVisible();
   });
   expect(onSignIn).not.toHaveBeenCalled();
 });

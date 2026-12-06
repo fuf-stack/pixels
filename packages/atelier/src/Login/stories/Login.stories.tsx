@@ -29,6 +29,19 @@ export const Error: Story = {
     errorMessage: 'We could not sign you in. Check your email and password.',
   },
 };
+export const LoginName: Story = {
+  args: { usernameLabel: 'Login name', usernameType: 'text' },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(canvas.getByLabelText('Login name'), 'ada');
+    await userEvent.type(canvas.getByLabelText('Password'), 'demo-password');
+    await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }));
+    await expect(args.onSignIn).toHaveBeenCalledWith({
+      password: 'demo-password',
+      username: 'ada',
+    });
+  },
+};
 export const Loading: Story = { args: { loading: true } };
 export const SubmitCredentials: Story = {
   play: async ({ args, canvasElement }) => {
@@ -37,8 +50,8 @@ export const SubmitCredentials: Story = {
     await userEvent.type(canvas.getByLabelText('Password'), 'demo-password');
     await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }));
     await expect(args.onSignIn).toHaveBeenCalledWith({
-      email: 'ada@example.com',
       password: 'demo-password',
+      username: 'ada@example.com',
     });
   },
 };
