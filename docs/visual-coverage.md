@@ -10,7 +10,7 @@ A component does not need a story named Default when a gallery or composition
 already shows its normal appearance. These are selected states, not a requirement
 to snapshot every possible prop combination.
 
-The current set contains **121 stories / 242 theme comparisons**.
+The current set contains **127 stories / 254 theme comparisons**.
 
 ## Pixels
 
@@ -80,6 +80,7 @@ The current set contains **121 stories / 242 theme comparisons**.
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | [Frame](../packages/atelier/src/Frame/stories/)                         | Default, Logged Out, Session Loading, Collapsed, Resource Empty, Resource Error, Mobile Layout |
 | [Login](../packages/atelier/src/Login/stories/)                         | Centered, Split, Error                                                                         |
+| [LoginForm](../packages/atelier/src/LoginForm/stories/)                 | Default                                                                                        |
 | [partials/UserMenu](../packages/atelier/src/partials/UserMenu/stories/) | Default                                                                                        |
 
 ## APIs without a separate surface

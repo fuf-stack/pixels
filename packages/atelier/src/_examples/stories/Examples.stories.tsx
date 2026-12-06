@@ -15,6 +15,7 @@ import Tabs from '@fuf-stack/pixels/Tabs';
 
 import { Frame } from '../../Frame';
 import { Login } from '../../Login';
+import { LoginForm } from '../../LoginForm';
 
 const NavIcon = ({ path }: { path: string }) => {
   return (
@@ -485,11 +486,14 @@ const ExampleApp = ({
         <Login
           appName="Atelier"
           description="This is a demo, so any email address and password will let you in."
-          onSignIn={() => {
-            setSignedIn(true);
-          }}
           variant="split"
-        />
+        >
+          <LoginForm
+            onSignIn={() => {
+              setSignedIn(true);
+            }}
+          />
+        </Login>
       </div>
     );
   }
