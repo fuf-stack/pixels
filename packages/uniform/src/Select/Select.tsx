@@ -2,6 +2,7 @@ import type { TVClassName, TVProps } from '@fuf-stack/pixel-utils';
 import type { ReactNode } from 'react';
 import type { MultiValue, Props, SingleValue } from 'react-select';
 import type { InputValueTransform } from '../hooks/useInputValueTransform';
+import type { ReactSelectContentProps } from './SelectComponents';
 
 import { useState } from 'react';
 import ReactSelect from 'react-select';
@@ -18,6 +19,7 @@ import {
   DropdownIndicatorComponent,
   InputComponent,
   OptionComponent,
+  ValueContainerComponent,
 } from './SelectComponents';
 
 export const selectVariants = tv({
@@ -41,6 +43,7 @@ export const selectVariants = tv({
     downChevron: '',
     dropdownIndicator:
       'rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black',
+    endContent: 'flex shrink-0 items-center px-1',
     group: '',
     groupHeading: 'mb-1 ml-3 mt-2 text-sm text-foreground-500',
     indicatorsContainer: 'gap-1 p-1',
@@ -71,6 +74,7 @@ export const selectVariants = tv({
     placeholder: 'ml-1 py-0.5 pl-1 text-sm text-foreground-500',
     selectContainer: '',
     singleValue: 'ml-1! leading-7!',
+    startContent: 'flex shrink-0 items-center pl-2',
     valueContainer: 'gap-1 p-1',
   },
   variants: {
@@ -126,10 +130,11 @@ export interface SelectProps extends VariantProps {
   debugMenuOpen?: boolean;
   /** Set the select to disabled state. */
   disabled?: boolean;
+  /** Displays content at the end of the select control, before the clear and dropdown buttons */
+  endContent?: ReactNode;
   /** Filter Select Options */
   filterOption?:
-    | undefined
-    | ((option?: SelectOption, inputValue?: string) => boolean);
+    undefined | ((option?: SelectOption, inputValue?: string) => boolean);
   /** The value of the search input */
   inputValue?: string;
   /** Label that should be associated with the select. */
@@ -160,6 +165,8 @@ export interface SelectProps extends VariantProps {
    * For multi-select: pass an array of option objects
    */
   selectedOptionFallback?: SelectOption | SelectOption[];
+  /** Displays content at the start of the select control, before the selected value */
+  startContent?: ReactNode;
   /** HTML data-testid attribute used in e2e tests */
   testId?: string;
   /** Allows disentangled display and form values for a field. */
@@ -176,6 +183,7 @@ const Select = ({
   className = undefined,
   clearable = true,
   debugMenuOpen = false,
+  endContent = undefined,
   filterOption = undefined,
   inputValue = undefined,
   loading = false,
@@ -187,6 +195,7 @@ const Select = ({
   renderEmptyOptions = undefined,
   renderOptionLabel = undefined,
   selectedOptionFallback = undefined,
+  startContent = undefined,
   ...uniformFieldProps
 }: SelectProps) => {
   const {
@@ -478,6 +487,7 @@ const Select = ({
           Input: InputComponent,
           ...(readOnly ? { MultiValueRemove: hiddenComponent } : {}),
           Option: OptionComponent,
+          ValueContainer: ValueContainerComponent,
         }}
         // Does not affect the testId of the select, but is needed to pass it to sub-components
         data-testid={testId}
@@ -507,6 +517,13 @@ const Select = ({
         placeholder={placeholder}
         unstyled
         value={reactSelectValue}
+        // custom props rendered by ValueContainerComponent (via selectProps)
+        {...({
+          endContent,
+          endContentClassName: classNames.endContent,
+          startContent,
+          startContentClassName: classNames.startContent,
+        } satisfies ReactSelectContentProps)}
       />
       {invalid ? (
         <div {...getHelperWrapperProps()}>

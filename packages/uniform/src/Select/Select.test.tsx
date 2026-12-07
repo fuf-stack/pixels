@@ -280,3 +280,126 @@ describe('Select validation timing', () => {
     });
   });
 });
+
+describe('Select start and end content', () => {
+  const options = [
+    { label: 'Chocolate', value: 'chocolate' },
+    { label: 'Vanilla', value: 'vanilla' },
+  ];
+
+  it('renders start and end content around the value', () => {
+    render(
+      <Form onSubmit={() => {}} testId="form">
+        <Select
+          endContent={<span>end</span>}
+          label="Flavor"
+          name="flavor"
+          options={options}
+          startContent={<span>start</span>}
+        />
+      </Form>,
+    );
+
+    const start = screen.getByText('start').closest<HTMLElement>('[data-slot]');
+    const end = screen.getByText('end').closest<HTMLElement>('[data-slot]');
+    expect(start).toHaveAttribute('data-slot', 'startContent');
+    expect(end).toHaveAttribute('data-slot', 'endContent');
+    // content is rendered inside the select control
+    expect(screen.getByTestId('flavor_select')).toContainElement(start);
+    expect(screen.getByTestId('flavor_select')).toContainElement(end);
+  });
+
+  it('does not open the menu when an interactive end content element is used', () => {
+    let clicks = 0;
+    render(
+      <Form onSubmit={() => {}} testId="form">
+        <Select
+          endContent={
+            <button
+              onClick={() => {
+                clicks += 1;
+              }}
+              type="button"
+            >
+              action
+            </button>
+          }
+          label="Flavor"
+          name="flavor"
+          options={options}
+        />
+      </Form>,
+    );
+
+    const button = screen.getByRole('button', { name: 'action' });
+    fireEvent.mouseDown(button);
+    fireEvent.click(button);
+    fireEvent.keyDown(button, { key: ' ' });
+
+    expect(clicks).toBe(1);
+    expect(screen.queryByText('Chocolate')).not.toBeInTheDocument();
+  });
+
+  it('opens the menu when non-interactive end content is pressed', async () => {
+    render(
+      <Form onSubmit={() => {}} testId="form">
+        <Select
+          endContent={<span>unit</span>}
+          label="Flavor"
+          name="flavor"
+          options={options}
+        />
+      </Form>,
+    );
+
+    fireEvent.mouseDown(screen.getByText('unit'), { button: 0 });
+
+    await waitFor(() => {
+      expect(screen.getByText('Chocolate')).toBeInTheDocument();
+    });
+  });
+
+  it('opens the menu when non-interactive end content inside a focusable ancestor is pressed', async () => {
+    render(
+      // e.g. modal dialogs are focusable with tabindex -1
+      <div tabIndex={-1}>
+        <Form onSubmit={() => {}} testId="form">
+          <Select
+            endContent={<span>unit</span>}
+            label="Flavor"
+            name="flavor"
+            options={options}
+          />
+        </Form>
+      </div>,
+    );
+
+    fireEvent.mouseDown(screen.getByText('unit'), { button: 0 });
+
+    await waitFor(() => {
+      expect(screen.getByText('Chocolate')).toBeInTheDocument();
+    });
+  });
+
+  it('renders numeric zero as start and end content', () => {
+    render(
+      <Form onSubmit={() => {}} testId="form">
+        <Select
+          endContent={0}
+          label="Flavor"
+          name="flavor"
+          options={options}
+          startContent={0}
+        />
+      </Form>,
+    );
+
+    const select = screen.getByTestId('flavor_select');
+    expect(
+      select.querySelector('[data-slot="startContent"]'),
+    ).toHaveTextContent('0');
+    expect(select.querySelector('[data-slot="endContent"]')).toHaveTextContent(
+      '0',
+    );
+  });
+});
