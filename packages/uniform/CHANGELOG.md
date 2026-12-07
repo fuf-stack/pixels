@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.0.0-next.8](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.7...uniform-v2.0.0-next.8) (2026-12-07)
+
+
+### Features
+
+* **uniform:** add startContent and endContent to Select ([4928f79](https://github.com/fuf-stack/pixels/commit/4928f79f86f81f3480bb8630cbbac67c33552fb5))
+* **uniform:** add startContent and endContent to Select ([dee25e8](https://github.com/fuf-stack/pixels/commit/dee25e8b79f088d56cb7d450699e765446f69502))
+
+
+### Bug Fixes
+
+* **uniform:** limit Select content event shielding to the slot ([a9707f0](https://github.com/fuf-stack/pixels/commit/a9707f08a5b0b01af9d85b7f1e7379ff159c7f96))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 2.0.0-next.5
+    * @fuf-stack/pixels bumped to 2.0.0-next.7
+
 ## [2.0.0-next.7](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.6...uniform-v2.0.0-next.7) (2026-12-02)
 
 

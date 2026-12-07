@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.0.0-next.7](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.6...atelier-v1.0.0-next.7) (2026-12-07)
+
+
+### Features
+
+* **atelier:** accept usernames that are not email addresses in Login ([4e2a1a7](https://github.com/fuf-stack/pixels/commit/4e2a1a7edb80862af4a264e864778a00b205154f))
+* **atelier:** split Login into a page frame and LoginForm ([857cdde](https://github.com/fuf-stack/pixels/commit/857cdde8ca00dd14fc83660ea4ac661120688ccd))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 2.0.0-next.5
+    * @fuf-stack/pixels bumped to 2.0.0-next.7
+    * @fuf-stack/uniform bumped to 2.0.0-next.8
+  * devDependencies
+    * @fuf-stack/megapixels bumped to 2.0.0-next.6
+
 ## [1.0.0-next.6](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.5...atelier-v1.0.0-next.6) (2026-12-02)
 
 

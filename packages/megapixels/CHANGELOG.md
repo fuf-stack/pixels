@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.0.0-next.6](https://github.com/fuf-stack/pixels/compare/megapixels-v2.0.0-next.5...megapixels-v2.0.0-next.6) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @tanstack/react-virtual to v3.14.27 ([#2041](https://github.com/fuf-stack/pixels/issues/2041)) ([a691d79](https://github.com/fuf-stack/pixels/commit/a691d7903f44f564c55420ebd696647bfeb296f4))
+* **deps:** update dependency @tanstack/react-virtual to v3.14.28 ([#2045](https://github.com/fuf-stack/pixels/issues/2045)) ([13ce118](https://github.com/fuf-stack/pixels/commit/13ce11845ebd49630467a086f50ea6a1f21396ac))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 2.0.0-next.5
+    * @fuf-stack/pixels bumped to 2.0.0-next.7
+    * @fuf-stack/uniform bumped to 2.0.0-next.8
+
 ## [2.0.0-next.5](https://github.com/fuf-stack/pixels/compare/megapixels-v2.0.0-next.4...megapixels-v2.0.0-next.5) (2026-12-02)
 
 
