@@ -1,10 +1,14 @@
 import type { Story } from './Select.storySetup';
 
+import { FaIceCream, FaMugHot } from 'react-icons/fa6';
+
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Alert } from '@fuf-stack/pixels';
 import { StylingProvider } from '@fuf-stack/pixels/StylingProvider';
 
+import FieldReset from '../../FieldReset';
+import Select from '../Select';
 import {
   args,
   requiredValidation,
@@ -331,5 +335,82 @@ export const ConsumerFontSize: Story = {
     await expect(value).toHaveClass('text-body', 'text-danger');
     await expect(value).not.toHaveClass('text-small');
     await expect(getComputedStyle(value as Element).fontSize).toBe('18px');
+  },
+};
+
+export const StartAndEndContent: Story = {
+  tags: ['visual'],
+  parameters: {
+    visual: { target: '[data-component="select"]' },
+  },
+  args: {
+    ...args,
+    endContent: (
+      <FaMugHot aria-hidden className="text-default-500" data-testid="end" />
+    ),
+    label: 'Flavor',
+    startContent: (
+      <FaIceCream
+        aria-hidden
+        className="text-default-500"
+        data-testid="start"
+      />
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('start')).toBeVisible();
+    await expect(canvas.getByTestId('end')).toBeVisible();
+  },
+};
+
+export const WithFieldReset: Story = {
+  render: (storyArgs) => {
+    return (
+      <FieldReset<unknown> name="selectField" resetValue="vanilla">
+        {({ resetAction, transform }) => {
+          return (
+            <Select
+              {...storyArgs}
+              endContent={resetAction}
+              label="Flavor"
+              transform={transform}
+            />
+          );
+        }}
+      </FieldReset>
+    );
+  },
+  args,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement?.parentElement as HTMLElement);
+
+    // reset value is shown initially
+    await expect(canvas.getByText('Vanilla')).toBeVisible();
+
+    // change value
+    await userEvent.click(
+      body.getByTestId('selectfield_select_dropdown')
+        .parentElement as HTMLElement,
+      { delay: 100 },
+    );
+    await userEvent.click(
+      body.getByTestId('selectfield_select_option_chocolate')
+        .firstChild as HTMLElement,
+      { delay: 100 },
+    );
+    await expect(canvas.getByText('Chocolate')).toBeVisible();
+
+    // reset to original value, menu stays closed
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset to original: selectField' }),
+    );
+    await waitFor(() => {
+      expect(canvas.getByText('Vanilla')).toBeVisible();
+    });
+    await expect(
+      body.queryByTestId('selectfield_select_option_chocolate'),
+    ).not.toBeInTheDocument();
   },
 };

@@ -3,14 +3,40 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { fn } from 'storybook/test';
 
+import { Label } from '@fuf-stack/pixels/Label';
 import { number, object, refineObject, string, veto } from '@fuf-stack/veto';
 
 import Form from '../../Form';
 import Input from '../../Input';
+import Select from '../../Select';
 import SubmitButton from '../../SubmitButton';
 import FieldReset from '../FieldReset';
 
 export const onSubmit = fn(action('onSubmit'));
+
+const storageTierResetValue = 'standard';
+
+// mark the option matching the reset value as current
+const storageTierOptions = [
+  { label: 'Archive', value: 'archive' },
+  { label: 'Performance', value: 'performance' },
+  { label: 'Standard', value: 'standard' },
+].map(({ label, value }) => {
+  return {
+    label:
+      value === storageTierResetValue ? (
+        <span className="flex items-center gap-2">
+          {label}
+          <Label color="success" size="sm" variant="flat">
+            Current
+          </Label>
+        </span>
+      ) : (
+        label
+      ),
+    value,
+  };
+});
 
 interface FieldResetFormProps {
   /** Includes unchanged values */
@@ -28,7 +54,7 @@ export const FieldResetForm = ({
       object({
         cpuCount: requiredCpu ? number().min(1) : number().min(1).optional(),
         memory: number().min(1).optional(),
-        note: string().optional(),
+        storageTier: string().optional(),
       }),
     )({
       custom: (data, ctx) => {
@@ -95,18 +121,19 @@ export const FieldResetForm = ({
             );
           }}
         </FieldReset>
-        <FieldReset
+        <FieldReset<unknown>
           include={always ? 'always' : 'changed'}
-          name="note"
-          resetValue="Current settings"
+          name="storageTier"
+          resetValue={storageTierResetValue}
         >
           {({ transform, resetAction }) => {
             return (
-              <Input
-                debounceDelay={0}
+              <Select
+                clearable={false}
                 endContent={resetAction}
-                label="Note"
-                name="note"
+                label="Storage tier"
+                name="storageTier"
+                options={storageTierOptions}
                 transform={transform}
               />
             );

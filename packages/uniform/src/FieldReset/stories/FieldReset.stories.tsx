@@ -27,13 +27,11 @@ export const IncludeAlways: Story = {
     await expect(canvas.getByRole('textbox', { name: /Memory/ })).toHaveValue(
       '16',
     );
-    await expect(canvas.getByRole('textbox', { name: /Note/ })).toHaveValue(
-      'Current settings',
-    );
+    await expect(canvas.getByText('Standard')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith(
-        { cpuCount: 4, memory: 16, note: 'Current settings' },
+        { cpuCount: 4, memory: 16, storageTier: 'standard' },
         expect.anything(),
       );
     });

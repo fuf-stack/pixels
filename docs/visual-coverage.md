@@ -42,28 +42,28 @@ The current set contains **127 stories / 254 theme comparisons**.
 
 ## Uniform
 
-| Component                                                                                         | Captured stories                                           |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [Checkboxes](../packages/uniform/src/Checkboxes/stories/)                                         | With Initial Value, Disabled Option, Invalid               |
-| [DatePicker](../packages/uniform/src/DatePicker/stories/)                                         | Disabled, Invalid, With Utc Time Zone, Open Calendar       |
-| [FieldArray](../packages/uniform/src/FieldArray/stories/)                                         | With Initial Value, Invalid, All Features                  |
-| [FieldCard](../packages/uniform/src/FieldCard/stories/)                                           | Default, Object Level Error                                |
-| [FieldReset](../packages/uniform/src/FieldReset/stories/)                                         | Changed                                                    |
-| [Form](../packages/uniform/src/Form/stories/)                                                     | Default Layout                                             |
-| [Grid](../packages/uniform/src/Grid/stories/)                                                     | Responsive Columns, Narrow Columns                         |
-| [Input](../packages/uniform/src/Input/stories/)                                                   | With Label, Disabled, Invalid, Number, Password, All Sizes |
-| [RadioBoxes](../packages/uniform/src/RadioBoxes/stories/)                                         | With Initial Value, Invalid, With Icons                    |
-| [RadioTabs](../packages/uniform/src/RadioTabs/stories/)                                           | With Content, Disabled Option, All Variants                |
-| [Radios](../packages/uniform/src/Radios/stories/)                                                 | With Initial Value, Disabled Option, Invalid               |
-| [Select](../packages/uniform/src/Select/stories/)                                                 | Open Menu, Multi Select Initial Value, Invalid, Disabled   |
-| [Slider](../packages/uniform/src/Slider/stories/)                                                 | Disabled, Invalid, With Steps                              |
-| [SubmitButton](../packages/uniform/src/SubmitButton/stories/)                                     | Default, Icon Only                                         |
-| [Switch](../packages/uniform/src/Switch/stories/)                                                 | With Initial Value, Disabled, All Sizes                    |
-| [SwitchBox](../packages/uniform/src/SwitchBox/stories/)                                           | With Initial Value, Disabled, Invalid                      |
-| [TextArea](../packages/uniform/src/TextArea/stories/)                                             | With Initial Value, Invalid, Disabled                      |
-| [Time](../packages/uniform/src/Time/stories/)                                                     | Disabled, Invalid, With Utc Time Zone                      |
-| [partials/FieldCopyTestIdButton](../packages/uniform/src/partials/FieldCopyTestIdButton/stories/) | Default                                                    |
-| [partials/FieldValidationError](../packages/uniform/src/partials/FieldValidationError/stories/)   | Multiple Errors                                            |
+| Component                                                                                         | Captured stories                                                                |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [Checkboxes](../packages/uniform/src/Checkboxes/stories/)                                         | With Initial Value, Disabled Option, Invalid                                    |
+| [DatePicker](../packages/uniform/src/DatePicker/stories/)                                         | Disabled, Invalid, With Utc Time Zone, Open Calendar                            |
+| [FieldArray](../packages/uniform/src/FieldArray/stories/)                                         | With Initial Value, Invalid, All Features                                       |
+| [FieldCard](../packages/uniform/src/FieldCard/stories/)                                           | Default, Object Level Error                                                     |
+| [FieldReset](../packages/uniform/src/FieldReset/stories/)                                         | Changed                                                                         |
+| [Form](../packages/uniform/src/Form/stories/)                                                     | Default Layout                                                                  |
+| [Grid](../packages/uniform/src/Grid/stories/)                                                     | Responsive Columns, Narrow Columns                                              |
+| [Input](../packages/uniform/src/Input/stories/)                                                   | With Label, Disabled, Invalid, Number, Password, All Sizes                      |
+| [RadioBoxes](../packages/uniform/src/RadioBoxes/stories/)                                         | With Initial Value, Invalid, With Icons                                         |
+| [RadioTabs](../packages/uniform/src/RadioTabs/stories/)                                           | With Content, Disabled Option, All Variants                                     |
+| [Radios](../packages/uniform/src/Radios/stories/)                                                 | With Initial Value, Disabled Option, Invalid                                    |
+| [Select](../packages/uniform/src/Select/stories/)                                                 | Open Menu, Multi Select Initial Value, Invalid, Disabled, Start And End Content |
+| [Slider](../packages/uniform/src/Slider/stories/)                                                 | Disabled, Invalid, With Steps                                                   |
+| [SubmitButton](../packages/uniform/src/SubmitButton/stories/)                                     | Default, Icon Only                                                              |
+| [Switch](../packages/uniform/src/Switch/stories/)                                                 | With Initial Value, Disabled, All Sizes                                         |
+| [SwitchBox](../packages/uniform/src/SwitchBox/stories/)                                           | With Initial Value, Disabled, Invalid                                           |
+| [TextArea](../packages/uniform/src/TextArea/stories/)                                             | With Initial Value, Invalid, Disabled                                           |
+| [Time](../packages/uniform/src/Time/stories/)                                                     | Disabled, Invalid, With Utc Time Zone                                           |
+| [partials/FieldCopyTestIdButton](../packages/uniform/src/partials/FieldCopyTestIdButton/stories/) | Default                                                                         |
+| [partials/FieldValidationError](../packages/uniform/src/partials/FieldValidationError/stories/)   | Multiple Errors                                                                 |
 
 ## Megapixels
 

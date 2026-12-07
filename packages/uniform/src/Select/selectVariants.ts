@@ -31,6 +31,7 @@ export const selectVariants = tv({
     downChevron: '',
     dropdownIndicator:
       'rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black',
+    endContent: 'flex shrink-0 items-center px-1',
     group: '',
     groupHeading: 'mt-2 mb-1 ml-3 text-sm text-foreground-500',
     indicatorSeparator: 'bg-default-300',
@@ -62,6 +63,7 @@ export const selectVariants = tv({
     selectContainer: '',
     selectedValue: 'w-full truncate text-start text-small font-normal',
     singleValue: 'ml-1! leading-7!',
+    startContent: 'flex shrink-0 items-center pl-2',
     valueContainer: 'gap-1 p-1',
   },
   variants: {

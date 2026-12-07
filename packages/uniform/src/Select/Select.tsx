@@ -37,6 +37,8 @@ export interface SelectProps {
   description?: ReactNode;
   /** Disables the field */
   disabled?: boolean;
+  /** Displays content at the end of the select control, before the clear and dropdown buttons */
+  endContent?: ReactNode;
   /** Filter Select Options */
   filterOption?:
     undefined | ((option?: SelectOption, inputValue?: string) => boolean);
@@ -70,6 +72,8 @@ export interface SelectProps {
    * For multi-select: pass an array of option objects
    */
   selectedOptionFallback?: SelectOption | SelectOption[];
+  /** Displays content at the start of the select control, before the selected value */
+  startContent?: ReactNode;
   /** HTML data-testid attribute for e2e tests */
   testId?: string;
   /** Allows disentangled display and form values for a field. */
@@ -81,6 +85,7 @@ const Select = ({
   className = undefined,
   clearable = true,
   debugMenuOpen = false,
+  endContent = undefined,
   filterOption = undefined,
   inputValue = undefined,
   loading = false,
@@ -92,6 +97,7 @@ const Select = ({
   renderEmptyOptions = undefined,
   renderOptionLabel = undefined,
   selectedOptionFallback = undefined,
+  startContent = undefined,
   ...uniformFieldProps
 }: SelectProps) => {
   const { getFieldState } = useFormContext();
@@ -110,6 +116,7 @@ const Select = ({
       className={className}
       clearable={clearable}
       debugMenuOpen={debugMenuOpen}
+      endContent={endContent}
       field={field}
       filterOption={filterOption}
       getIsTouched={getIsTouched}
@@ -122,6 +129,7 @@ const Select = ({
       renderEmptyOptions={renderEmptyOptions}
       renderOptionLabel={renderOptionLabel}
       selectedOptionFallback={selectedOptionFallback}
+      startContent={startContent}
     />
   );
 };

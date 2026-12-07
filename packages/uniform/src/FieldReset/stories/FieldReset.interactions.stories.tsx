@@ -74,3 +74,48 @@ export const Reset: Story = {
     });
   },
 };
+
+export const ResetSelect: Story = {
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+    const body = within(canvasElement?.parentElement as HTMLElement);
+
+    // reset value is shown initially, reset action is hidden
+    await expect(canvas.getByText('Standard')).toBeVisible();
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to original: storageTier' }),
+    ).not.toBeInTheDocument();
+
+    // change value
+    await userEvent.click(
+      body.getByTestId('storagetier_select_dropdown')
+        .parentElement as HTMLElement,
+      { delay: 100 },
+    );
+    await userEvent.click(
+      body.getByTestId('storagetier_select_option_performance')
+        .firstChild as HTMLElement,
+      { delay: 100 },
+    );
+    await expect(canvas.getByText('Performance')).toBeVisible();
+
+    // changed value is submitted
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await expect(onSubmit).toHaveBeenCalledWith(
+      { storageTier: 'performance' },
+      expect.anything(),
+    );
+
+    // reset to original value, menu stays closed
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset to original: storageTier' }),
+    );
+    await waitFor(() => {
+      expect(canvas.getByText('Standard')).toBeVisible();
+    });
+    await expect(
+      body.queryByTestId('storagetier_select_option_performance'),
+    ).not.toBeInTheDocument();
+  },
+};

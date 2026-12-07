@@ -343,47 +343,128 @@ exports[`Story Snapshots > Changed 1`] = `
             data-slot="base"
           >
             <div
-              class="group relative flex w-full flex-col is-filled"
-              data-component="input"
-              data-filled="true"
-              data-rac=""
+              class="group flex w-full flex-col leading-normal"
+              data-component="select"
               data-slot="base"
+              data-testid="storagetier_wrapper"
             >
               <label
-                class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+                class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger pointer-events-auto inline-flex"
                 data-slot="label"
                 for="uniform-«replaced-aria-id»"
                 id="uniform-«replaced-aria-id»-label"
               >
-                Note
+                Storage tier
               </label>
               <div
-                class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
-                data-rac=""
-                data-slot="input-wrapper"
-                role="presentation"
+                class="css-b62m3t-container"
               >
+                <span
+                  class="css-1f43avz-a11yText-A11yText"
+                  id="react-select-uniform-«replaced-aria-id»-live-region"
+                />
+                <span
+                  aria-atomic="false"
+                  aria-live="polite"
+                  aria-relevant="additions text"
+                  class="css-1f43avz-a11yText-A11yText"
+                  role="log"
+                />
                 <div
-                  class="inline-flex h-full w-full items-center gap-0"
-                  data-slot="inner-wrapper"
+                  data-testid="storagetier_select"
                 >
-                  <input
-                    aria-labelledby="uniform-«replaced-aria-id»-label"
-                    autocomplete="off"
-                    class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
-                    data-filled="true"
-                    data-has-end-content="true"
-                    data-rac=""
-                    data-slot="input"
-                    data-testid="note"
-                    id="uniform-«replaced-aria-id»"
-                    name="note"
-                    placeholder=" "
-                    tabindex="0"
-                    type="text"
-                    value="Current settings"
-                  />
+                  <div
+                    class="min-h-10 rounded-lg border-2 border-default-200 bg-content1 transition-background duration-150! group-data-[invalid=true]:border-danger hover:border-default-400 group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none css-cp01gg-control"
+                  >
+                    <div
+                      class="gap-1 p-1 css-14oxtc6"
+                    >
+                      <div
+                        class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
+                      >
+                        <span
+                          class="flex items-center gap-2"
+                        >
+                          Standard
+                          <div
+                            class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
+                            data-component="label"
+                            data-slot="base"
+                          >
+                            <span
+                              class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
+                              data-slot="content"
+                            >
+                              Current
+                            </span>
+                          </div>
+                        </span>
+                      </div>
+                      <div
+                        class="py-0.5 pl-1 css-n9qnu9"
+                        data-value=""
+                      >
+                        <input
+                          aria-activedescendant=""
+                          aria-autocomplete="list"
+                          aria-errormessage=""
+                          aria-expanded="false"
+                          aria-haspopup="true"
+                          aria-labelledby="uniform-«replaced-aria-id»-label"
+                          autocapitalize="none"
+                          autocomplete="off"
+                          autocorrect="off"
+                          class=""
+                          data-testid="storagetier"
+                          id="uniform-«replaced-aria-id»"
+                          role="combobox"
+                          spellcheck="false"
+                          style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                          tabindex="0"
+                          type="text"
+                          value=""
+                        />
+                      </div>
+                    </div>
+                    <div
+                      class="flex shrink-0 items-center px-1"
+                      data-slot="endContent"
+                    />
+                    <div
+                      class="gap-1 p-1 css-1wy0on6"
+                    >
+                      <span
+                        class="bg-default-300 css-j4w2j1-indicatorSeparator"
+                      />
+                      <div
+                        data-testid="storagetier_select_dropdown"
+                      >
+                        <div
+                          aria-hidden="true"
+                          class="rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black css-g56vrd-indicatorContainer"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="css-tj5bde-Svg"
+                            focusable="false"
+                            height="20"
+                            viewBox="0 0 20 20"
+                            width="20"
+                          >
+                            <path
+                              d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
+                <input
+                  name="storageTier"
+                  type="hidden"
+                  value="standard"
+                />
               </div>
             </div>
             <span
@@ -709,47 +790,128 @@ exports[`Story Snapshots > Default 1`] = `
           data-slot="base"
         >
           <div
-            class="group relative flex w-full flex-col is-filled"
-            data-component="input"
-            data-filled="true"
-            data-rac=""
+            class="group flex w-full flex-col leading-normal"
+            data-component="select"
             data-slot="base"
+            data-testid="storagetier_wrapper"
           >
             <label
-              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger pointer-events-auto inline-flex"
               data-slot="label"
               for="uniform-«replaced-aria-id»"
               id="uniform-«replaced-aria-id»-label"
             >
-              Note
+              Storage tier
             </label>
             <div
-              class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
-              data-rac=""
-              data-slot="input-wrapper"
-              role="presentation"
+              class="css-b62m3t-container"
             >
+              <span
+                class="css-1f43avz-a11yText-A11yText"
+                id="react-select-uniform-«replaced-aria-id»-live-region"
+              />
+              <span
+                aria-atomic="false"
+                aria-live="polite"
+                aria-relevant="additions text"
+                class="css-1f43avz-a11yText-A11yText"
+                role="log"
+              />
               <div
-                class="inline-flex h-full w-full items-center gap-0"
-                data-slot="inner-wrapper"
+                data-testid="storagetier_select"
               >
-                <input
-                  aria-labelledby="uniform-«replaced-aria-id»-label"
-                  autocomplete="off"
-                  class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
-                  data-filled="true"
-                  data-has-end-content="true"
-                  data-rac=""
-                  data-slot="input"
-                  data-testid="note"
-                  id="uniform-«replaced-aria-id»"
-                  name="note"
-                  placeholder=" "
-                  tabindex="0"
-                  type="text"
-                  value="Current settings"
-                />
+                <div
+                  class="min-h-10 rounded-lg border-2 border-default-200 bg-content1 transition-background duration-150! group-data-[invalid=true]:border-danger hover:border-default-400 group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none css-cp01gg-control"
+                >
+                  <div
+                    class="gap-1 p-1 css-14oxtc6"
+                  >
+                    <div
+                      class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
+                    >
+                      <span
+                        class="flex items-center gap-2"
+                      >
+                        Standard
+                        <div
+                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
+                          data-component="label"
+                          data-slot="base"
+                        >
+                          <span
+                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
+                            data-slot="content"
+                          >
+                            Current
+                          </span>
+                        </div>
+                      </span>
+                    </div>
+                    <div
+                      class="py-0.5 pl-1 css-n9qnu9"
+                      data-value=""
+                    >
+                      <input
+                        aria-activedescendant=""
+                        aria-autocomplete="list"
+                        aria-errormessage=""
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-labelledby="uniform-«replaced-aria-id»-label"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        autocorrect="off"
+                        class=""
+                        data-testid="storagetier"
+                        id="uniform-«replaced-aria-id»"
+                        role="combobox"
+                        spellcheck="false"
+                        style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                        tabindex="0"
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="flex shrink-0 items-center px-1"
+                    data-slot="endContent"
+                  />
+                  <div
+                    class="gap-1 p-1 css-1wy0on6"
+                  >
+                    <span
+                      class="bg-default-300 css-j4w2j1-indicatorSeparator"
+                    />
+                    <div
+                      data-testid="storagetier_select_dropdown"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black css-g56vrd-indicatorContainer"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="css-tj5bde-Svg"
+                          focusable="false"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          width="20"
+                        >
+                          <path
+                            d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
+              <input
+                name="storageTier"
+                type="hidden"
+                value="standard"
+              />
             </div>
           </div>
           <span
@@ -1070,47 +1232,128 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
           data-slot="base"
         >
           <div
-            class="group relative flex w-full flex-col is-filled"
-            data-component="input"
-            data-filled="true"
-            data-rac=""
+            class="group flex w-full flex-col leading-normal"
+            data-component="select"
             data-slot="base"
+            data-testid="storagetier_wrapper"
           >
             <label
-              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger pointer-events-auto inline-flex"
               data-slot="label"
               for="uniform-«replaced-aria-id»"
               id="uniform-«replaced-aria-id»-label"
             >
-              Note
+              Storage tier
             </label>
             <div
-              class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
-              data-rac=""
-              data-slot="input-wrapper"
-              role="presentation"
+              class="css-b62m3t-container"
             >
+              <span
+                class="css-1f43avz-a11yText-A11yText"
+                id="react-select-uniform-«replaced-aria-id»-live-region"
+              />
+              <span
+                aria-atomic="false"
+                aria-live="polite"
+                aria-relevant="additions text"
+                class="css-1f43avz-a11yText-A11yText"
+                role="log"
+              />
               <div
-                class="inline-flex h-full w-full items-center gap-0"
-                data-slot="inner-wrapper"
+                data-testid="storagetier_select"
               >
-                <input
-                  aria-labelledby="uniform-«replaced-aria-id»-label"
-                  autocomplete="off"
-                  class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
-                  data-filled="true"
-                  data-has-end-content="true"
-                  data-rac=""
-                  data-slot="input"
-                  data-testid="note"
-                  id="uniform-«replaced-aria-id»"
-                  name="note"
-                  placeholder=" "
-                  tabindex="0"
-                  type="text"
-                  value="Current settings"
-                />
+                <div
+                  class="min-h-10 rounded-lg border-2 border-default-200 bg-content1 transition-background duration-150! group-data-[invalid=true]:border-danger hover:border-default-400 group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none css-cp01gg-control"
+                >
+                  <div
+                    class="gap-1 p-1 css-14oxtc6"
+                  >
+                    <div
+                      class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
+                    >
+                      <span
+                        class="flex items-center gap-2"
+                      >
+                        Standard
+                        <div
+                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
+                          data-component="label"
+                          data-slot="base"
+                        >
+                          <span
+                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
+                            data-slot="content"
+                          >
+                            Current
+                          </span>
+                        </div>
+                      </span>
+                    </div>
+                    <div
+                      class="py-0.5 pl-1 css-n9qnu9"
+                      data-value=""
+                    >
+                      <input
+                        aria-activedescendant=""
+                        aria-autocomplete="list"
+                        aria-errormessage=""
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-labelledby="uniform-«replaced-aria-id»-label"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        autocorrect="off"
+                        class=""
+                        data-testid="storagetier"
+                        id="uniform-«replaced-aria-id»"
+                        role="combobox"
+                        spellcheck="false"
+                        style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                        tabindex="0"
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="flex shrink-0 items-center px-1"
+                    data-slot="endContent"
+                  />
+                  <div
+                    class="gap-1 p-1 css-1wy0on6"
+                  >
+                    <span
+                      class="bg-default-300 css-j4w2j1-indicatorSeparator"
+                    />
+                    <div
+                      data-testid="storagetier_select_dropdown"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black css-g56vrd-indicatorContainer"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="css-tj5bde-Svg"
+                          focusable="false"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          width="20"
+                        >
+                          <path
+                            d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
+              <input
+                name="storageTier"
+                type="hidden"
+                value="standard"
+              />
             </div>
           </div>
           <span
@@ -1441,47 +1684,128 @@ exports[`Story Snapshots > Reset 1`] = `
           data-slot="base"
         >
           <div
-            class="group relative flex w-full flex-col is-filled"
-            data-component="input"
-            data-filled="true"
-            data-rac=""
+            class="group flex w-full flex-col leading-normal"
+            data-component="select"
             data-slot="base"
+            data-testid="storagetier_wrapper"
           >
             <label
-              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger pointer-events-auto inline-flex"
               data-slot="label"
               for="uniform-«replaced-aria-id»"
               id="uniform-«replaced-aria-id»-label"
             >
-              Note
+              Storage tier
             </label>
             <div
-              class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
-              data-rac=""
-              data-slot="input-wrapper"
-              role="presentation"
+              class="css-b62m3t-container"
             >
+              <span
+                class="css-1f43avz-a11yText-A11yText"
+                id="react-select-uniform-«replaced-aria-id»-live-region"
+              />
+              <span
+                aria-atomic="false"
+                aria-live="polite"
+                aria-relevant="additions text"
+                class="css-1f43avz-a11yText-A11yText"
+                role="log"
+              />
               <div
-                class="inline-flex h-full w-full items-center gap-0"
-                data-slot="inner-wrapper"
+                data-testid="storagetier_select"
               >
-                <input
-                  aria-labelledby="uniform-«replaced-aria-id»-label"
-                  autocomplete="off"
-                  class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
-                  data-filled="true"
-                  data-has-end-content="true"
-                  data-rac=""
-                  data-slot="input"
-                  data-testid="note"
-                  id="uniform-«replaced-aria-id»"
-                  name="note"
-                  placeholder=" "
-                  tabindex="0"
-                  type="text"
-                  value="Current settings"
-                />
+                <div
+                  class="min-h-10 rounded-lg border-2 border-default-200 bg-content1 transition-background duration-150! group-data-[invalid=true]:border-danger hover:border-default-400 group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none css-cp01gg-control"
+                >
+                  <div
+                    class="gap-1 p-1 css-14oxtc6"
+                  >
+                    <div
+                      class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
+                    >
+                      <span
+                        class="flex items-center gap-2"
+                      >
+                        Standard
+                        <div
+                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
+                          data-component="label"
+                          data-slot="base"
+                        >
+                          <span
+                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
+                            data-slot="content"
+                          >
+                            Current
+                          </span>
+                        </div>
+                      </span>
+                    </div>
+                    <div
+                      class="py-0.5 pl-1 css-n9qnu9"
+                      data-value=""
+                    >
+                      <input
+                        aria-activedescendant=""
+                        aria-autocomplete="list"
+                        aria-errormessage=""
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-labelledby="uniform-«replaced-aria-id»-label"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        autocorrect="off"
+                        class=""
+                        data-testid="storagetier"
+                        id="uniform-«replaced-aria-id»"
+                        role="combobox"
+                        spellcheck="false"
+                        style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                        tabindex="0"
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="flex shrink-0 items-center px-1"
+                    data-slot="endContent"
+                  />
+                  <div
+                    class="gap-1 p-1 css-1wy0on6"
+                  >
+                    <span
+                      class="bg-default-300 css-j4w2j1-indicatorSeparator"
+                    />
+                    <div
+                      data-testid="storagetier_select_dropdown"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black css-g56vrd-indicatorContainer"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="css-tj5bde-Svg"
+                          focusable="false"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          width="20"
+                        >
+                          <path
+                            d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
+              <input
+                name="storageTier"
+                type="hidden"
+                value="standard"
+              />
             </div>
           </div>
           <span
@@ -1500,6 +1824,466 @@ exports[`Story Snapshots > Reset 1`] = `
           data-component="submit-button"
           data-hover="true"
           data-hovered="true"
+          data-rac=""
+          data-react-aria-pressable="true"
+          data-testid="form_submit_button"
+          id="react-aria-«replaced-aria-id»"
+          tabindex="0"
+          type="submit"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+`;
+
+exports[`Story Snapshots > ResetSelect 1`] = `
+<div>
+  <div
+    class="flex w-full flex-row justify-between gap-6"
+    data-component="form"
+  >
+    <form
+      class="grow min-w-60"
+      data-form-is-valid="false"
+      data-testid=""
+      novalidate=""
+    >
+      <div
+        class="flex flex-col gap-4"
+      >
+        <div
+          class="min-w-0"
+          data-component="field-reset"
+          data-slot="base"
+        >
+          <div
+            class="group relative flex w-full flex-col is-filled"
+            data-component="input"
+            data-filled="true"
+            data-rac=""
+            data-slot="base"
+          >
+            <label
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+              data-slot="label"
+              for="uniform-«replaced-aria-id»"
+              id="uniform-«replaced-aria-id»-label"
+            >
+              CPU count
+            </label>
+            <div
+              aria-disabled="false"
+              class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
+              data-rac=""
+              data-slot="input-wrapper"
+              role="group"
+            >
+              <div
+                class="inline-flex h-full w-full items-center gap-0"
+                data-slot="inner-wrapper"
+              >
+                <input
+                  aria-labelledby="uniform-«replaced-aria-id»-label"
+                  aria-roledescription="Number field"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
+                  data-filled="true"
+                  data-has-end-content="true"
+                  data-rac=""
+                  data-slot="input"
+                  data-testid="cpucount"
+                  id="uniform-«replaced-aria-id»"
+                  inputmode="numeric"
+                  placeholder=" "
+                  spellcheck="false"
+                  tabindex="0"
+                  type="text"
+                  value="4"
+                />
+                <span
+                  class="inline-flex shrink-0 items-center gap-2"
+                >
+                  <span
+                    class="text-small text-default-600"
+                  >
+                    Cores
+                  </span>
+                </span>
+                <div
+                  class="flex h-full flex-col justify-center ps-1"
+                  data-slot="stepper-wrapper"
+                >
+                  <button
+                    aria-controls="uniform-«replaced-aria-id»"
+                    aria-label="Increase"
+                    class="flex h-3 w-3 items-center justify-center text-default-foreground outline-none hover:opacity-hover focus-visible:outline-2 focus-visible:outline-focus"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-slot="increase-button"
+                    id="react-aria-«replaced-aria-id»"
+                    slot="increment"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                    >
+                      <path
+                        d="m18 15-6-6-6 6"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-controls="uniform-«replaced-aria-id»"
+                    aria-label="Decrease"
+                    class="flex h-3 w-3 items-center justify-center text-default-foreground outline-none hover:opacity-hover focus-visible:outline-2 focus-visible:outline-focus"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-slot="decrease-button"
+                    id="react-aria-«replaced-aria-id»"
+                    slot="decrement"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                    >
+                      <path
+                        d="m6 9 6 6 6-6"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <input
+            name="cpuCount"
+            type="hidden"
+            value="4"
+          />
+          <span
+            aria-live="polite"
+            class="sr-only"
+            data-slot="announcement"
+          />
+        </div>
+        <div
+          class="min-w-0"
+          data-component="field-reset"
+          data-slot="base"
+        >
+          <div
+            class="group relative flex w-full flex-col is-filled"
+            data-component="input"
+            data-filled="true"
+            data-rac=""
+            data-slot="base"
+          >
+            <label
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+              data-slot="label"
+              for="uniform-«replaced-aria-id»"
+              id="uniform-«replaced-aria-id»-label"
+            >
+              Memory
+            </label>
+            <div
+              aria-disabled="false"
+              class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
+              data-rac=""
+              data-slot="input-wrapper"
+              role="group"
+            >
+              <div
+                class="inline-flex h-full w-full items-center gap-0"
+                data-slot="inner-wrapper"
+              >
+                <input
+                  aria-labelledby="uniform-«replaced-aria-id»-label"
+                  aria-roledescription="Number field"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
+                  data-filled="true"
+                  data-has-end-content="true"
+                  data-rac=""
+                  data-slot="input"
+                  data-testid="memory"
+                  id="uniform-«replaced-aria-id»"
+                  inputmode="numeric"
+                  placeholder=" "
+                  spellcheck="false"
+                  tabindex="0"
+                  type="text"
+                  value="16"
+                />
+                <span
+                  class="inline-flex shrink-0 items-center gap-2"
+                >
+                  <span
+                    class="text-small text-default-600"
+                  >
+                    GB
+                  </span>
+                </span>
+                <div
+                  class="flex h-full flex-col justify-center ps-1"
+                  data-slot="stepper-wrapper"
+                >
+                  <button
+                    aria-controls="uniform-«replaced-aria-id»"
+                    aria-label="Increase"
+                    class="flex h-3 w-3 items-center justify-center text-default-foreground outline-none hover:opacity-hover focus-visible:outline-2 focus-visible:outline-focus"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-slot="increase-button"
+                    id="react-aria-«replaced-aria-id»"
+                    slot="increment"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                    >
+                      <path
+                        d="m18 15-6-6-6 6"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-controls="uniform-«replaced-aria-id»"
+                    aria-label="Decrease"
+                    class="flex h-3 w-3 items-center justify-center text-default-foreground outline-none hover:opacity-hover focus-visible:outline-2 focus-visible:outline-focus"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-slot="decrease-button"
+                    id="react-aria-«replaced-aria-id»"
+                    slot="decrement"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                    >
+                      <path
+                        d="m6 9 6 6 6-6"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <input
+            name="memory"
+            type="hidden"
+            value="16"
+          />
+          <span
+            aria-live="polite"
+            class="sr-only"
+            data-slot="announcement"
+          />
+        </div>
+        <div
+          class="min-w-0"
+          data-component="field-reset"
+          data-slot="base"
+        >
+          <div
+            class="group flex w-full flex-col leading-normal"
+            data-component="select"
+            data-slot="base"
+            data-testid="storagetier_wrapper"
+          >
+            <label
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger pointer-events-auto inline-flex"
+              data-slot="label"
+              for="uniform-«replaced-aria-id»"
+              id="uniform-«replaced-aria-id»-label"
+            >
+              Storage tier
+            </label>
+            <div
+              class="css-b62m3t-container"
+            >
+              <span
+                class="css-1f43avz-a11yText-A11yText"
+                id="react-select-uniform-«replaced-aria-id»-live-region"
+              >
+                <span
+                  id="aria-selection"
+                >
+                  option [object Object], selected.
+                </span>
+                <span
+                  id="aria-focused"
+                />
+                <span
+                  id="aria-results"
+                />
+                <span
+                  id="aria-guidance"
+                >
+                  Select is focused ,type to refine list, press Down to open the menu, 
+                </span>
+              </span>
+              <span
+                aria-atomic="false"
+                aria-live="polite"
+                aria-relevant="additions text"
+                class="css-1f43avz-a11yText-A11yText"
+                role="log"
+              />
+              <div
+                data-testid="storagetier_select"
+              >
+                <div
+                  class="min-h-10 rounded-lg border-2 bg-content1 transition-background duration-150! group-data-[invalid=true]:border-danger hover:border-default-400 group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none border-focus css-cp01gg-control"
+                >
+                  <div
+                    class="gap-1 p-1 css-14oxtc6"
+                  >
+                    <div
+                      class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
+                    >
+                      <span
+                        class="flex items-center gap-2"
+                      >
+                        Standard
+                        <div
+                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
+                          data-component="label"
+                          data-slot="base"
+                        >
+                          <span
+                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
+                            data-slot="content"
+                          >
+                            Current
+                          </span>
+                        </div>
+                      </span>
+                    </div>
+                    <div
+                      class="py-0.5 pl-1 css-n9qnu9"
+                      data-value=""
+                    >
+                      <input
+                        aria-activedescendant=""
+                        aria-autocomplete="list"
+                        aria-describedby="react-select-uniform-«replaced-aria-id»-live-region"
+                        aria-errormessage=""
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-labelledby="uniform-«replaced-aria-id»-label"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        autocorrect="off"
+                        class=""
+                        data-testid="storagetier"
+                        id="uniform-«replaced-aria-id»"
+                        role="combobox"
+                        spellcheck="false"
+                        style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                        tabindex="0"
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="flex shrink-0 items-center px-1"
+                    data-slot="endContent"
+                  />
+                  <div
+                    class="gap-1 p-1 css-1wy0on6"
+                  >
+                    <span
+                      class="bg-default-300 css-j4w2j1-indicatorSeparator"
+                    />
+                    <div
+                      data-testid="storagetier_select_dropdown"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black css-g56vrd-indicatorContainer"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="css-tj5bde-Svg"
+                          focusable="false"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          width="20"
+                        >
+                          <path
+                            d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <input
+                name="storageTier"
+                type="hidden"
+                value="standard"
+              />
+            </div>
+          </div>
+          <span
+            aria-live="polite"
+            class="sr-only"
+            data-slot="announcement"
+          />
+        </div>
+      </div>
+      <div
+        class="mt-4 flex justify-end"
+      >
+        <button
+          aria-label="Submit form"
+          class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-10 min-w-20 gap-2 rounded-medium px-4 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default text-default-foreground data-[hover=true]:opacity-hover"
+          data-component="submit-button"
           data-rac=""
           data-react-aria-pressable="true"
           data-testid="form_submit_button"
@@ -1817,47 +2601,128 @@ exports[`Story Snapshots > ValidationError 1`] = `
           data-slot="base"
         >
           <div
-            class="group relative flex w-full flex-col is-filled"
-            data-component="input"
-            data-filled="true"
-            data-rac=""
+            class="group flex w-full flex-col leading-normal"
+            data-component="select"
             data-slot="base"
+            data-testid="storagetier_wrapper"
           >
             <label
-              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger block"
+              class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger pointer-events-auto inline-flex"
               data-slot="label"
               for="uniform-«replaced-aria-id»"
               id="uniform-«replaced-aria-id»-label"
             >
-              Note
+              Storage tier
             </label>
             <div
-              class="relative inline-flex h-10 min-h-10 w-full cursor-text items-center shadow-xs rounded-small border-medium border-default-200 bg-content1 px-3 text-foreground transition-colors group-data-[disabled=true]:pointer-events-none group-data-[focus=true]:border-focus group-data-[invalid=true]:border-danger data-[hovered=true]:border-default-400 group-data-[focus=true]:data-[hovered=true]:border-default-foreground motion-reduce:transition-none is-filled"
-              data-rac=""
-              data-slot="input-wrapper"
-              role="presentation"
+              class="css-b62m3t-container"
             >
+              <span
+                class="css-1f43avz-a11yText-A11yText"
+                id="react-select-uniform-«replaced-aria-id»-live-region"
+              />
+              <span
+                aria-atomic="false"
+                aria-live="polite"
+                aria-relevant="additions text"
+                class="css-1f43avz-a11yText-A11yText"
+                role="log"
+              />
               <div
-                class="inline-flex h-full w-full items-center gap-0"
-                data-slot="inner-wrapper"
+                data-testid="storagetier_select"
               >
-                <input
-                  aria-labelledby="uniform-«replaced-aria-id»-label"
-                  autocomplete="off"
-                  class="w-full min-w-0 bg-transparent bg-clip-text text-small font-normal text-inherit outline-none placeholder:text-foreground-500 autofill:bg-transparent data-[has-end-content=true]:pe-1.5 data-[has-start-content=true]:ps-1.5 dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] [&::-ms-reveal]:hidden is-filled"
-                  data-filled="true"
-                  data-has-end-content="true"
-                  data-rac=""
-                  data-slot="input"
-                  data-testid="note"
-                  id="uniform-«replaced-aria-id»"
-                  name="note"
-                  placeholder=" "
-                  tabindex="0"
-                  type="text"
-                  value="Current settings"
-                />
+                <div
+                  class="min-h-10 rounded-lg border-2 border-default-200 bg-content1 transition-background duration-150! group-data-[invalid=true]:border-danger hover:border-default-400 group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none css-cp01gg-control"
+                >
+                  <div
+                    class="gap-1 p-1 css-14oxtc6"
+                  >
+                    <div
+                      class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
+                    >
+                      <span
+                        class="flex items-center gap-2"
+                      >
+                        Standard
+                        <div
+                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
+                          data-component="label"
+                          data-slot="base"
+                        >
+                          <span
+                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
+                            data-slot="content"
+                          >
+                            Current
+                          </span>
+                        </div>
+                      </span>
+                    </div>
+                    <div
+                      class="py-0.5 pl-1 css-n9qnu9"
+                      data-value=""
+                    >
+                      <input
+                        aria-activedescendant=""
+                        aria-autocomplete="list"
+                        aria-errormessage=""
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-labelledby="uniform-«replaced-aria-id»-label"
+                        autocapitalize="none"
+                        autocomplete="off"
+                        autocorrect="off"
+                        class=""
+                        data-testid="storagetier"
+                        id="uniform-«replaced-aria-id»"
+                        role="combobox"
+                        spellcheck="false"
+                        style="color: inherit; background: 0px center; opacity: 1; width: 100%; grid-area: 1 / 2; font: inherit; min-width: 2px; border: 0px; margin: 0px; outline: 0px; padding: 0px;"
+                        tabindex="0"
+                        type="text"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="flex shrink-0 items-center px-1"
+                    data-slot="endContent"
+                  />
+                  <div
+                    class="gap-1 p-1 css-1wy0on6"
+                  >
+                    <span
+                      class="bg-default-300 css-j4w2j1-indicatorSeparator"
+                    />
+                    <div
+                      data-testid="storagetier_select_dropdown"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black css-g56vrd-indicatorContainer"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="css-tj5bde-Svg"
+                          focusable="false"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          width="20"
+                        >
+                          <path
+                            d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
+              <input
+                name="storageTier"
+                type="hidden"
+                value="standard"
+              />
             </div>
           </div>
           <span

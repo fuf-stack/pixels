@@ -1,6 +1,7 @@
 import type { UniformField } from '../../hooks/useUniformField/types';
 import type { SelectOption as SelectOptionData, SelectProps } from '../Select';
 import type { SelectClassNames } from '../selectVariants';
+import type { ReactSelectContentProps } from './SelectValueContainer';
 
 import { useMemo, useState } from 'react';
 import ReactSelect from 'react-select';
@@ -20,6 +21,7 @@ import SelectInputControl from './SelectInputControl';
 import SelectMultiValueContainer from './SelectMultiValueContainer';
 import SelectMultiValueRemove from './SelectMultiValueRemove';
 import SelectOption from './SelectOption';
+import SelectValueContainer from './SelectValueContainer';
 
 const selectComponents = {
   Control: SelectInputControl,
@@ -30,6 +32,7 @@ const selectComponents = {
   DropdownIndicator: SelectDropdownIndicator,
   Input: SelectInput,
   Option: SelectOption,
+  ValueContainer: SelectValueContainer,
 };
 
 /** Hides React Select actions that would change a read-only selection */
@@ -63,6 +66,7 @@ const SelectCombobox = ({
   className: classNames,
   clearable,
   debugMenuOpen,
+  endContent,
   field,
   filterOption,
   getIsTouched,
@@ -75,6 +79,7 @@ const SelectCombobox = ({
   renderEmptyOptions,
   renderOptionLabel,
   selectedOptionFallback,
+  startContent,
 }: SelectComboboxProps) => {
   const styling = useStyling();
   const [isFocused, setIsFocused] = useState(false);
@@ -213,6 +218,8 @@ const SelectCombobox = ({
           placeholder={placeholder}
           unstyled
           value={reactSelectValue}
+          // custom props rendered by SelectValueContainer (via selectProps)
+          {...({ endContent, startContent } satisfies ReactSelectContentProps)}
         />
       </SelectSlotContext.Provider>
     </SelectControlContext.Provider>
