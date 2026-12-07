@@ -98,6 +98,24 @@ const overrides = deepPartial(
 overrides.parse({ theme: {} });
 ```
 
+### 8) `refineArray(...)` reports `max()` and `length()` errors together with its refinements
+
+Since Zod 4.6, an array longer than its `max()` or `length()` fails before its
+elements are parsed, so element errors and array refinements such as duplicate
+checks are hidden behind the size error. Forms should show all errors at once,
+so `refineArray` reports the size error together with element, `custom` and
+`unique` errors while the array exceeds its limit by at most 20 entries. Longer
+arrays are still rejected early, with only the size error, so oversized input
+is not parsed. The size error keeps its code, limit and custom message. `min()`
+is not affected.
+
+```ts
+const owners = refineArray(array(string()).max(1))({ unique: true });
+
+// too_big together with the duplicate errors
+owners.safeParse(['a@example.com', 'a@example.com']);
+```
+
 ## What veto does not change
 
 - Core parsing semantics still come from Zod.
