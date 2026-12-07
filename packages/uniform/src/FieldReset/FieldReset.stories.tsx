@@ -3,14 +3,40 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { Label } from '@fuf-stack/pixels/Label';
 import { number, object, refineObject, string, veto } from '@fuf-stack/veto';
 
 import Form from '../Form';
 import Input from '../Input';
+import Select from '../Select';
 import SubmitButton from '../SubmitButton';
 import FieldReset from './FieldReset';
 
 const onSubmit = fn(action('onSubmit'));
+
+const storageTierResetValue = 'standard';
+
+// mark the option matching the reset value as current
+const storageTierOptions = [
+  { label: 'Archive', value: 'archive' },
+  { label: 'Performance', value: 'performance' },
+  { label: 'Standard', value: 'standard' },
+].map(({ label, value }) => {
+  return {
+    label:
+      value === storageTierResetValue ? (
+        <span className="flex items-center gap-2">
+          {label}
+          <Label color="success" size="sm" variant="flat">
+            Current
+          </Label>
+        </span>
+      ) : (
+        label
+      ),
+    value,
+  };
+});
 
 const FieldResetForm = ({
   always = false,
@@ -24,7 +50,7 @@ const FieldResetForm = ({
       object({
         cpuCount: requiredCpu ? number().min(1) : number().min(1).optional(),
         memory: number().min(1).optional(),
-        note: string().optional(),
+        storageTier: string().optional(),
       }),
     )({
       custom: (data, ctx) => {
@@ -91,18 +117,19 @@ const FieldResetForm = ({
             );
           }}
         </FieldReset>
-        <FieldReset
+        <FieldReset<unknown>
           include={always ? 'always' : 'changed'}
-          name="note"
-          resetValue="Current settings"
+          name="storageTier"
+          resetValue={storageTierResetValue}
         >
           {({ transform, resetAction }) => {
             return (
-              <Input
-                debounceDelay={0}
+              <Select
+                clearable={false}
                 endContent={resetAction}
-                label="Note"
-                name="note"
+                label="Storage tier"
+                name="storageTier"
+                options={storageTierOptions}
                 transform={transform}
               />
             );
@@ -189,6 +216,51 @@ export const Reset: Story = {
   },
 };
 
+export const ResetSelect: Story = {
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+    const body = within(canvasElement?.parentElement as HTMLElement);
+
+    // reset value is shown initially, reset action is hidden
+    await expect(canvas.getByText('Standard')).toBeVisible();
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to original: storageTier' }),
+    ).not.toBeInTheDocument();
+
+    // change value
+    await userEvent.click(
+      body.getByTestId('storagetier_select_dropdown')
+        .parentElement as HTMLElement,
+      { delay: 100 },
+    );
+    await userEvent.click(
+      body.getByTestId('storagetier_select_option_performance')
+        .firstChild as HTMLElement,
+      { delay: 100 },
+    );
+    await expect(canvas.getByText('Performance')).toBeVisible();
+
+    // changed value is submitted
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await expect(onSubmit).toHaveBeenCalledWith(
+      { storageTier: 'performance' },
+      expect.anything(),
+    );
+
+    // reset to original value, menu stays closed
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset to original: storageTier' }),
+    );
+    await waitFor(() => {
+      expect(canvas.getByText('Standard')).toBeVisible();
+    });
+    await expect(
+      body.queryByTestId('storagetier_select_option_performance'),
+    ).not.toBeInTheDocument();
+  },
+};
+
 export const IncludeAlways: Story = {
   render: () => {
     return <FieldResetForm always />;
@@ -202,12 +274,10 @@ export const IncludeAlways: Story = {
     await expect(canvas.getByRole('textbox', { name: /Memory/ })).toHaveValue(
       '16',
     );
-    await expect(canvas.getByRole('textbox', { name: /Note/ })).toHaveValue(
-      'Current settings',
-    );
+    await expect(canvas.getByText('Standard')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
     await expect(onSubmit).toHaveBeenCalledWith(
-      { cpuCount: 4, memory: 16, note: 'Current settings' },
+      { cpuCount: 4, memory: 16, storageTier: 'standard' },
       expect.anything(),
     );
   },

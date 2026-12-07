@@ -1,6 +1,16 @@
+import type { ReactNode, SyntheticEvent } from 'react';
+
 import { components } from 'react-select';
 
 import { slugify } from '@fuf-stack/pixel-utils';
+
+/** Start / end content props passed to react-select and read by ValueContainerComponent */
+export interface ReactSelectContentProps {
+  endContent?: ReactNode;
+  endContentClassName?: string;
+  startContent?: ReactNode;
+  startContentClassName?: string;
+}
 
 /** Mirrors the select test id and read-only state onto the underlying react-select input element. */
 export const InputComponent: typeof components.Input = (props) => {
@@ -54,5 +64,76 @@ export const DropdownIndicatorComponent: typeof components.DropdownIndicator = (
     <div data-testid={`${testId}_select_dropdown`}>
       <components.DropdownIndicator {...props} />
     </div>
+  );
+};
+
+/** Matches elements inside start / end content that handle their own interaction. */
+const INTERACTIVE_CONTENT_SELECTOR =
+  'a, button, input, select, textarea, [role="button"], [tabindex]';
+
+/**
+ * Stops react-select control handlers (open menu on mouse down, open menu on
+ * space, etc.) for interactive elements like buttons inside start / end
+ * content. Clicks on plain content still focus the select and open the menu.
+ */
+const stopInteractiveContentEvent = (event: SyntheticEvent) => {
+  const target = event.target as HTMLElement | null;
+  if (target?.closest(INTERACTIVE_CONTENT_SELECTOR)) {
+    event.stopPropagation();
+  }
+};
+
+interface SelectContentProps {
+  children: ReactNode;
+  className?: string;
+  slot: 'endContent' | 'startContent';
+}
+
+/** Wraps start / end content and shields interactive elements from react-select handlers. */
+const SelectContent = ({
+  children,
+  className = undefined,
+  slot,
+}: SelectContentProps) => {
+  return (
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+    <div
+      className={className}
+      data-slot={slot}
+      onKeyDown={stopInteractiveContentEvent}
+      onMouseDown={stopInteractiveContentEvent}
+      onTouchEnd={stopInteractiveContentEvent}
+    >
+      {children}
+    </div>
+  );
+};
+
+/** Renders optional start / end content around the react-select value container. */
+export const ValueContainerComponent: typeof components.ValueContainer = (
+  props,
+) => {
+  const { selectProps } = props;
+  const {
+    endContent,
+    endContentClassName,
+    startContent,
+    startContentClassName,
+  } = selectProps as typeof selectProps & ReactSelectContentProps;
+
+  return (
+    <>
+      {startContent ? (
+        <SelectContent className={startContentClassName} slot="startContent">
+          {startContent}
+        </SelectContent>
+      ) : null}
+      <components.ValueContainer {...props} />
+      {endContent ? (
+        <SelectContent className={endContentClassName} slot="endContent">
+          {endContent}
+        </SelectContent>
+      ) : null}
+    </>
   );
 };
