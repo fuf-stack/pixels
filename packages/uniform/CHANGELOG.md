@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.31.1](https://github.com/fuf-stack/pixels/compare/uniform-v1.31.0...uniform-v1.31.1) (2026-12-07)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/veto bumped to 1.11.2
+
 ## [1.31.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.30.0...uniform-v1.31.0) (2026-12-07)
 
 
