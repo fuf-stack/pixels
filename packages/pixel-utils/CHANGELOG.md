@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-next.5](https://github.com/fuf-stack/pixels/compare/pixel-utils-v2.0.0-next.4...pixel-utils-v2.0.0-next.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tailwind-merge to v3.7.1 ([#2037](https://github.com/fuf-stack/pixels/issues/2037)) ([89ae4e7](https://github.com/fuf-stack/pixels/commit/89ae4e7066d4024e18188b3071f5087fbbe6fa2c))
+
 ## [2.0.0-next.4](https://github.com/fuf-stack/pixels/compare/pixel-utils-v2.0.0-next.3...pixel-utils-v2.0.0-next.4) (2026-12-02)
 
 
