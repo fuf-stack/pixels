@@ -76,11 +76,18 @@ const INTERACTIVE_CONTENT_SELECTOR =
  * space, etc.) for interactive elements like buttons inside start / end
  * content. Clicks on plain content still focus the select and open the menu.
  */
-const stopInteractiveContentEvent = (event: SyntheticEvent) => {
+const stopInteractiveContentEvent = (event: SyntheticEvent<HTMLElement>) => {
   const target = event.target as HTMLElement | null;
-  if (target?.closest(INTERACTIVE_CONTENT_SELECTOR)) {
+  const interactive = target?.closest(INTERACTIVE_CONTENT_SELECTOR);
+  // only match inside the content wrapper, e.g. not a focusable modal ancestor
+  if (interactive && event.currentTarget.contains(interactive)) {
     event.stopPropagation();
   }
+};
+
+/** Checks if start / end content should be rendered (renders 0, omits empty values) */
+const hasContent = (content: ReactNode) => {
+  return content !== undefined && content !== null && content !== false;
 };
 
 interface SelectContentProps {
@@ -123,13 +130,13 @@ export const ValueContainerComponent: typeof components.ValueContainer = (
 
   return (
     <>
-      {startContent ? (
+      {hasContent(startContent) ? (
         <SelectContent className={startContentClassName} slot="startContent">
           {startContent}
         </SelectContent>
       ) : null}
       <components.ValueContainer {...props} />
-      {endContent ? (
+      {hasContent(endContent) ? (
         <SelectContent className={endContentClassName} slot="endContent">
           {endContent}
         </SelectContent>

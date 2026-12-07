@@ -358,4 +358,48 @@ describe('Select start and end content', () => {
       expect(screen.getByText('Chocolate')).toBeInTheDocument();
     });
   });
+
+  it('opens the menu when non-interactive end content inside a focusable ancestor is pressed', async () => {
+    render(
+      // e.g. modal dialogs are focusable with tabindex -1
+      <div tabIndex={-1}>
+        <Form onSubmit={() => {}} testId="form">
+          <Select
+            endContent={<span>unit</span>}
+            label="Flavor"
+            name="flavor"
+            options={options}
+          />
+        </Form>
+      </div>,
+    );
+
+    fireEvent.mouseDown(screen.getByText('unit'), { button: 0 });
+
+    await waitFor(() => {
+      expect(screen.getByText('Chocolate')).toBeInTheDocument();
+    });
+  });
+
+  it('renders numeric zero as start and end content', () => {
+    render(
+      <Form onSubmit={() => {}} testId="form">
+        <Select
+          endContent={0}
+          label="Flavor"
+          name="flavor"
+          options={options}
+          startContent={0}
+        />
+      </Form>,
+    );
+
+    const select = screen.getByTestId('flavor_select');
+    expect(
+      select.querySelector('[data-slot="startContent"]'),
+    ).toHaveTextContent('0');
+    expect(select.querySelector('[data-slot="endContent"]')).toHaveTextContent(
+      '0',
+    );
+  });
 });
