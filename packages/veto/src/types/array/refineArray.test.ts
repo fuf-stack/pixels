@@ -1,8 +1,10 @@
 /* eslint-disable vitest/expect-expect */
 
-import { describe, expect, expectTypeOf, it } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import veto, { array, number, object, refineArray, string } from 'src';
+
+import { REFINE_ARRAY_MAX_OVERFLOW } from './refineArray';
 
 describe('refineArray', () => {
   describe('typing and helper contracts', () => {
@@ -809,6 +811,270 @@ describe('refineArray', () => {
 
       schema.parse(['  hello  ', '  world  ']);
       expect(seen).toStrictEqual(['hello', 'world']);
+    });
+  });
+
+  // since zod 4.6 an array longer than its max() fails before its elements
+  // are parsed, refineArray keeps showing all errors for slightly oversized arrays
+  describe('max() with refinements', () => {
+    it('reports max and duplicate errors together', () => {
+      const schema = {
+        arrayField: refineArray(array(string()).max(3))({ unique: true }),
+      };
+      const result = veto(schema).validate({
+        arrayField: ['one', 'two', 'three', 'one'],
+      });
+      expect(result).toMatchInlineSnapshot(`
+        {
+          "data": null,
+          "errors": {
+            "arrayField": {
+              "3": [
+                {
+                  "code": "not_unique",
+                  "message": "Element already exists",
+                },
+              ],
+              "_errors": [
+                {
+                  "code": "not_unique",
+                  "message": "Array elements are not unique",
+                  "type": "array",
+                },
+                {
+                  "code": "too_big",
+                  "exact": false,
+                  "inclusive": true,
+                  "maximum": 3,
+                  "message": "Array must contain at most 3 element(s)",
+                  "type": "array",
+                },
+              ],
+            },
+          },
+          "success": false,
+        }
+      `);
+    });
+
+    it('reports max and element errors together', () => {
+      const schema = {
+        arrayField: refineArray(array(number()).max(2))({ unique: true }),
+      };
+      const result = veto(schema).validate({
+        arrayField: [1, 'two', 3],
+      });
+      expect(result).toMatchInlineSnapshot(`
+        {
+          "data": null,
+          "errors": {
+            "arrayField": {
+              "1": [
+                {
+                  "code": "invalid_type",
+                  "expected": "number",
+                  "message": "Expected number, received string",
+                  "received": "string",
+                },
+              ],
+              "_errors": [
+                {
+                  "code": "too_big",
+                  "exact": false,
+                  "inclusive": true,
+                  "maximum": 2,
+                  "message": "Array must contain at most 2 element(s)",
+                  "type": "array",
+                },
+              ],
+            },
+          },
+          "success": false,
+        }
+      `);
+    });
+
+    it('keeps custom max messages', () => {
+      const schema = {
+        arrayField: refineArray(
+          array(string()).max(1, { message: 'Only one owner allowed' }),
+        )({ unique: true }),
+      };
+      const result = veto(schema).validate({
+        arrayField: ['one', 'one'],
+      });
+      expect(result).toMatchInlineSnapshot(`
+        {
+          "data": null,
+          "errors": {
+            "arrayField": {
+              "1": [
+                {
+                  "code": "not_unique",
+                  "message": "Element already exists",
+                },
+              ],
+              "_errors": [
+                {
+                  "code": "not_unique",
+                  "message": "Array elements are not unique",
+                  "type": "array",
+                },
+                {
+                  "code": "too_big",
+                  "exact": false,
+                  "inclusive": true,
+                  "maximum": 1,
+                  "message": "Only one owner allowed",
+                  "type": "array",
+                },
+              ],
+            },
+          },
+          "success": false,
+        }
+      `);
+    });
+
+    it('runs refinements up to the max overflow', () => {
+      const max = 3;
+      const schema = refineArray(array(string()).max(max))({ unique: true });
+      const input = [
+        ...Array.from(
+          { length: max + REFINE_ARRAY_MAX_OVERFLOW - 1 },
+          (_, i) => `value-${i}`,
+        ),
+        'value-0',
+      ];
+      expect(input).toHaveLength(max + REFINE_ARRAY_MAX_OVERFLOW);
+
+      const codes = schema
+        .safeParse(input)
+        .error?.issues.map((issue) => issue.code);
+      expect(codes).toStrictEqual(['too_big', 'custom', 'custom']);
+    });
+
+    it('rejects far oversized arrays without parsing elements or running refinements', () => {
+      const max = 3;
+      const elementCheck = vi.fn(() => true);
+      const custom = vi.fn();
+      const schema = refineArray(array(string().refine(elementCheck)).max(max))(
+        { custom, unique: true },
+      );
+      const input = Array.from(
+        { length: max + REFINE_ARRAY_MAX_OVERFLOW + 1 },
+        () => 'same',
+      );
+
+      const result = schema.safeParse(input);
+      expect(result.error?.issues).toHaveLength(1);
+      expect(result.error?.issues[0]).toMatchObject({
+        code: 'too_big',
+        maximum: max,
+      });
+      expect(elementCheck).not.toHaveBeenCalled();
+      expect(custom).not.toHaveBeenCalled();
+    });
+
+    it('does not report max errors within the limit', () => {
+      const schema = refineArray(array(string()).max(3))({ unique: true });
+      expect(schema.safeParse(['one', 'two', 'three']).success).toBe(true);
+    });
+
+    it('supports optional arrays', () => {
+      const schema = refineArray(array(string()).max(1).optional())({
+        unique: true,
+      });
+      expect(schema.safeParse(undefined).success).toBe(true);
+      const codes = schema
+        .safeParse(['one', 'one'])
+        .error?.issues.map((issue) => issue.code);
+      expect(codes).toStrictEqual(['too_big', 'custom', 'custom']);
+    });
+
+    it('reports length and duplicate errors together for too long arrays', () => {
+      const schema = {
+        arrayField: refineArray(array(string()).length(2))({ unique: true }),
+      };
+      const result = veto(schema).validate({
+        arrayField: ['one', 'one', 'two'],
+      });
+      expect(result).toMatchInlineSnapshot(`
+        {
+          "data": null,
+          "errors": {
+            "arrayField": {
+              "1": [
+                {
+                  "code": "not_unique",
+                  "message": "Element already exists",
+                },
+              ],
+              "_errors": [
+                {
+                  "code": "not_unique",
+                  "message": "Array elements are not unique",
+                  "type": "array",
+                },
+                {
+                  "code": "too_big",
+                  "exact": true,
+                  "inclusive": true,
+                  "maximum": 2,
+                  "message": "Array must contain at most 2 element(s)",
+                  "type": "array",
+                },
+              ],
+            },
+          },
+          "success": false,
+        }
+      `);
+    });
+
+    it('reports length and duplicate errors together for too short arrays', () => {
+      const codes = refineArray(array(string()).length(3))({ unique: true })
+        .safeParse(['one', 'one'])
+        .error?.issues.map((issue) => issue.code);
+      expect(codes).toStrictEqual(['too_small', 'custom', 'custom']);
+    });
+
+    it('keeps custom length messages', () => {
+      const issues = refineArray(
+        array(string()).length(1, { message: 'Exactly one owner required' }),
+      )({ unique: true }).safeParse(['one', 'two']).error?.issues;
+      expect(issues).toHaveLength(1);
+      expect(issues?.[0]).toMatchObject({
+        code: 'too_big',
+        message: 'Exactly one owner required',
+      });
+    });
+
+    it('rejects far too long arrays with length() without running refinements', () => {
+      const length = 2;
+      const custom = vi.fn();
+      const result = refineArray(array(string()).length(length))({
+        custom,
+        unique: true,
+      }).safeParse(
+        Array.from(
+          { length: length + REFINE_ARRAY_MAX_OVERFLOW + 1 },
+          () => 'same',
+        ),
+      );
+      expect(result.error?.issues).toHaveLength(1);
+      expect(result.error?.issues[0]).toMatchObject({ code: 'too_big' });
+      expect(custom).not.toHaveBeenCalled();
+    });
+
+    it('does not change the passed array schema', () => {
+      const base = array(string()).max(1);
+      refineArray(base)({ unique: true });
+      expect(base.safeParse(['one', 'two']).error?.issues).toHaveLength(1);
+      expect(base.safeParse(['one', 'two']).error?.issues[0]).toMatchObject({
+        code: 'too_big',
+        maximum: 1,
+      });
     });
   });
 });

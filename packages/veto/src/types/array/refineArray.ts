@@ -186,6 +186,73 @@ const isObjectElementSchema = (schema: VetoTypeAny): boolean => {
   });
 };
 
+/**
+ * Number of entries an array may exceed its `max()` or `length()` before zod
+ * rejects it up front, without parsing any element or running array
+ * refinements.
+ *
+ * Since zod 4.6, an array longer than its `max()` or `length()` fails
+ * immediately, so element and `refineArray` errors (e.g. duplicates) are
+ * hidden behind the size error. Forms should show all errors at once, so
+ * `refineArray` reports the size error together with its own checks for
+ * slightly oversized arrays, while far oversized input is still rejected early.
+ */
+export const REFINE_ARRAY_MAX_OVERFLOW = 20;
+
+/** `max()` or `length()` check, zod rejects arrays exceeding them up front */
+type SizeCapCheck = z.core.$ZodCheck & {
+  _zod: {
+    def: z.core.$ZodCheckMaxLengthDef | z.core.$ZodCheckLengthEqualsDef;
+  };
+};
+
+/** Checks if a zod check is a `max()` or `length()` check */
+const isSizeCapCheck = (check: z.core.$ZodCheck): check is SizeCapCheck => {
+  return (
+    check._zod.def.check === 'max_length' ||
+    check._zod.def.check === 'length_equals'
+  );
+};
+
+/**
+ * Replaces the `max()` and `length()` checks of an array schema with copies
+ * that only run when the array exceeds their limit by more than
+ * `REFINE_ARRAY_MAX_OVERFLOW`. Returns the original checks, so the refinement
+ * can report them.
+ */
+const relaxSizeCapChecks = <S extends VetoTypeAny>(
+  arraySchema: S,
+): { sizeCapChecks: SizeCapCheck[]; schema: S } => {
+  const checks = arraySchema._zod.def.checks ?? [];
+  const sizeCapChecks = checks.filter(isSizeCapCheck);
+  if (!sizeCapChecks.length) {
+    return { sizeCapChecks, schema: arraySchema };
+  }
+  const relaxedChecks = checks.map((check) => {
+    if (!isSizeCapCheck(check)) {
+      return check;
+    }
+    const { def } = check._zod;
+    const limit = def.check === 'max_length' ? def.maximum : def.length;
+    const when = (payload: z.core.ParsePayload) => {
+      return (
+        Array.isArray(payload.value) &&
+        payload.value.length > limit + REFINE_ARRAY_MAX_OVERFLOW
+      );
+    };
+    return def.check === 'max_length'
+      ? new z.core.$ZodCheckMaxLength({ ...def, when })
+      : new z.core.$ZodCheckLengthEquals({ ...def, when });
+  });
+  return {
+    sizeCapChecks,
+    schema: arraySchema.clone({
+      ...arraySchema._zod.def,
+      checks: relaxedChecks,
+    }),
+  };
+};
+
 /** Configuration options for array validation refinements */
 export interface VArrayCustomHelpers<TElement> {
   /**
@@ -360,6 +427,15 @@ export const refineArray = <T extends RefineArrayInputArray>(schema: T) => {
     ) as VArraySchema<Element>;
     const objectElementSchema = isObjectElementSchema(arrayBaseSchema.element);
 
+    // report max() / length() errors together with the refinements, see REFINE_ARRAY_MAX_OVERFLOW
+    const { sizeCapChecks, schema: relaxedArraySchema } =
+      relaxSizeCapChecks(arrayBaseSchema);
+    const schemaToRefine = (
+      schema instanceof z.ZodOptional
+        ? relaxedArraySchema.optional()
+        : relaxedArraySchema
+    ) as VetoTypeAny;
+
     const customHelpers: VArrayCustomHelpers<ElementValue> = {
       isElement: ((
         value: unknown,
@@ -394,11 +470,28 @@ export const refineArray = <T extends RefineArrayInputArray>(schema: T) => {
     // element-level issues. This surfaces base and array-level errors in the
     // same pass without zod's intersection merge (which throws "Unmergable
     // intersection" whenever the base schema transforms element values).
-    return (schema as VetoTypeAny).superRefine(
+    return schemaToRefine.superRefine(
       (val: unknown, ctx: z.RefinementCtx) => {
         if (!Array.isArray(val)) {
           return;
         }
+
+        // Run the original max() / length() checks, which only abort early for
+        // far oversized arrays. Their issues keep the original check as `inst`,
+        // so custom messages and the reported limit stay unchanged.
+        sizeCapChecks.forEach((check) => {
+          const payload = { issues: [], value: val } as unknown as Parameters<
+            SizeCapCheck['_zod']['check']
+          >[0];
+          check._zod.check(payload);
+          payload.issues.forEach((issue) => {
+            ctx.addIssue({
+              ...(issue as Parameters<typeof ctx.addIssue>[0] & object),
+              continue: true,
+            });
+          });
+        });
+
         const refinementsCtx = {
           ...ctx,
           addIssue: (issue: Parameters<typeof ctx.addIssue>[0]) => {

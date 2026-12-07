@@ -149,6 +149,55 @@
     * @fuf-stack/pixels bumped to 2.0.0-next.1
     * @fuf-stack/veto bumped to 2.0.0-next.1
 
+## [1.31.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.30.0...uniform-v1.31.0) (2026-12-07)
+
+
+### Features
+
+* **uniform:** add startContent and endContent to Select ([4928f79](https://github.com/fuf-stack/pixels/commit/4928f79f86f81f3480bb8630cbbac67c33552fb5))
+* **uniform:** add startContent and endContent to Select ([dee25e8](https://github.com/fuf-stack/pixels/commit/dee25e8b79f088d56cb7d450699e765446f69502))
+
+
+### Bug Fixes
+
+* **deps:** update dependency react-hook-form to v7.92.0 ([#2023](https://github.com/fuf-stack/pixels/issues/2023)) ([aabc045](https://github.com/fuf-stack/pixels/commit/aabc0452aa2984ab8ee9396bbce5ed90aa9e36ce))
+* **uniform:** limit Select content event shielding to the slot ([a9707f0](https://github.com/fuf-stack/pixels/commit/a9707f08a5b0b01af9d85b7f1e7379ff159c7f96))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.1
+    * @fuf-stack/pixels bumped to 1.15.2
+
+## [1.30.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.29.0...uniform-v1.30.0) (2026-11-23)
+
+
+### Features
+
+* **uniform:** add readOnly to form fields ([5d80818](https://github.com/fuf-stack/pixels/commit/5d80818de4bf35c5e336b7392bf2ad25e858e8ef))
+
+
+### Bug Fixes
+
+* **uniform:** address read-only review feedback ([9244cb3](https://github.com/fuf-stack/pixels/commit/9244cb3ade383cf7ff1e3bfe07ececd3ed0826d0))
+
+## [1.29.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.28.1...uniform-v1.29.0) (2026-11-18)
+
+
+### Features
+
+* **uniform:** add FieldReset with changed-only submission ([3c1016a](https://github.com/fuf-stack/pixels/commit/3c1016a0ffbe5cf67bf33f39325ace640bf0772f))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.0
+    * @fuf-stack/pixels bumped to 1.15.1
+
 ## [1.28.1](https://github.com/fuf-stack/pixels/compare/uniform-v1.28.0...uniform-v1.28.1) (2026-11-13)
 
 

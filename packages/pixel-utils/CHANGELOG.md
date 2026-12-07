@@ -53,6 +53,20 @@
 
 * **release:** merge main into next and repair prerelease bootstrap ([3bb219d](https://github.com/fuf-stack/pixels/commit/3bb219d42bbba9bdff8612e27209d142ff26ca63))
 
+## [1.5.1](https://github.com/fuf-stack/pixels/compare/pixel-utils-v1.5.0...pixel-utils-v1.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tailwind-merge to v3.7.1 ([#2037](https://github.com/fuf-stack/pixels/issues/2037)) ([89ae4e7](https://github.com/fuf-stack/pixels/commit/89ae4e7066d4024e18188b3071f5087fbbe6fa2c))
+
+## [1.5.0](https://github.com/fuf-stack/pixels/compare/pixel-utils-v1.4.1...pixel-utils-v1.5.0) (2026-11-18)
+
+
+### Features
+
+* **uniform:** add FieldReset with changed-only submission ([3c1016a](https://github.com/fuf-stack/pixels/commit/3c1016a0ffbe5cf67bf33f39325ace640bf0772f))
+
 ## [1.4.1](https://github.com/fuf-stack/pixels/compare/pixel-utils-v1.4.0...pixel-utils-v1.4.1) (2026-10-19)
 
 

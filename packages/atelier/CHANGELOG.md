@@ -118,6 +118,26 @@
     * @fuf-stack/pixel-utils bumped to 2.0.0-next.1
     * @fuf-stack/pixels bumped to 2.0.0-next.1
 
+## [0.4.4](https://github.com/fuf-stack/pixels/compare/atelier-v0.4.3...atelier-v0.4.4) (2026-12-07)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.1
+    * @fuf-stack/pixels bumped to 1.15.2
+
+## [0.4.3](https://github.com/fuf-stack/pixels/compare/atelier-v0.4.2...atelier-v0.4.3) (2026-11-18)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.0
+    * @fuf-stack/pixels bumped to 1.15.1
+
 ## [0.4.2](https://github.com/fuf-stack/pixels/compare/atelier-v0.4.1...atelier-v0.4.2) (2026-11-13)
 
 

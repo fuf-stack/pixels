@@ -177,6 +177,54 @@
     * @fuf-stack/uniform bumped to 2.0.0-next.1
     * @fuf-stack/veto bumped to 2.0.0-next.1
 
+## [1.1.1](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.0...megapixels-v1.1.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @tanstack/react-virtual to v3.14.27 ([#2041](https://github.com/fuf-stack/pixels/issues/2041)) ([a691d79](https://github.com/fuf-stack/pixels/commit/a691d7903f44f564c55420ebd696647bfeb296f4))
+* **deps:** update dependency @tanstack/react-virtual to v3.14.28 ([#2045](https://github.com/fuf-stack/pixels/issues/2045)) ([13ce118](https://github.com/fuf-stack/pixels/commit/13ce11845ebd49630467a086f50ea6a1f21396ac))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.1
+    * @fuf-stack/pixels bumped to 1.15.2
+    * @fuf-stack/uniform bumped to 1.31.0
+
+## [1.1.0](https://github.com/fuf-stack/pixels/compare/megapixels-v1.0.1...megapixels-v1.1.0) (2026-11-23)
+
+
+### Features
+
+* **uniform:** add readOnly to form fields ([5d80818](https://github.com/fuf-stack/pixels/commit/5d80818de4bf35c5e336b7392bf2ad25e858e8ef))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/uniform bumped to 1.30.0
+
+## [1.0.1](https://github.com/fuf-stack/pixels/compare/megapixels-v1.0.0...megapixels-v1.0.1) (2026-11-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @tanstack/react-virtual to v3.14.25 ([#1981](https://github.com/fuf-stack/pixels/issues/1981)) ([aca33ea](https://github.com/fuf-stack/pixels/commit/aca33ea5a95eaf4ea264bd5c908b3535f0dd2093))
+* **deps:** update dependency @tanstack/react-virtual to v3.14.26 ([#1991](https://github.com/fuf-stack/pixels/issues/1991)) ([b4f11e0](https://github.com/fuf-stack/pixels/commit/b4f11e0b862ac37e75558fb0aa0e008f4707d9a8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.0
+    * @fuf-stack/pixels bumped to 1.15.1
+    * @fuf-stack/uniform bumped to 1.29.0
+
 ## [1.0.0](https://github.com/fuf-stack/pixels/compare/megapixels-v0.17.1...megapixels-v1.0.0) (2026-11-13)
 
 
