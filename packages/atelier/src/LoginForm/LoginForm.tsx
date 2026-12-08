@@ -15,6 +15,8 @@ export interface LoginCredentials {
 export interface LoginFormProps {
   /** Shows an authentication error above the submit button */
   errorMessage?: string;
+  /** Fills the username and password fields when the form first renders */
+  initialValues?: Partial<LoginCredentials>;
   /** Message shown when the username is not a valid email address; defaults to “Enter a valid email address” */
   invalidEmailMessage?: string;
   /** Disables the form and shows a pending submit button; defaults to false */
@@ -48,6 +50,7 @@ const isFilled = (value: unknown) => {
  */
 const LoginForm = ({
   errorMessage = undefined,
+  initialValues = undefined,
   invalidEmailMessage = 'Enter a valid email address',
   loading = false,
   onSignIn,
@@ -99,6 +102,7 @@ const LoginForm = ({
     <Form
       className={{ form: 'space-y-5' }}
       debug={{ disable: true }}
+      initialValues={initialValues}
       name="Sign in"
       onSubmit={handleSignIn}
       validation={validation}

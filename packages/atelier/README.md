@@ -99,6 +99,9 @@ such as a login name. Text-mode usernames and passwords are passed exactly as
 entered. The form validates the fields with Veto and sets the autofill hints
 that browsers and password managers use. It passes the credentials to
 `onSignIn` and stores nothing. Atelier has no authentication backend.
+`initialValues` fills the fields when the form first renders, such as the
+username of the last sign-in or a development account. Keep passwords out of
+production builds.
 
 All copy is set by plain props with English defaults, and Atelier does not build
 sentences from them. When you rename the username field, also set the messages

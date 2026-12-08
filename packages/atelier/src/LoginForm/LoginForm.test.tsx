@@ -180,6 +180,50 @@ describe('LoginForm in text mode', () => {
   });
 });
 
+describe('LoginForm initial values', () => {
+  test('starts with the given credentials and submits them unchanged', async () => {
+    const onSignIn = vi.fn();
+    render(
+      <LoginForm
+        initialValues={{ password: 'secret', username: 'ada' }}
+        onSignIn={onSignIn}
+        usernameType="text"
+      />,
+    );
+
+    expect(screen.getByLabelText('Username')).toHaveValue('ada');
+    expect(screen.getByLabelText('Password')).toHaveValue('secret');
+
+    fireEvent.submit(screen.getByTestId('sign_in'));
+
+    await waitFor(() => {
+      expect(onSignIn).toHaveBeenCalledWith({
+        password: 'secret',
+        username: 'ada',
+      });
+    });
+  });
+
+  test('starts with only the username, such as the last sign-in', () => {
+    render(
+      <LoginForm
+        initialValues={{ username: 'ada@example.com' }}
+        onSignIn={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByLabelText('Email')).toHaveValue('ada@example.com');
+    expect(screen.getByLabelText('Password')).toHaveValue('');
+  });
+
+  test('starts empty without initial values', () => {
+    render(<LoginForm onSignIn={vi.fn()} />);
+
+    expect(screen.getByLabelText('Email')).toHaveValue('');
+    expect(screen.getByLabelText('Password')).toHaveValue('');
+  });
+});
+
 describe('LoginForm state', () => {
   test('ignores submits while sign-in is pending', () => {
     const onSignIn = vi.fn();

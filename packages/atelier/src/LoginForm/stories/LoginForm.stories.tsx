@@ -55,6 +55,23 @@ export const LoginName: Story = {
   },
 };
 
+export const InitialValues: Story = {
+  args: {
+    initialValues: { password: 'demo-password', username: 'ada' },
+    usernameLabel: 'Login name',
+    usernameType: 'text',
+  },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText('Login name')).toHaveValue('ada');
+    await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }));
+    await expect(args.onSignIn).toHaveBeenCalledWith({
+      password: 'demo-password',
+      username: 'ada',
+    });
+  },
+};
+
 export const Loading: Story = { args: { loading: true } };
 
 export const Error: Story = {
