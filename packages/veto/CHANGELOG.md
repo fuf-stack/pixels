@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-next.4](https://github.com/fuf-stack/pixels/compare/veto-v2.0.0-next.3...veto-v2.0.0-next.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* **veto:** report max() and length() errors with refineArray refinements ([77d1d39](https://github.com/fuf-stack/pixels/commit/77d1d39e2bd4557473002571bc012cfe0db872b7))
+
 ## [2.0.0-next.3](https://github.com/fuf-stack/pixels/compare/veto-v2.0.0-next.2...veto-v2.0.0-next.3) (2026-11-23)
 
 

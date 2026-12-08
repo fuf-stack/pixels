@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.0-next.8](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.7...atelier-v1.0.0-next.8) (2026-12-08)
+
+
+### Features
+
+* **atelier:** fill LoginForm fields with initialValues ([855a8bd](https://github.com/fuf-stack/pixels/commit/855a8bdcdd047a8c560f0e6c0472313917029279))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/uniform bumped to 2.0.0-next.9
+    * @fuf-stack/veto bumped to 2.0.0-next.4
+  * devDependencies
+    * @fuf-stack/megapixels bumped to 2.0.0-next.7
+
 ## [1.0.0-next.7](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.6...atelier-v1.0.0-next.7) (2026-12-07)
 
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.0-next.9](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.8...uniform-v2.0.0-next.9) (2026-12-08)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/veto bumped to 2.0.0-next.4
+
 ## [2.0.0-next.8](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.7...uniform-v2.0.0-next.8) (2026-12-07)
 
 
