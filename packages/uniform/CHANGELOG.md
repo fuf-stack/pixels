@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0-next.10](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.9...uniform-v2.0.0-next.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* **uniform:** read the Select slot context with useContext for React 18 ([4ecb0cf](https://github.com/fuf-stack/pixels/commit/4ecb0cf6b39e57baf11e7d991a98cc940fee6069))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixels bumped to 2.0.0-next.8
+
 ## [2.0.0-next.9](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.8...uniform-v2.0.0-next.9) (2026-12-08)
 
 
