@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.0-next.8](https://github.com/fuf-stack/pixels/compare/megapixels-v2.0.0-next.7...megapixels-v2.0.0-next.8) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixels bumped to 2.0.0-next.8
+    * @fuf-stack/uniform bumped to 2.0.0-next.10
+
 ## [2.0.0-next.7](https://github.com/fuf-stack/pixels/compare/megapixels-v2.0.0-next.6...megapixels-v2.0.0-next.7) (2026-12-08)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-next.8](https://github.com/fuf-stack/pixels/compare/pixels-v2.0.0-next.7...pixels-v2.0.0-next.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* **pixels:** treat null Accordion keys like omitted keys ([311a0f8](https://github.com/fuf-stack/pixels/commit/311a0f82fd62265bf76a2a52a6a95f24754cae2b))
+
 ## [2.0.0-next.7](https://github.com/fuf-stack/pixels/compare/pixels-v2.0.0-next.6...pixels-v2.0.0-next.7) (2026-12-07)
 
 
