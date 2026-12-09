@@ -44,12 +44,12 @@ export interface AccordionProps extends Pick<
   accordionItems: AccordionItemProps[];
   /** CSS class name */
   className?: ClassName;
-  /** Initially expanded item indexes */
-  defaultSelectedKeys?: undefined | 'all' | Iterable<number | string>;
+  /** Initially expanded item indexes, `null` expands no item */
+  defaultSelectedKeys?: null | undefined | 'all' | Iterable<number | string>;
   /** Disables the Accordion */
   disabled?: boolean;
-  /** Indexes of disabled items */
-  disabledKeys?: Iterable<number | string>;
+  /** Indexes of disabled items, `null` disables no item */
+  disabledKeys?: null | Iterable<number | string>;
   /** Keeps at least one item expanded after selection */
   disallowEmptySelection?: boolean;
   /** Reserved divider props, group dividers use styling slots */
@@ -58,8 +58,8 @@ export interface AccordionProps extends Pick<
   hideIndicator?: boolean;
   /** Callback when the expanded index keys change */
   onSelectionChange?: (keys: 'all' | Iterable<number | string>) => unknown;
-  /** Selected keys (controlled) */
-  selectedKeys?: undefined | 'all' | Iterable<number | string>;
+  /** Selected keys (controlled), `null` leaves the selection uncontrolled */
+  selectedKeys?: null | undefined | 'all' | Iterable<number | string>;
   /** Single or multiple expanded sections */
   selectionMode?: 'single' | 'multiple';
   /** Enable or disable the divider between each AccordionItem */
@@ -89,7 +89,7 @@ const Accordion = ({
     () => {
       return defaultSelectedKeys === 'all'
         ? 'all'
-        : new Set(Array.from(defaultSelectedKeys, String));
+        : new Set(Array.from(defaultSelectedKeys ?? [], String));
     },
   );
 
@@ -103,7 +103,7 @@ const Accordion = ({
           }),
         )
       : new Set(Array.from(selection, String));
-  const unavailableKeys = new Set(Array.from(disabledKeys, String));
+  const unavailableKeys = new Set(Array.from(disabledKeys ?? [], String));
 
   // classNames from slots
   const variants = styling.resolve(accordionVariants, {
@@ -134,7 +134,7 @@ const Accordion = ({
       nextKeys.add(key);
     }
 
-    if (selectedKeys === undefined) {
+    if (selectedKeys === undefined || selectedKeys === null) {
       setUncontrolledKeys(nextKeys);
     }
     onSelectionChange?.(nextKeys);

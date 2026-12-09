@@ -115,6 +115,23 @@ describe('Selection and keyboard behavior', () => {
     expect(screen.getAllByRole('region')).toHaveLength(3);
   });
 
+  test('treats null keys like omitted keys', () => {
+    render(
+      <Accordion
+        accordionItems={accordionItems}
+        defaultSelectedKeys={null}
+        disabledKeys={null}
+        selectedKeys={null}
+      />,
+    );
+    expect(screen.queryAllByRole('region')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'First' }));
+    expect(screen.getByRole('button', { name: 'First' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  });
+
   test('moves between enabled headings without handling keys inside panels', () => {
     render(
       <Accordion

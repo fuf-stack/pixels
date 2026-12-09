@@ -9,7 +9,8 @@ Expandable sections with titles, optional subtitles and single or multiple selec
 />
 ```
 
-Keys are item indexes, accepted as strings or numbers. Use `selectedKeys` and
+Keys are item indexes, accepted as strings or numbers; `null` behaves like an
+omitted prop. Use `selectedKeys` and
 `onSelectionChange` for controlled expansion; callbacks receive string keys.
 `'all'` expands every item. `disallowEmptySelection` keeps the final selected
 panel open. Disabled headings are skipped by Arrow Up/Down, Home and End.
