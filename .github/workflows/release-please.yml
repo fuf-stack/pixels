@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write
@@ -114,7 +114,7 @@ jobs:
   # see: https://github.com/googleapis/release-please/issues/1870#issuecomment-1748390833
   # Only runs on main branch (not for prerelease branches)
   check-conflicting-prs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pull-requests: write
       repository-projects: read # needed for 'gh pr edit' https://github.com/cli/cli/issues/6274
@@ -162,7 +162,7 @@ jobs:
 
   release-please-rebase:
     needs: check-conflicting-prs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write

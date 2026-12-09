@@ -21,7 +21,7 @@ concurrency:
 jobs:
   lint:
     name: Lint and dependency boundaries
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
@@ -34,7 +34,7 @@ jobs:
 
   unit-tests:
     name: Unit tests and coverage
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -76,7 +76,7 @@ jobs:
 
   storybook-shards:
     name: Storybook tests (${{ matrix.shard }}/4)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       # Each shard gets its own browser and runner, preserving focus isolation.
@@ -99,7 +99,7 @@ jobs:
     name: Storybook tests
     needs: [storybook-shards]
     if: ${{ always() }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 1
     steps:
       - name: Verify all Storybook shards passed
@@ -135,7 +135,7 @@ jobs:
 
   package-smoke:
     name: Package smoke tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -150,7 +150,7 @@ jobs:
     # SONAR_TOKEN is unavailable to fork PRs, so analysis remains push-only.
     if: ${{ github.event_name == 'push' && !startsWith(github.ref, 'refs/heads/renovate/') && !startsWith(github.ref, 'refs/heads/release-please') }}
     needs: [unit-tests]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
