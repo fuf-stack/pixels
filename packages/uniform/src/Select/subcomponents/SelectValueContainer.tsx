@@ -1,6 +1,6 @@
 import type { ReactNode, SyntheticEvent } from 'react';
 
-import { use } from 'react';
+import { useContext } from 'react';
 import { components } from 'react-select';
 
 import { SelectSlotContext } from './SelectContext';
@@ -70,7 +70,8 @@ const SelectValueContainer = (props: SelectValueContainerProps) => {
   const { selectProps } = props;
   const { endContent, startContent } = selectProps as typeof selectProps &
     ReactSelectContentProps;
-  const classNames = use(SelectSlotContext);
+  // useContext instead of use() keeps the React >=18 peer range working
+  const classNames = useContext(SelectSlotContext);
 
   return (
     <>
