@@ -1,5 +1,6 @@
 import type { TVClassName, TVProps } from '@fuf-stack/pixel-utils';
 import type { ReactNode } from 'react';
+import type { InputValueTransform } from '../hooks/useInputValueTransform';
 
 import { Textarea as HeroTextArea } from '@heroui/input';
 
@@ -44,6 +45,8 @@ export interface TextAreaProps extends VariantProps {
   debounceDelay?: number;
   /** Determines if the TextArea is disabled or not. */
   disabled?: boolean;
+  /** Displays content at the end of the text area */
+  endContent?: ReactNode;
   /** Label displayed above the TextArea. */
   label?: ReactNode;
   /** Name the TextArea is registered at in HTML forms (react-hook-form). */
@@ -52,8 +55,12 @@ export interface TextAreaProps extends VariantProps {
   placeholder?: string;
   /** Prevents changes while keeping the text area focusable and its value in validation and submission */
   readOnly?: boolean;
+  /** Displays content at the start of the text area */
+  startContent?: ReactNode;
   /** Id to grab element in internal tests. */
   testId?: string;
+  /** Converts between display and form values */
+  transform?: InputValueTransform<string>;
 }
 
 /**
@@ -63,8 +70,10 @@ const TextArea = ({
   children = null,
   className: _className = undefined,
   debounceDelay = 300,
+  endContent = undefined,
   name,
   placeholder = ' ',
+  startContent = undefined,
   ...uniformFieldProps
 }: TextAreaProps) => {
   const {
@@ -113,6 +122,7 @@ const TextArea = ({
         inputWrapper: classNames.inputWrapper,
       }}
       data-testid={testId}
+      endContent={endContent}
       errorMessage={errorMessage}
       id={testId}
       isDisabled={disabled}
@@ -125,6 +135,7 @@ const TextArea = ({
       onBlur={onBlur}
       onChange={onChange}
       placeholder={placeholder}
+      startContent={startContent}
       value={value}
       variant="bordered"
     >

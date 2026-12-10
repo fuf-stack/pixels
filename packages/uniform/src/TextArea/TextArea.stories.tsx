@@ -1,13 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { FaRegCommentDots } from 'react-icons/fa';
+
 import { action } from 'storybook/actions';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { string, veto } from '@fuf-stack/veto';
 
 import Form from '../Form';
 import SubmitButton from '../SubmitButton';
 import TextArea from './TextArea';
+
+const onSubmit = fn(action('onSubmit'));
 
 const meta: Meta<typeof TextArea> = {
   title: 'uniform/TextArea',
@@ -17,7 +21,7 @@ const meta: Meta<typeof TextArea> = {
       return (
         <Form
           className={{ form: 'min-w-60' }}
-          onSubmit={action('onSubmit')}
+          onSubmit={onSubmit}
           {...(parameters?.formProps ?? {})}
         >
           <Story />
@@ -119,6 +123,56 @@ export const Invalid: Story = {
     await waitFor(() => {
       expect(input.getAttribute('aria-invalid')).toBe('true');
       expect(canvas.getByTestId('textareafield_error')).toBeVisible();
+    });
+  },
+};
+
+export const WithStartAndEndContent: Story = {
+  args: {
+    endContent: <span className="text-default-400 text-small">max. 500</span>,
+    label: 'Comment',
+    name: 'textareaField',
+    startContent: <FaRegCommentDots aria-hidden="true" />,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('max. 500')).toBeVisible();
+  },
+};
+
+export const WithValueTransform: Story = {
+  parameters: {
+    formProps: {
+      initialValues: { tags: ['design', 'frontend'] },
+    },
+  },
+  args: {
+    debounceDelay: 0,
+    label: 'Tags (one per line, stored as array)',
+    name: 'tags',
+    transform: {
+      // Form stores an array of tags, display one tag per line
+      toDisplayValue: (value) => {
+        return Array.isArray(value) ? value.join('\n') : '';
+      },
+      // Split lines into tags, keeping empty lines so typing round-trips
+      toFormValue: (value: string) => {
+        return value === '' ? [] : value.split('\n');
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+    const textarea = canvas.getByTestId('tags');
+    await expect(textarea).toHaveValue('design\nfrontend');
+    await userEvent.type(textarea, '{enter}testing');
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith(
+        { tags: ['design', 'frontend', 'testing'] },
+        expect.anything(),
+      );
     });
   },
 };
