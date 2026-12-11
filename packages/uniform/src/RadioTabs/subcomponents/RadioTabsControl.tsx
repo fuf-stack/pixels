@@ -14,7 +14,13 @@ import RadioTabsList from './RadioTabsList';
 
 interface RadioTabsControlProps extends Pick<
   RadioTabsProps,
-  'className' | 'fullWidth' | 'inline' | 'options' | 'variant'
+  | 'className'
+  | 'endContent'
+  | 'fullWidth'
+  | 'inline'
+  | 'options'
+  | 'startContent'
+  | 'variant'
 > {
   /** Bound field values, interactions and metadata */
   field: UniformField<unknown, string | number | boolean>;
@@ -28,9 +34,11 @@ interface RadioTabsControlProps extends Pick<
 const RadioTabsControl = ({
   field,
   className,
+  endContent,
   fullWidth,
   inline,
   options,
+  startContent,
   variant,
 }: RadioTabsControlProps) => {
   const {
@@ -68,6 +76,7 @@ const RadioTabsControl = ({
   const variants = styling.resolve(radioTabsVariants, {
     fullWidth,
     hasContent,
+    hasStartOrEndContent: !!startContent || !!endContent,
     invalid,
     readOnly,
     appearance: variant ?? 'solid',
@@ -164,10 +173,12 @@ const RadioTabsControl = ({
           className={classNames}
           describedBy={describedBy}
           disabled={disabled}
+          endContent={endContent}
           label={ariaLabel}
           onChange={handleChange}
           options={options}
           selectedKey={value != null ? String(value) : ''}
+          startContent={startContent}
           testId={getOptionTestId}
           variant={variant}
         />

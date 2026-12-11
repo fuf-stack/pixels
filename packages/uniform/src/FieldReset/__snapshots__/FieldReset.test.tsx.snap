@@ -1839,6 +1839,178 @@ exports[`Story Snapshots > Reset 1`] = `
 </div>
 `;
 
+exports[`Story Snapshots > ResetRadioTabs 1`] = `
+<div>
+  <div
+    class="flex w-full flex-row justify-between gap-6"
+    data-component="form"
+  >
+    <form
+      class="grow min-w-60"
+      data-form-is-valid="true"
+      data-testid=""
+      novalidate=""
+    >
+      <div
+        class="min-w-0"
+        data-component="field-reset"
+        data-slot="base"
+      >
+        <div
+          aria-labelledby="uniform-«replaced-aria-id»-label"
+          class="group flex w-full flex-col relative"
+          data-component="radio-tabs"
+          data-invalid="false"
+          data-required="false"
+          data-slot="base"
+          data-testid="region"
+          id="uniform-«replaced-aria-id»"
+          role="group"
+        >
+          <div
+            class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger inline-flex relative"
+            data-slot="label"
+            id="uniform-«replaced-aria-id»-label"
+          >
+            Region
+          </div>
+          <div
+            class="flex flex-col flex-wrap gap-2"
+            data-slot="wrapper"
+          >
+            <template />
+            <div
+              class="react-aria-Tabs"
+              data-focused="true"
+              data-orientation="horizontal"
+              data-placement="top"
+              data-rac=""
+              data-slot="tabWrapper"
+              data-vertical="horizontal"
+            >
+              <div
+                class="inline-flex w-full items-center gap-2 rounded-medium p-1 bg-default-100"
+                data-slot="base"
+              >
+                <div
+                  aria-label="Region"
+                  aria-orientation="horizontal"
+                  class="relative flex h-fit w-full flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-none bg-transparent p-0 dark:bg-transparent"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-orientation="horizontal"
+                  data-rac=""
+                  data-slot="tabList"
+                  id="react-aria-«replaced-aria-id»"
+                  role="tablist"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute z-0 rounded-small bg-background shadow-small transition-[left,top,width,height] duration-250 ease-out motion-reduce:transition-none dark:bg-default"
+                    data-animated="true"
+                    data-initialized="true"
+                    data-slot="cursor"
+                    style="left: 0px; top: 0px; width: 0px; height: 0px;"
+                  />
+                  <div
+                    aria-selected="true"
+                    class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                    data-collection="react-aria-«replaced-aria-id»"
+                    data-focus="true"
+                    data-focused="true"
+                    data-key="eu"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-selected="true"
+                    data-slot="tab"
+                    data-testid="region_option_eu"
+                    id="react-aria-«replaced-aria-id»-tab-eu"
+                    role="tab"
+                    tabindex="0"
+                  >
+                    <span
+                      class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                      data-slot="tabContent"
+                    >
+                      EU
+                    </span>
+                  </div>
+                  <div
+                    aria-selected="false"
+                    class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                    data-collection="react-aria-«replaced-aria-id»"
+                    data-key="us"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-slot="tab"
+                    data-testid="region_option_us"
+                    id="react-aria-«replaced-aria-id»-tab-us"
+                    role="tab"
+                    tabindex="-1"
+                  >
+                    <span
+                      class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                      data-slot="tabContent"
+                    >
+                      US
+                    </span>
+                  </div>
+                  <div
+                    aria-selected="false"
+                    class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                    data-collection="react-aria-«replaced-aria-id»"
+                    data-key="asia"
+                    data-rac=""
+                    data-react-aria-pressable="true"
+                    data-slot="tab"
+                    data-testid="region_option_asia"
+                    id="react-aria-«replaced-aria-id»-tab-asia"
+                    role="tab"
+                    tabindex="-1"
+                  >
+                    <span
+                      class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                      data-slot="tabContent"
+                    >
+                      Asia
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="flex shrink-0 items-center empty:hidden pe-2"
+                  data-slot="end-content"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <span
+          aria-live="polite"
+          class="sr-only"
+          data-slot="announcement"
+        />
+      </div>
+      <div
+        class="mt-4 flex justify-end"
+      >
+        <button
+          aria-label="Submit form"
+          class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-10 min-w-20 gap-2 rounded-medium px-4 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-default text-default-foreground data-[hover=true]:opacity-hover"
+          data-component="submit-button"
+          data-rac=""
+          data-react-aria-pressable="true"
+          data-testid="form_submit_button"
+          id="react-aria-«replaced-aria-id»"
+          tabindex="0"
+          type="submit"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+`;
+
 exports[`Story Snapshots > ResetSelect 1`] = `
 <div>
   <div
@@ -2346,7 +2518,7 @@ exports[`Story Snapshots > ResetTextArea 1`] = `
               role="presentation"
             >
               <div
-                class="inline-flex w-full items-start gap-2"
+                class="inline-flex w-full items-start gap-2 [&>:not([data-slot=input])]:shrink-0"
                 data-slot="inner-wrapper"
               >
                 <textarea

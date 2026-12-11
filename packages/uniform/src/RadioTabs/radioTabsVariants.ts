@@ -16,6 +16,8 @@ export const radioTabsVariants = tv({
       'flex w-full flex-col',
       'relative',
     ],
+    /** Content after the tab list, hidden when it renders nothing (e.g. an inactive FieldReset action) */
+    endContent: 'flex shrink-0 items-center empty:hidden',
     /** Highlight behind the selected tab */
     cursor: [
       '',
@@ -28,6 +30,8 @@ export const radioTabsVariants = tv({
     ],
     /** Label above the selection */
     label: [fieldLabelVariants.base, 'inline-flex', 'relative'],
+    /** Content before the tab list, hidden when it renders nothing */
+    startContent: 'flex shrink-0 items-center empty:hidden',
     /** Selectable tab button */
     tab: [
       '',
@@ -40,7 +44,7 @@ export const radioTabsVariants = tv({
       // reduced motion
       'motion-reduce:transition-none',
     ],
-    /** Container around the tab list */
+    /** Container around the tab list and its start and end content */
     tabBase: ['', 'inline-flex w-full'],
     /** Text and icons inside a tab */
     tabContent: [
@@ -88,6 +92,9 @@ export const radioTabsVariants = tv({
         tabWrapper: 'w-full',
       },
     },
+    hasStartOrEndContent: {
+      true: { tabBase: 'items-center gap-2' },
+    },
     invalid: {
       true: {
         tabWrapper: 'rounded-medium border-2 !border-danger',
@@ -114,6 +121,38 @@ export const radioTabsVariants = tv({
       },
     },
   },
+  compoundVariants: [
+    // Extend the tab list surface around start and end content, so they
+    // visually belong to the tabs. Tabs with panels keep their own border.
+    {
+      appearance: ['solid', 'bordered'],
+      hasContent: false,
+      hasStartOrEndContent: true,
+      class: {
+        endContent: 'pe-2',
+        startContent: 'ps-2',
+        tabBase: 'rounded-medium p-1',
+        // the tab list clips overflow, its own radius would cut the corners
+        // of the selected tab once the padding moves to the container
+        tabList: 'rounded-none bg-transparent p-0 dark:bg-transparent',
+      },
+    },
+    {
+      appearance: 'solid',
+      hasContent: false,
+      hasStartOrEndContent: true,
+      class: { tabBase: 'bg-default-100' },
+    },
+    {
+      appearance: 'bordered',
+      hasContent: false,
+      hasStartOrEndContent: true,
+      class: {
+        tabBase: 'border-2 border-default-200 shadow-xs',
+        tabList: 'border-0 shadow-none',
+      },
+    },
+  ],
 });
 
 export type VariantProps = TVProps<typeof radioTabsVariants>;

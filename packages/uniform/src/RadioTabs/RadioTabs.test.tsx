@@ -28,6 +28,8 @@ describe('Story Snapshots', () => {
     Invalid: stories.Invalid,
     InvalidWithContent: stories.InvalidWithContent,
     FullWidth: stories.FullWidth,
+    WithStartAndEndContent: stories.WithStartAndEndContent,
+    WithValueTransform: stories.WithValueTransform,
   });
 });
 
@@ -125,5 +127,45 @@ describe('Owned tab selection field', () => {
     expect(no).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(screen.getByRole('tab', { name: 'Yes' }));
     expect(no).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('renders start and end content beside the tabs and converts values with transform', async () => {
+    const submit = vi.fn();
+    render(
+      <Form initialValues={{ choice: 'B' }} onSubmit={submit}>
+        <RadioTabs
+          endContent={<span>end</span>}
+          label="Choice"
+          name="choice"
+          options={[
+            { label: 'A', value: 'a' },
+            { label: 'B', value: 'b' },
+          ]}
+          startContent={<span>start</span>}
+          transform={{
+            toDisplayValue: (value) => {
+              return String(value ?? '').toLowerCase();
+            },
+            toFormValue: (value) => {
+              return String(value).toUpperCase();
+            },
+          }}
+        />
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const tabList = screen.getByRole('tablist');
+    const base = tabList.closest('[data-slot="base"]');
+    expect(base).toContainElement(screen.getByText('start'));
+    expect(base).toContainElement(screen.getByText('end'));
+    expect(tabList).not.toContainElement(screen.getByText('end'));
+    expect(screen.getByRole('tab', { name: 'B' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await userEvent.click(screen.getByRole('tab', { name: 'A' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(submit).toHaveBeenCalled());
+    expect(submit.mock.calls[0][0]).toEqual({ choice: 'A' });
   });
 });

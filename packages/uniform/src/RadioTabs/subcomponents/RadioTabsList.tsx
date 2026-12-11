@@ -1,4 +1,4 @@
-import type { Key } from 'react';
+import type { Key, ReactNode } from 'react';
 import type { RadioTabsProps } from '../RadioTabs';
 import type { RadioTabsClassNames } from '../radioTabsVariants';
 
@@ -14,6 +14,8 @@ interface RadioTabsListProps {
   describedBy: string | undefined;
   /** Disables the field */
   disabled: boolean | undefined;
+  /** Content after the tab list */
+  endContent: ReactNode;
   /** Field label */
   label: string;
   /** Callback with the selected option's string value */
@@ -22,6 +24,8 @@ interface RadioTabsListProps {
   options: RadioTabsProps['options'];
   /** Selected option's string value */
   selectedKey: string;
+  /** Content before the tab list */
+  startContent: ReactNode;
   /** HTML data-testid attribute for e2e tests */
   testId: (value: string | number | boolean, explicit?: string) => string;
   /** Tab appearance */
@@ -37,10 +41,12 @@ const RadioTabsList = ({
   className: classNames,
   describedBy,
   disabled,
+  endContent,
   label,
   onChange,
   options,
   selectedKey,
+  startContent,
   testId,
   variant,
 }: RadioTabsListProps) => {
@@ -122,6 +128,11 @@ const RadioTabsList = ({
       selectedKey={selectedKey}
     >
       <div className={classNames.tabBase} data-slot="base">
+        {startContent ? (
+          <div className={classNames.startContent} data-slot="start-content">
+            {startContent}
+          </div>
+        ) : null}
         <TabList
           ref={setList}
           aria-describedby={describedBy}
@@ -159,6 +170,11 @@ const RadioTabsList = ({
             );
           })}
         </TabList>
+        {endContent ? (
+          <div className={classNames.endContent} data-slot="end-content">
+            {endContent}
+          </div>
+        ) : null}
       </div>
       {options.map((option) => {
         return option.content != null ? (

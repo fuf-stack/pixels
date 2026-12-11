@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { FaRoute } from 'react-icons/fa';
+
 import { action } from 'storybook/actions';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
@@ -15,6 +17,8 @@ import RadioTabs from '../RadioTabs';
 // Story base setup
 // -----------------------------------------------------------------------------
 
+const onSubmit = fn(action('onSubmit'));
+
 const meta: Meta<typeof RadioTabs> = {
   title: 'uniform/RadioTabs',
   component: RadioTabs,
@@ -23,7 +27,7 @@ const meta: Meta<typeof RadioTabs> = {
       return (
         <Form
           className={{ form: 'min-w-60' }}
-          onSubmit={action('onSubmit')}
+          onSubmit={onSubmit}
           {...(parameters?.formProps ?? {})}
         >
           <Story />
@@ -339,6 +343,80 @@ export const FullWidth: Story = {
       { value: 'option_2', label: 'Option 2' },
       { value: 'option_3', label: 'Option 3' },
     ],
+  },
+};
+
+const travelOptions = [
+  { value: 'train', label: '🚆 Train' },
+  { value: 'bike', label: '🚲 Bike' },
+  { value: 'rocket', label: '🚀 Rocket' },
+];
+
+export const WithStartAndEndContent: Story = {
+  args: {
+    endContent: <span className="text-small text-default-500">daily</span>,
+    label: 'How do you get to work?',
+    name: 'radioTabsField',
+    options: travelOptions,
+    startContent: <FaRoute aria-hidden="true" />,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const tabList = canvas.getByRole('tablist');
+    const base = tabList.closest('[data-slot="base"]');
+    // content sits beside the tab list, outside the tablist role
+    await expect(base).toContainElement(canvas.getByText('daily'));
+    await expect(tabList).not.toContainElement(canvas.getByText('daily'));
+  },
+};
+
+interface Commute {
+  co2PerKm: number;
+  mode: string;
+}
+
+const commuteData: Record<string, Commute> = {
+  bike: { mode: 'bike', co2PerKm: 0 },
+  rocket: { mode: 'rocket', co2PerKm: 9000 },
+  train: { mode: 'train', co2PerKm: 35 },
+};
+
+export const WithValueTransform: Story = {
+  parameters: {
+    formProps: {
+      initialValues: { commute: commuteData.bike },
+    },
+  },
+  args: {
+    label: 'How do you get to work? (stored as object with CO2 per km)',
+    name: 'commute',
+    options: travelOptions,
+    transform: {
+      // Form stores the commute object, tabs display its mode
+      toDisplayValue: (value) => {
+        return (value as Commute | undefined)?.mode ?? '';
+      },
+      // Selected mode is stored as the matching commute object
+      toFormValue: (value) => {
+        return commuteData[String(value)] ?? null;
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('tab', { name: /Bike/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await userEvent.click(canvas.getByRole('tab', { name: /Train/ }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith(
+        { commute: commuteData.train },
+        expect.anything(),
+      );
+    });
   },
 };
 

@@ -1922,3 +1922,335 @@ exports[`Story Snapshots > WithInitialValue 1`] = `
   </div>
 </div>
 `;
+
+exports[`Story Snapshots > WithStartAndEndContent 1`] = `
+<div>
+  <div
+    class="flex w-full flex-row justify-between gap-6"
+    data-component="form"
+  >
+    <form
+      class="grow min-w-60"
+      data-form-is-valid="true"
+      data-testid=""
+      novalidate=""
+    >
+      <div
+        aria-labelledby="uniform-«replaced-aria-id»-label"
+        class="group flex w-full flex-col relative"
+        data-component="radio-tabs"
+        data-invalid="false"
+        data-required="false"
+        data-slot="base"
+        data-testid="radiotabsfield"
+        id="uniform-«replaced-aria-id»"
+        role="group"
+      >
+        <div
+          class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger inline-flex relative"
+          data-slot="label"
+          id="uniform-«replaced-aria-id»-label"
+        >
+          How do you get to work?
+        </div>
+        <div
+          class="flex flex-col flex-wrap gap-2"
+          data-slot="wrapper"
+        >
+          <template />
+          <div
+            class="react-aria-Tabs"
+            data-orientation="horizontal"
+            data-placement="top"
+            data-rac=""
+            data-slot="tabWrapper"
+            data-vertical="horizontal"
+          >
+            <div
+              class="inline-flex w-full items-center gap-2 rounded-medium p-1 bg-default-100"
+              data-slot="base"
+            >
+              <div
+                class="flex shrink-0 items-center empty:hidden ps-2"
+                data-slot="start-content"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="currentColor"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-width="0"
+                  viewBox="0 0 512 512"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M416 320h-96c-17.6 0-32-14.4-32-32s14.4-32 32-32h96s96-107 96-160-43-96-96-96-96 43-96 96c0 25.5 22.2 63.4 45.3 96H320c-52.9 0-96 43.1-96 96s43.1 96 96 96h96c17.6 0 32 14.4 32 32s-14.4 32-32 32H185.5c-16 24.8-33.8 47.7-47.3 64H416c52.9 0 96-43.1 96-96s-43.1-96-96-96zm0-256c17.7 0 32 14.3 32 32s-14.3 32-32 32-32-14.3-32-32 14.3-32 32-32zM96 256c-53 0-96 43-96 96s96 160 96 160 96-107 96-160-43-96-96-96zm0 128c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32z"
+                  />
+                </svg>
+              </div>
+              <div
+                aria-label="How do you get to work?"
+                aria-orientation="horizontal"
+                class="relative flex h-fit w-full flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-none bg-transparent p-0 dark:bg-transparent"
+                data-collection="react-aria-«replaced-aria-id»"
+                data-orientation="horizontal"
+                data-rac=""
+                data-slot="tabList"
+                id="react-aria-«replaced-aria-id»"
+                role="tablist"
+              >
+                <div
+                  aria-selected="false"
+                  class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-key="train"
+                  data-rac=""
+                  data-react-aria-pressable="true"
+                  data-slot="tab"
+                  data-testid="radiotabsfield_option_train"
+                  id="react-aria-«replaced-aria-id»-tab-train"
+                  role="tab"
+                  tabindex="-1"
+                >
+                  <span
+                    class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                    data-slot="tabContent"
+                  >
+                    🚆 Train
+                  </span>
+                </div>
+                <div
+                  aria-selected="false"
+                  class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-key="bike"
+                  data-rac=""
+                  data-react-aria-pressable="true"
+                  data-slot="tab"
+                  data-testid="radiotabsfield_option_bike"
+                  id="react-aria-«replaced-aria-id»-tab-bike"
+                  role="tab"
+                  tabindex="-1"
+                >
+                  <span
+                    class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                    data-slot="tabContent"
+                  >
+                    🚲 Bike
+                  </span>
+                </div>
+                <div
+                  aria-selected="false"
+                  class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-key="rocket"
+                  data-rac=""
+                  data-react-aria-pressable="true"
+                  data-slot="tab"
+                  data-testid="radiotabsfield_option_rocket"
+                  id="react-aria-«replaced-aria-id»-tab-rocket"
+                  role="tab"
+                  tabindex="-1"
+                >
+                  <span
+                    class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                    data-slot="tabContent"
+                  >
+                    🚀 Rocket
+                  </span>
+                </div>
+              </div>
+              <div
+                class="flex shrink-0 items-center empty:hidden pe-2"
+                data-slot="end-content"
+              >
+                <span
+                  class="text-small text-default-500"
+                >
+                  daily
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="mt-4 flex justify-end"
+      >
+        <button
+          aria-label="Submit form"
+          class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-10 min-w-20 gap-2 rounded-medium px-4 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-success text-white data-[hover=true]:opacity-hover"
+          data-component="submit-button"
+          data-rac=""
+          data-react-aria-pressable="true"
+          data-testid="form_submit_button"
+          id="react-aria-«replaced-aria-id»"
+          tabindex="0"
+          type="submit"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+`;
+
+exports[`Story Snapshots > WithValueTransform 1`] = `
+<div>
+  <div
+    class="flex w-full flex-row justify-between gap-6"
+    data-component="form"
+  >
+    <form
+      class="grow min-w-60"
+      data-form-is-valid="true"
+      data-testid=""
+      novalidate=""
+    >
+      <div
+        aria-labelledby="uniform-«replaced-aria-id»-label"
+        class="group flex w-full flex-col relative"
+        data-component="radio-tabs"
+        data-invalid="false"
+        data-required="false"
+        data-slot="base"
+        data-testid="commute"
+        id="uniform-«replaced-aria-id»"
+        role="group"
+      >
+        <div
+          class="cursor-default pb-1.5 text-small text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger inline-flex relative"
+          data-slot="label"
+          id="uniform-«replaced-aria-id»-label"
+        >
+          How do you get to work? (stored as object with CO2 per km)
+        </div>
+        <div
+          class="flex flex-col flex-wrap gap-2"
+          data-slot="wrapper"
+        >
+          <template />
+          <div
+            class="react-aria-Tabs"
+            data-orientation="horizontal"
+            data-placement="top"
+            data-rac=""
+            data-slot="tabWrapper"
+            data-vertical="horizontal"
+          >
+            <div
+              class="inline-flex w-full"
+              data-slot="base"
+            >
+              <div
+                aria-label="How do you get to work? (stored as object with CO2 per km)"
+                aria-orientation="horizontal"
+                class="relative flex h-fit w-full flex-nowrap items-center gap-2 overflow-x-auto rounded-medium bg-default-100 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                data-collection="react-aria-«replaced-aria-id»"
+                data-orientation="horizontal"
+                data-rac=""
+                data-slot="tabList"
+                id="react-aria-«replaced-aria-id»"
+                role="tablist"
+              >
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute z-0 rounded-small bg-background shadow-small transition-[left,top,width,height] duration-250 ease-out motion-reduce:transition-none dark:bg-default"
+                  data-animated="true"
+                  data-initialized="true"
+                  data-slot="cursor"
+                  style="left: 0px; top: 0px; width: 0px; height: 0px;"
+                />
+                <div
+                  aria-selected="true"
+                  class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-key="train"
+                  data-rac=""
+                  data-react-aria-pressable="true"
+                  data-selected="true"
+                  data-slot="tab"
+                  data-testid="commute_option_train"
+                  id="react-aria-«replaced-aria-id»-tab-train"
+                  role="tab"
+                  tabindex="0"
+                >
+                  <span
+                    class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                    data-slot="tabContent"
+                  >
+                    🚆 Train
+                  </span>
+                </div>
+                <div
+                  aria-selected="false"
+                  class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-key="bike"
+                  data-rac=""
+                  data-react-aria-pressable="true"
+                  data-slot="tab"
+                  data-testid="commute_option_bike"
+                  id="react-aria-«replaced-aria-id»-tab-bike"
+                  role="tab"
+                  tabindex="-1"
+                >
+                  <span
+                    class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                    data-slot="tabContent"
+                  >
+                    🚲 Bike
+                  </span>
+                </div>
+                <div
+                  aria-selected="false"
+                  class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
+                  data-collection="react-aria-«replaced-aria-id»"
+                  data-key="rocket"
+                  data-rac=""
+                  data-react-aria-pressable="true"
+                  data-slot="tab"
+                  data-testid="commute_option_rocket"
+                  id="react-aria-«replaced-aria-id»-tab-rocket"
+                  role="tab"
+                  tabindex="-1"
+                >
+                  <span
+                    class="relative z-10 whitespace-nowrap text-foreground transition-colors group-data-[selected=true]:text-default-foreground motion-reduce:transition-none"
+                    data-slot="tabContent"
+                  >
+                    🚀 Rocket
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="mt-4 flex justify-end"
+      >
+        <button
+          aria-label="Submit form"
+          class="group tap-highlight-transparent group relative z-0 box-border inline-flex items-center justify-center appearance-none font-normal whitespace-nowrap subpixel-antialiased select-none transform-gpu cursor-pointer overflow-hidden tap-highlight-transparent data-[pressed=true]:scale-[0.97] outline-transparent outline-solid data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus h-10 min-w-20 gap-2 rounded-medium px-4 text-small [&>svg]:max-w-[theme(spacing.8)] transition-transform-colors-opacity motion-reduce:transition-none bg-success text-white data-[hover=true]:opacity-hover"
+          data-component="submit-button"
+          data-focus="true"
+          data-focused="true"
+          data-hover="true"
+          data-hovered="true"
+          data-rac=""
+          data-react-aria-pressable="true"
+          data-testid="form_submit_button"
+          id="react-aria-«replaced-aria-id»"
+          tabindex="0"
+          type="submit"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+`;
