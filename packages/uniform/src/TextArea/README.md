@@ -17,6 +17,9 @@ import TextArea from '@fuf-stack/uniform/TextArea';
 
 - Grows from three to eight rows as content changes.
 - Uses the same 300 ms default debounce and blur flushing as Input.
+- `startContent` and `endContent` render inside the bordered surface, top-aligned
+  beside the text, so `FieldReset`'s `resetAction` fits in `endContent`.
+- `transform` converts between the displayed text and the form value, as on Input.
 
 [Props](TextArea.tsx) · [Stories](stories/TextArea.stories.tsx)
 

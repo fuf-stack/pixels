@@ -2,6 +2,12 @@ import type { Story } from './FieldReset.storySetup';
 
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { string, veto } from '@fuf-stack/veto';
+
+import Form from '../../Form';
+import SubmitButton from '../../SubmitButton';
+import TextArea from '../../TextArea';
+import FieldReset from '../FieldReset';
 import { onSubmit, meta as sharedMeta } from './FieldReset.storySetup';
 
 const meta: typeof sharedMeta = {
@@ -116,6 +122,78 @@ export const ResetSelect: Story = {
     });
     await expect(
       body.queryByTestId('storagetier_select_option_performance'),
+    ).not.toBeInTheDocument();
+  },
+};
+
+const descriptionResetValue = 'Primary database server';
+
+const TextAreaFieldResetForm = () => {
+  return (
+    <Form
+      className={{ form: 'min-w-60' }}
+      onSubmit={onSubmit}
+      validation={veto({ description: string().optional() })}
+    >
+      <FieldReset name="description" resetValue={descriptionResetValue}>
+        {({ transform, resetAction }) => {
+          return (
+            <TextArea
+              debounceDelay={0}
+              endContent={resetAction}
+              label="Description"
+              name="description"
+              transform={transform}
+            />
+          );
+        }}
+      </FieldReset>
+      <div className="mt-4 flex justify-end">
+        {/* keep the example accessible with the existing button palette */}
+        <SubmitButton color="default" />
+      </div>
+    </Form>
+  );
+};
+
+export const ResetTextArea: Story = {
+  render: () => {
+    return <TextAreaFieldResetForm />;
+  },
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+    const description = canvas.getByRole('textbox', { name: /Description/ });
+
+    // reset value is shown initially, reset action is hidden
+    await expect(description).toHaveValue(descriptionResetValue);
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to original: description' }),
+    ).not.toBeInTheDocument();
+
+    // change value
+    await userEvent.type(description, ' (EU)');
+    await userEvent.tab();
+    const reset = canvas.getByRole('button', {
+      name: 'Reset to original: description',
+    });
+    await expect(reset.closest('[data-slot="input-wrapper"]')).toBe(
+      description.closest('[data-slot="input-wrapper"]'),
+    );
+
+    // changed value is submitted
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await expect(onSubmit).toHaveBeenCalledWith(
+      { description: `${descriptionResetValue} (EU)` },
+      expect.anything(),
+    );
+
+    // reset to original value and focus the text area
+    await userEvent.click(reset);
+    await expect(description).toHaveValue(descriptionResetValue);
+    await expect(description).toHaveFocus();
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to original: description' }),
     ).not.toBeInTheDocument();
   },
 };

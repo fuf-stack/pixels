@@ -28,6 +28,7 @@ and the comparison value, independent of `Form.initialValues`. Pass the supplied
 `transform` to the matching field. No field hook or form submission changes are
 needed. For array-valued fields, specify the display type, e.g. `FieldReset<string[]>`.
 For `Select`, use `FieldReset<unknown>` and pass `resetAction` to its `endContent`.
+`TextArea` takes `transform` and `endContent` the same way as `Input`.
 
 `include="changed"` is the default: unchanged values are displayed but omitted
 from form data. Editing stores the update; returning to `resetValue` or pressing

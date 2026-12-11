@@ -11,7 +11,10 @@ import TextareaAutosize from 'react-textarea-autosize';
 
 import { getFieldControlProps } from '../../helpers/fieldProps/fieldProps';
 
-interface TextAreaInputProps extends Pick<TextAreaProps, 'placeholder'> {
+interface TextAreaInputProps extends Pick<
+  TextAreaProps,
+  'endContent' | 'placeholder' | 'startContent'
+> {
   /** CSS class name */
   className: TextAreaClassNames;
   /** Bound field values, interactions and metadata */
@@ -34,12 +37,14 @@ interface TextAreaInputProps extends Pick<TextAreaProps, 'placeholder'> {
  */
 const TextAreaInput = ({
   className: classNames,
+  endContent,
   field,
   focused,
   hasValue,
   hovered,
   onHoverChange,
   placeholder,
+  startContent,
 }: TextAreaInputProps) => {
   const controlRef = useObjectRef<HTMLTextAreaElement>(field.ref);
   const [limitReached, setLimitReached] = useState(false);
@@ -121,6 +126,7 @@ const TextAreaInput = ({
       role="presentation"
     >
       <div className={classNames.innerWrapper} data-slot="inner-wrapper">
+        {startContent}
         <TextareaAutosize
           {...inputProps}
           {...controlProps}
@@ -136,6 +142,7 @@ const TextAreaInput = ({
           placeholder={placeholder}
           style={inputStyle}
         />
+        {endContent}
       </div>
     </Group>
   );

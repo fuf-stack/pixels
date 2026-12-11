@@ -13,8 +13,12 @@ export const textAreaVariants = tv({
     base: 'group relative flex w-full flex-col',
     /** Reserved clear action slot */
     clearButton: '',
-    /** Container around the autosizing textarea */
-    innerWrapper: 'inline-flex w-full items-start',
+    /** Container around the autosizing textarea and its start and end content */
+    innerWrapper: [
+      'inline-flex w-full items-start gap-2',
+      // keep start and end content at their natural width beside the text
+      '[&>:not([data-slot=input])]:shrink-0',
+    ],
     /** Editable multiline text */
     input: [
       // editable text and transparent surface

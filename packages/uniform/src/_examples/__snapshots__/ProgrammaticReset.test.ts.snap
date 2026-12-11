@@ -1591,7 +1591,7 @@ exports[`Story Snapshots > InputsWithInitialValues 1`] = `
                 role="presentation"
               >
                 <div
-                  class="inline-flex w-full items-start"
+                  class="inline-flex w-full items-start gap-2 [&>:not([data-slot=input])]:shrink-0"
                   data-slot="inner-wrapper"
                 >
                   <textarea
@@ -1841,7 +1841,7 @@ exports[`Story Snapshots > InputsWithoutInitialValues 1`] = `
                 role="presentation"
               >
                 <div
-                  class="inline-flex w-full items-start"
+                  class="inline-flex w-full items-start gap-2 [&>:not([data-slot=input])]:shrink-0"
                   data-slot="inner-wrapper"
                 >
                   <textarea

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { InputValueTransform } from '../hooks/useInputValueTransform';
 import type { ClassName } from './textAreaVariants';
 
 import { useInputValueDebounce } from '../hooks/useInputValueDebounce';
@@ -20,6 +21,8 @@ export interface TextAreaProps {
   description?: ReactNode;
   /** Determines if the TextArea is disabled or not. */
   disabled?: boolean;
+  /** Displays content at the end of the text area */
+  endContent?: ReactNode;
   /** Label displayed above the TextArea. */
   label?: ReactNode;
   /** Name the TextArea is registered at in HTML forms (react-hook-form). */
@@ -28,16 +31,22 @@ export interface TextAreaProps {
   placeholder?: string;
   /** Prevents changes, the text can still be focused, copied and is submitted */
   readOnly?: boolean;
+  /** Displays content at the start of the text area */
+  startContent?: ReactNode;
   /** Id to grab element in internal tests. */
   testId?: string;
+  /** Converts between display and form values */
+  transform?: InputValueTransform<string>;
 }
 
 /** Form input field for multiline text */
 const TextArea = ({
   className = undefined,
   debounceDelay = 300,
+  endContent = undefined,
   name,
   placeholder = ' ',
+  startContent = undefined,
   ...uniformProps
 }: TextAreaProps) => {
   const { field } = useUniformField({
@@ -58,8 +67,10 @@ const TextArea = ({
   return (
     <TextAreaControl
       className={className}
+      endContent={endContent}
       field={{ ...field, onBlur, onChange, value }}
       placeholder={placeholder}
+      startContent={startContent}
     />
   );
 };

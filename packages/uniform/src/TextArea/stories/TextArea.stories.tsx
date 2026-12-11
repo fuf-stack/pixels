@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { FaRegCommentDots } from 'react-icons/fa';
+
 import { action } from 'storybook/actions';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { createStyling } from '@fuf-stack/pixel-utils';
 import { StylingProvider } from '@fuf-stack/pixels/StylingProvider';
@@ -15,6 +17,8 @@ import TextArea from '../TextArea';
 // Story base setup
 // -----------------------------------------------------------------------------
 
+const onSubmit = fn(action('onSubmit'));
+
 const meta: Meta<typeof TextArea> = {
   title: 'uniform/TextArea',
   component: TextArea,
@@ -23,7 +27,7 @@ const meta: Meta<typeof TextArea> = {
       return (
         <Form
           className={{ form: 'min-w-60' }}
-          onSubmit={action('onSubmit')}
+          onSubmit={onSubmit}
           {...(parameters?.formProps ?? {})}
         >
           <Story />
@@ -221,5 +225,57 @@ export const HelpAndRequired: Story = {
     await expect(input).toHaveAccessibleDescription(
       `Enter multiple lines. ${error.textContent}`,
     );
+  },
+};
+
+export const WithStartAndEndContent: Story = {
+  args: {
+    endContent: <span className="text-small text-default-400">max. 500</span>,
+    label: 'Comment',
+    name: 'textareaField',
+    startContent: <FaRegCommentDots aria-hidden="true" />,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('textbox', { name: 'Comment' });
+    const innerWrapper = input.closest('[data-slot="inner-wrapper"]');
+    await expect(innerWrapper).toContainElement(canvas.getByText('max. 500'));
+  },
+};
+
+export const WithValueTransform: Story = {
+  parameters: {
+    formProps: {
+      initialValues: { tags: ['design', 'frontend'] },
+    },
+  },
+  args: {
+    debounceDelay: 0,
+    label: 'Tags (one per line, stored as array)',
+    name: 'tags',
+    transform: {
+      // Form stores an array of tags, display one tag per line
+      toDisplayValue: (value) => {
+        return Array.isArray(value) ? value.join('\n') : '';
+      },
+      // Split lines into tags, keeping empty lines so typing round-trips
+      toFormValue: (value: string) => {
+        return value === '' ? [] : value.split('\n');
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+    const textarea = canvas.getByRole('textbox', { name: /Tags/ });
+    await expect(textarea).toHaveValue('design\nfrontend');
+    await userEvent.type(textarea, '{enter}testing');
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith(
+        { tags: ['design', 'frontend', 'testing'] },
+        expect.anything(),
+      );
+    });
   },
 };

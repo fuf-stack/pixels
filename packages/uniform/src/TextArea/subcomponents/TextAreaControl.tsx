@@ -13,7 +13,7 @@ import TextAreaInput from './TextAreaInput';
 
 interface TextAreaControlProps extends Pick<
   TextAreaProps,
-  'className' | 'placeholder'
+  'className' | 'endContent' | 'placeholder' | 'startContent'
 > {
   /** Bound field values, interactions and metadata */
   field: UniformField<unknown, string>;
@@ -28,7 +28,9 @@ interface TextAreaControlProps extends Pick<
 const TextAreaControl = ({
   field,
   className,
+  endContent,
   placeholder,
+  startContent,
 }: TextAreaControlProps) => {
   const styling = useStyling();
   const { focusProps, isFocused, isFocusVisible } = useFocusRing({
@@ -82,12 +84,14 @@ const TextAreaControl = ({
     >
       <TextAreaInput
         className={classNames}
+        endContent={endContent}
         field={field}
         focused={isFocused}
         hasValue={hasValue}
         hovered={hovered}
         onHoverChange={setHovered}
         placeholder={placeholder}
+        startContent={startContent}
       />
     </FieldLayout>
   );

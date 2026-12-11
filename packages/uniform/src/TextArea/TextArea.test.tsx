@@ -116,4 +116,37 @@ describe('Owned production textarea', () => {
     await userEvent.type(input, 'ignored');
     expect(input).toHaveValue('initial');
   });
+
+  it('renders start and end content and converts values with transform', async () => {
+    const submit = vi.fn();
+    render(
+      <Form initialValues={{ value: 'STORED' }} onSubmit={submit}>
+        <TextArea
+          debounceDelay={0}
+          endContent={<span>end</span>}
+          label="Value"
+          name="value"
+          startContent={<span>start</span>}
+          transform={{
+            toDisplayValue: (value) => {
+              return String(value ?? '').toLowerCase();
+            },
+            toFormValue: (value) => {
+              return value.toUpperCase();
+            },
+          }}
+        />
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const input = screen.getByRole('textbox', { name: 'Value' });
+    const innerWrapper = input.closest('[data-slot="inner-wrapper"]');
+    expect(innerWrapper).toContainElement(screen.getByText('start'));
+    expect(innerWrapper).toContainElement(screen.getByText('end'));
+    expect(input).toHaveValue('stored');
+    await userEvent.type(input, ' more');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(submit).toHaveBeenCalled());
+    expect(submit.mock.calls[0][0]).toEqual({ value: 'STORED MORE' });
+  });
 });
