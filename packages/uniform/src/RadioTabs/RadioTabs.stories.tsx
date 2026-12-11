@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { FaRoute } from 'react-icons/fa';
+
 import { action } from 'storybook/actions';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -283,5 +285,49 @@ export const FullWidth: Story = {
     fullWidth: true,
     name: 'radioTabsField',
     options: travelOptions,
+  },
+};
+
+export const WithStartAndEndContent: Story = {
+  args: {
+    endContent: <span className="text-default-400 text-small">daily</span>,
+    label: 'How do you get to work?',
+    name: 'radioTabsField',
+    options: travelOptions,
+    startContent: <FaRoute aria-hidden="true" />,
+  },
+};
+
+interface Commute {
+  co2PerKm: number;
+  mode: string;
+}
+
+const commuteData: Record<string, Commute> = {
+  bike: { mode: 'bike', co2PerKm: 0 },
+  rocket: { mode: 'rocket', co2PerKm: 9000 },
+  train: { mode: 'train', co2PerKm: 35 },
+};
+
+export const WithValueTransform: Story = {
+  parameters: {
+    formProps: {
+      initialValues: { commute: commuteData.bike },
+    },
+  },
+  args: {
+    label: 'How do you get to work? (stored as object with CO2 per km)',
+    name: 'commute',
+    options: travelOptions,
+    transform: {
+      // Form stores the commute object, tabs display its mode
+      toDisplayValue: (value) => {
+        return (value as Commute | undefined)?.mode ?? '';
+      },
+      // Selected mode is stored as the matching commute object
+      toFormValue: (value) => {
+        return commuteData[String(value)] ?? null;
+      },
+    },
   },
 };

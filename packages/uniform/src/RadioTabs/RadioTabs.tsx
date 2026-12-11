@@ -2,6 +2,7 @@ import type { TVClassName, TVProps } from '@fuf-stack/pixel-utils';
 import type { TabsProps } from '@fuf-stack/pixels';
 import type { TabProps } from '@fuf-stack/pixels/Tabs';
 import type { ReactElement, ReactNode } from 'react';
+import type { InputValueTransform } from '../hooks/useInputValueTransform';
 
 import { useRef } from 'react';
 
@@ -24,7 +25,11 @@ export const radioTabsVariants = tv({
       // Keep spacing between label/tabs consistent.
       'gap-y-1.5',
     ],
+    /** row around start content, tabs and end content (only rendered with start or end content) */
+    contentWrapper: 'flex w-fit gap-2',
     cursor: '',
+    /** wrapper around end content (hidden when the content renders nothing, e.g. an inactive FieldReset action) */
+    endContent: 'flex shrink-0 items-center empty:hidden',
     label:
       'mb-2 inline-flex cursor-default text-sm text-foreground subpixel-antialiased group-data-[invalid=true]:text-danger',
     tab: '',
@@ -33,12 +38,19 @@ export const radioTabsVariants = tv({
     tabList: '',
     tabPanel: 'p-3',
     tabWrapper: '',
+    /** wrapper around the tabs (only rendered with start or end content) */
+    tabsWrapper: 'min-w-0',
+    /** wrapper around start content (hidden when the content renders nothing) */
+    startContent: 'flex shrink-0 items-center empty:hidden',
     wrapper: '',
   },
   variants: {
     hasContent: {
       true: {
         base: '',
+        // keep start and end content next to the tab list, not the panel
+        contentWrapper: 'w-full items-start',
+        tabsWrapper: 'flex-1',
         tabBase: 'p-1',
         tabWrapper: [
           // border style
@@ -47,9 +59,18 @@ export const radioTabsVariants = tv({
           'w-full',
         ],
       },
+      false: {
+        contentWrapper: 'items-center',
+      },
+    },
+    // only used for compound variants with start or end content
+    hasStartOrEndContent: {
+      true: {},
     },
     fullWidth: {
       true: {
+        contentWrapper: 'w-full',
+        tabsWrapper: 'flex-1',
         tabWrapper: 'w-full',
       },
     },
@@ -64,7 +85,58 @@ export const radioTabsVariants = tv({
         base: '**:cursor-not-allowed cursor-not-allowed opacity-disabled',
       },
     },
+    // only used for compound variants, mirrors the Tabs variant
+    variant: {
+      bordered: {},
+      light: {},
+      solid: {},
+      underlined: {},
+    },
   },
+  compoundVariants: [
+    // Extend the tab list backdrop around start and end content, so they
+    // visually belong to the tabs. Tabs with panels keep their own border.
+    {
+      hasContent: false,
+      hasStartOrEndContent: true,
+      variant: ['solid', 'bordered'],
+      class: {
+        contentWrapper: 'rounded-medium p-1',
+        endContent: 'pe-2',
+        startContent: 'ps-2',
+        // The tab list clips overflow, so its own radius would cut the
+        // corners of the selected tab once the padding moves to the wrapper.
+        tabList: 'rounded-none bg-transparent p-0 dark:bg-transparent',
+      },
+    },
+    {
+      hasContent: false,
+      hasStartOrEndContent: true,
+      variant: 'solid',
+      class: {
+        contentWrapper: 'bg-default-100',
+      },
+    },
+    {
+      hasContent: false,
+      hasStartOrEndContent: true,
+      variant: 'bordered',
+      class: {
+        contentWrapper: 'shadow-xs border-medium border-default-200',
+        tabList: 'border-0 shadow-none',
+      },
+    },
+    // Show the invalid border around the extended backdrop
+    {
+      hasContent: false,
+      hasStartOrEndContent: true,
+      invalid: true,
+      class: {
+        contentWrapper: 'border-2 !border-danger',
+        tabWrapper: 'border-0',
+      },
+    },
+  ],
 });
 
 type VariantProps = TVProps<typeof radioTabsVariants>;
@@ -87,7 +159,7 @@ export interface RadioTabOption {
 
 export interface RadioTabsProps extends Omit<
   VariantProps,
-  'hasContent' | 'invalid'
+  'hasContent' | 'hasStartOrEndContent' | 'invalid' | 'variant'
 > {
   /** Custom aria-label for accessibility. If not provided, falls back to field name when no visible label exists */
   ariaLabel?: string;
@@ -95,6 +167,8 @@ export interface RadioTabsProps extends Omit<
   className?: ClassName;
   /** Determines if the Buttons are disabled or not. */
   disabled?: boolean;
+  /** Displays content after the tabs, e.g. a FieldReset action */
+  endContent?: ReactNode;
   /** Whether tabs should take up full container width */
   fullWidth?: boolean;
   /** determines orientation of the Buttons. */
@@ -107,8 +181,12 @@ export interface RadioTabsProps extends Omit<
   options: RadioTabOption[];
   /** Prevents changes while keeping the tabs focusable and its value in validation and submission */
   readOnly?: boolean;
+  /** Displays content before the tabs */
+  startContent?: ReactNode;
   /** Id to grab element in internal tests. */
   testId?: string;
+  /** Converts between option values (display) and form values */
+  transform?: InputValueTransform;
   /** How the RadioTabs should look like. */
   variant?: TabsProps['variant'];
 }
@@ -119,10 +197,12 @@ export interface RadioTabsProps extends Omit<
  */
 const RadioTabs = ({
   className = undefined,
+  endContent = undefined,
   fullWidth = false,
   inline = false,
   name,
   options,
+  startContent = undefined,
   variant = undefined,
   ...uniformFieldProps
 }: RadioTabsProps): ReactElement => {
@@ -170,14 +250,46 @@ const RadioTabs = ({
     return option.content;
   });
 
+  const hasStartOrEndContent = !!startContent || !!endContent;
+
   // classNames from slots
   const variants = radioTabsVariants({
     fullWidth,
     hasContent,
+    hasStartOrEndContent,
     invalid,
     readOnly,
+    // Tabs default to the solid variant
+    variant: variant ?? 'solid',
   });
   const classNames = variantsToClassNames(variants, className, 'base');
+
+  const tabs = (
+    <Tabs
+      className={{
+        base: classNames.tabBase,
+        cursor: classNames.cursor,
+        panel: classNames.tabPanel,
+        tab: classNames.tab,
+        tabContent: classNames.tabContent,
+        tabList: classNames.tabList,
+        tabWrapper: classNames.tabWrapper,
+      }}
+      disabledKeys={disabled ? disabledAllKeys : undefined}
+      // Tabs have no read-only mode: selection stays controlled and
+      // changes are ignored, while tabs remain focusable.
+      onSelectionChange={(key) => {
+        if (key != null && !readOnly) {
+          onChange(convertToOriginalType(key));
+        }
+      }}
+      tabs={tabOptions}
+      testId={testId}
+      variant={variant}
+      // make sure component is controlled (convert to string for Tabs)
+      selectedKey={value != null ? String(value) : ''}
+    />
+  );
 
   return (
     <>
@@ -226,30 +338,19 @@ const RadioTabs = ({
         name={`${name}_radiotabs`}
         orientation={inline ? 'horizontal' : 'vertical'}
       >
-        <Tabs
-          className={{
-            base: classNames.tabBase,
-            cursor: classNames.cursor,
-            panel: classNames.tabPanel,
-            tab: classNames.tab,
-            tabContent: classNames.tabContent,
-            tabList: classNames.tabList,
-            tabWrapper: classNames.tabWrapper,
-          }}
-          disabledKeys={disabled ? disabledAllKeys : undefined}
-          // Tabs have no read-only mode: selection stays controlled and
-          // changes are ignored, while tabs remain focusable.
-          onSelectionChange={(key) => {
-            if (key != null && !readOnly) {
-              onChange(convertToOriginalType(key));
-            }
-          }}
-          tabs={tabOptions}
-          testId={testId}
-          variant={variant}
-          // make sure component is controlled (convert to string for Tabs)
-          selectedKey={value != null ? String(value) : ''}
-        />
+        {hasStartOrEndContent ? (
+          <div className={classNames.contentWrapper}>
+            {startContent ? (
+              <div className={classNames.startContent}>{startContent}</div>
+            ) : null}
+            <div className={classNames.tabsWrapper}>{tabs}</div>
+            {endContent ? (
+              <div className={classNames.endContent}>{endContent}</div>
+            ) : null}
+          </div>
+        ) : (
+          tabs
+        )}
       </HeroRadioGroup>
     </>
   );

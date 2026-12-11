@@ -8,6 +8,7 @@ import { number, object, refineObject, string, veto } from '@fuf-stack/veto';
 
 import Form from '../Form';
 import Input from '../Input';
+import RadioTabs from '../RadioTabs';
 import Select from '../Select';
 import SubmitButton from '../SubmitButton';
 import TextArea from '../TextArea';
@@ -382,6 +383,90 @@ export const ResetTextArea: Story = {
     await expect(description).toHaveFocus();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: description' }),
+    ).not.toBeInTheDocument();
+  },
+};
+
+const regionResetValue = 'eu';
+
+const RadioTabsFieldResetForm = () => {
+  const validation = veto({
+    region: string().optional(),
+  });
+
+  return (
+    <Form
+      className={{ form: 'min-w-60' }}
+      onSubmit={onSubmit}
+      validation={validation}
+    >
+      <FieldReset<unknown> name="region" resetValue={regionResetValue}>
+        {({ transform, resetAction }) => {
+          return (
+            <RadioTabs
+              endContent={resetAction}
+              label="Region"
+              name="region"
+              options={[
+                { label: 'EU', value: 'eu' },
+                { label: 'US', value: 'us' },
+                { label: 'Asia', value: 'asia' },
+              ]}
+              transform={transform}
+            />
+          );
+        }}
+      </FieldReset>
+      <div className="mt-4 flex justify-end">
+        <SubmitButton />
+      </div>
+    </Form>
+  );
+};
+
+export const ResetRadioTabs: Story = {
+  render: () => {
+    return <RadioTabsFieldResetForm />;
+  },
+  play: async ({ canvasElement }) => {
+    onSubmit.mockClear();
+    const canvas = within(canvasElement);
+
+    // reset value is selected initially, reset action is hidden
+    await expect(canvas.getByRole('tab', { name: 'EU' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to original: region' }),
+    ).not.toBeInTheDocument();
+
+    // change value
+    await userEvent.click(canvas.getByRole('tab', { name: 'US' }));
+    await expect(canvas.getByRole('tab', { name: 'US' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+
+    // changed value is submitted
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
+    await expect(onSubmit).toHaveBeenCalledWith(
+      { region: 'us' },
+      expect.anything(),
+    );
+
+    // reset to original value
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset to original: region' }),
+    );
+    await waitFor(() => {
+      expect(canvas.getByRole('tab', { name: 'EU' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+    });
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to original: region' }),
     ).not.toBeInTheDocument();
   },
 };
