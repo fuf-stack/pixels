@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.0-next.11](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.10...uniform-v2.0.0-next.11) (2026-12-11)
+
+
+### Features
+
+* **uniform:** support transform and start/end content in RadioTabs ([b34a53e](https://github.com/fuf-stack/pixels/commit/b34a53e447d935585575642aa525ab7d92aa7949))
+* **uniform:** support transform and start/end content in RadioTabs ([77ec601](https://github.com/fuf-stack/pixels/commit/77ec601346da848312e8f7fc3f0023a88a7638ee))
+* **uniform:** support transform and start/end content in TextArea ([6e62d3b](https://github.com/fuf-stack/pixels/commit/6e62d3bb80f6f91f96073dc2fa6a537b2092ed86))
+* **uniform:** support transform and start/end content in TextArea ([672d8da](https://github.com/fuf-stack/pixels/commit/672d8da82c1e076cf1ed79b6f440e20d34d9e3b5))
+
 ## [2.0.0-next.10](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.9...uniform-v2.0.0-next.10) (2026-12-09)
 
 
