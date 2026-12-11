@@ -41,7 +41,7 @@ const MAX_FILES = 200;
 /**
  * Resolve an open same-repository Renovate PR or a manual branch to one SHA.
  *
- * The workflow checks label/comment authorization before starting this job.
+ * The workflow checks comment authorization before starting this job.
  * Manual requests must use the default-branch workflow. Publish the validated
  * branch and SHA as outputs so the build and writer operate on the same commit.
  *
@@ -64,11 +64,9 @@ export async function resolveHead({ github, context, core }) {
 
     branch = context.payload.inputs.branch;
   } else {
-    const number =
-      context.payload.pull_request?.number ?? context.payload.issue.number;
     const { data: pr } = await github.rest.pulls.get({
       ...context.repo,
-      pull_number: number,
+      pull_number: context.payload.issue.number,
     });
 
     if (

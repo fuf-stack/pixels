@@ -144,15 +144,9 @@ function mockGithub(heads = [sha, sha]) {
 }
 const context = { repo: { owner: 'fixture', repo: 'fixture' } };
 
-test.each(
-  ['pull_request_target', 'issue_comment'].flatMap((eventName) => {
-    return [null, 'closed', 'fork', 'branch', 'sha'].map((invalid) => {
-      return [eventName, invalid];
-    });
-  }),
-)(
-  'resolves %s requests with %s input only when the head is valid',
-  async (eventName, invalid) => {
+test.each([null, 'closed', 'fork', 'branch', 'sha'])(
+  'resolves comment requests with %s input only when the head is valid',
+  async (invalid) => {
     const github = mockGithub([invalid === 'sha' ? 'HEAD' : sha]);
     const pr = {
       state: invalid === 'closed' ? 'closed' : 'open',
@@ -171,11 +165,8 @@ test.each(
       core,
       context: {
         ...context,
-        eventName,
-        payload:
-          eventName === 'issue_comment'
-            ? { issue: { number: 42 } }
-            : { pull_request: { number: 42 } },
+        eventName: 'issue_comment',
+        payload: { issue: { number: 42 } },
       },
     });
 

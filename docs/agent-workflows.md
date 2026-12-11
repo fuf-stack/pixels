@@ -203,10 +203,9 @@ not add an override without documenting why one version must be forced. Run
 published declarations can change.
 
 When a Renovate pull request fails only because committed Vitest snapshots are
-out of date, comment `/autofix-snapshots` on the pull request or add the
-`autofix:snapshots` label. The snapshot autofix workflow runs the test suite in
-update mode on an immutable head SHA with a read-only token and no persisted Git
-credentials. A separate job runs only trusted workflow code and treats the build
+out of date, comment `/autofix-snapshots` on the pull request. The snapshot
+autofix workflow runs the test suite in update mode on an immutable head SHA
+with a read-only token and no persisted Git credentials. A separate job runs only trusted workflow code and treats the build
 artifact as untrusted data. It accepts updates only to existing regular
 `__snapshots__/*.snap` files containing only Vitest snapshot data assignments
 (without JavaScript interpolation or extra code), verifies the branch still

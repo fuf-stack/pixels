@@ -47,6 +47,13 @@
 
 * **release:** merge main into next and repair prerelease bootstrap ([3bb219d](https://github.com/fuf-stack/pixels/commit/3bb219d42bbba9bdff8612e27209d142ff26ca63))
 
+## [1.11.2](https://github.com/fuf-stack/pixels/compare/veto-v1.11.1...veto-v1.11.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **veto:** report max() and length() errors with refineArray refinements ([77d1d39](https://github.com/fuf-stack/pixels/commit/77d1d39e2bd4557473002571bc012cfe0db872b7))
+
 ## [1.11.1](https://github.com/fuf-stack/pixels/compare/veto-v1.11.0...veto-v1.11.1) (2026-11-13)
 
 

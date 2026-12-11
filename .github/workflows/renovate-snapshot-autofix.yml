@@ -3,12 +3,10 @@
 # Untrusted build/test code and repository write credentials run on separate runners.
 name: renovate-snapshot-autofix
 
+# GitHub blocks `pull_request_target` on public repositories by default, so
+# requests come from trusted default-branch events only.
 on:
-  # Request-driven mode on Renovate PRs. Keep rerunning after updates/reopens
-  # while the opt-in label is present.
-  pull_request_target:
-    types: [labeled, synchronize, reopened]
-  # Alternative request mode: comment `/autofix-snapshots` on a Renovate PR.
+  # Request mode: comment `/autofix-snapshots` on a Renovate PR.
   issue_comment:
     types: [created]
   # Fallback manual trigger from Actions UI for a specific branch.
@@ -29,16 +27,12 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      # Needed to resolve current PR metadata for label and comment requests.
+      # Needed to resolve current PR metadata for comment requests.
       pull-requests: read
-    # Run for an opted-in same-repository Renovate PR, an authorized comment,
-    # or a manual request. Resolve the head once so later jobs test the same SHA.
+    # Run for an authorized comment or a manual request. Resolve the head once
+    # so later jobs test the same SHA.
     if: >-
       ${{
-        (github.event_name == 'pull_request_target' &&
-         contains(github.event.pull_request.labels.*.name, 'autofix:snapshots') &&
-         github.event.pull_request.head.repo.full_name == github.repository &&
-         startsWith(github.event.pull_request.head.ref, 'renovate/')) ||
         (github.event_name == 'issue_comment' &&
          github.event.issue.pull_request &&
          github.event.comment.body == '/autofix-snapshots' &&
