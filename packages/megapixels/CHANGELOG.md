@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.3](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.2...megapixels-v1.1.3) (2026-12-11)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/uniform bumped to 1.32.0
+
 ## [1.1.2](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.1...megapixels-v1.1.2) (2026-12-07)
 
 
