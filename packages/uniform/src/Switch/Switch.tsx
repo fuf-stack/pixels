@@ -14,6 +14,8 @@ import { useUniformField } from '../hooks/useUniformField';
 export const switchVariants = tv({
   slots: {
     base: '',
+    /** help text below the field */
+    description: 'px-1 pt-1 text-foreground-400 text-tiny',
     endContent: '',
     errorMessage: 'ml-1 mt-1',
     // see HeroUI styles for group-data condition,
@@ -44,7 +46,7 @@ export interface SwitchProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
-  /** Shows help text below the field while no validation error is visible */
+  /** Shows help text below the field, kept above validation errors */
   description?: ReactNode;
   /** whether the select should be disabled */
   disabled?: boolean;
@@ -101,9 +103,10 @@ const Switch = ({
     ...uniformFieldProps,
   });
 
-  // Link the visible control to its help text while the text is shown
-  const descriptionId =
-    description && !invalid ? getDescriptionProps().id : undefined;
+  // Link the visible control to its help text: the error message (which keeps
+  // the description above the errors) while invalid, else the description
+  const helpTextId = description ? getDescriptionProps().id : undefined;
+  const descriptionId = invalid ? getErrorMessageProps().id : helpTextId;
 
   // Ref for the visual switch to forward focus
   const visualSwitchRef = useRef<HTMLInputElement>(null);
@@ -182,7 +185,13 @@ const Switch = ({
           {invalid ? (
             <div {...getErrorMessageProps()}>{errorMessage}</div>
           ) : (
-            <div {...getDescriptionProps()}>{description}</div>
+            <div
+              className={classNames.description}
+              data-slot="description"
+              id={getDescriptionProps().id}
+            >
+              {description}
+            </div>
           )}
         </div>
       ) : null}

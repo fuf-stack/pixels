@@ -1435,6 +1435,7 @@ exports[`Story Snapshots > Invalid 1`] = `
                   <input
                     aria-activedescendant=""
                     aria-autocomplete="list"
+                    aria-describedby="react-aria-«replaced-aria-id»"
                     aria-errormessage=""
                     aria-expanded="false"
                     aria-haspopup="true"
@@ -3683,7 +3684,7 @@ exports[`Story Snapshots > WithDescription 1`] = `
                   <input
                     aria-activedescendant=""
                     aria-autocomplete="list"
-                    aria-describedby="react-select-selectField-placeholder"
+                    aria-describedby="react-select-selectField-placeholder react-aria-«replaced-aria-id»"
                     aria-errormessage=""
                     aria-expanded="false"
                     aria-haspopup="true"
@@ -3746,7 +3747,7 @@ exports[`Story Snapshots > WithDescription 1`] = `
           data-slot="helper-wrapper"
         >
           <div
-            class="text-tiny text-foreground-400"
+            class="px-1 pt-1 text-foreground-400 text-tiny"
             data-slot="description"
             id="react-aria-«replaced-aria-id»"
           >
@@ -3855,7 +3856,7 @@ exports[`Story Snapshots > WithFieldReset 1`] = `
                     <input
                       aria-activedescendant=""
                       aria-autocomplete="list"
-                      aria-describedby="react-select-selectField-live-region"
+                      aria-describedby="react-select-selectField-live-region react-aria-«replaced-aria-id»"
                       aria-errormessage=""
                       aria-expanded="false"
                       aria-haspopup="true"
@@ -3939,7 +3940,7 @@ exports[`Story Snapshots > WithFieldReset 1`] = `
             data-slot="helper-wrapper"
           >
             <div
-              class="text-tiny text-foreground-400"
+              class="px-1 pt-1 text-foreground-400 text-tiny"
               data-slot="description"
               id="react-aria-«replaced-aria-id»"
             >

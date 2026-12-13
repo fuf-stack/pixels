@@ -21,7 +21,7 @@ export interface UseUniformFieldParams<
 > {
   /** Custom aria-label for accessibility. If not provided, falls back to field name when no visible label exists */
   ariaLabel?: string;
-  /** Shows help text below the field while it has no visible validation error */
+  /** Shows help text below the field, above validation errors while they are visible */
   description?: ReactNode;
   /** Disables the field and omits its value from validation data and submission */
   disabled?: boolean;
@@ -54,8 +54,6 @@ export interface UseUniformFieldReturn<
   debugMode: ReturnType<typeof useFormContext<TFieldValues>>['debugMode'];
   /** Current value used to initialize uncontrolled components */
   defaultValue: unknown;
-  /** Help text shown below the field while it has no visible validation error */
-  description: ReactNode | undefined;
   /** Whether the field is currently disabled (from RHF) */
   disabled: boolean | undefined;
   /** Validation errors from form state; flattened only when `isArrayValue` is enabled */
@@ -64,8 +62,6 @@ export interface UseUniformFieldReturn<
   errorMessage: ReactNode | null;
   /** RHF controller field with transformed value/onChange (use this for simple components) */
   field: ReturnType<typeof useController<TFieldValues>>['field'];
-  /** Helper to spread standardized description props (id and styles) to custom help text */
-  getDescriptionProps: ReturnType<typeof useInput>['getDescriptionProps'];
   /** Helper to spread standardized error message props to underlying components */
   getErrorMessageProps: ReturnType<typeof useInput>['getErrorMessageProps'];
   /** Helper to spread standardized helper wrapper props (for spacing/animation) */
@@ -92,6 +88,14 @@ export interface UseUniformFieldReturn<
   resetField: ReturnType<typeof useFormContext<TFieldValues>>['resetField'];
   /** Generated HTML data-testid for the field */
   testId: string;
+}
+
+/** Description support returned by `useUniformField` in addition to `UseUniformFieldReturn` */
+export interface UseUniformFieldDescription {
+  /** Help text shown below the field, above validation errors while they are visible */
+  description: ReactNode | undefined;
+  /** Helper to spread standardized description props (id and styles) to custom help text */
+  getDescriptionProps: ReturnType<typeof useInput>['getDescriptionProps'];
 }
 
 /**
@@ -122,8 +126,8 @@ export interface UseUniformFieldReturn<
  *   `debug-testids` mode
  * - `defaultValue` for uncontrolled defaults and all usual field handlers
  * - Access to form utilities: `control`, `getValues`, `resetField`
- * - Optional `description` help text, shown below the field while no
- *   validation error is visible
+ * - Optional `description` help text, shown below the field and kept above
+ *   validation errors in the prebuilt `errorMessage`
  * - Presentation helpers: `getLabelProps`, `getDescriptionProps`,
  *   `getErrorMessageProps`, `getHelperWrapperProps` for consistent wiring to underlying UI components
  */
@@ -132,7 +136,7 @@ export const useUniformField = <
   TDisplay = unknown,
 >(
   params: UseUniformFieldParams<TFieldValues, TDisplay>,
-): UseUniformFieldReturn<TFieldValues> => {
+): UseUniformFieldReturn<TFieldValues> & UseUniformFieldDescription => {
   const {
     name,
     ariaLabel: customAriaLabel,
@@ -258,8 +262,16 @@ export const useUniformField = <
 
   // Ready-to-render error message; consumers can drop this into their
   // component `errorMessage` prop without repeating mapping/markup
+  // Keep the description visible while errors are shown: HeroUI components
+  // replace their description with the error message, so render it above
+  // the errors inside the error message node
   const errorMessage = (
-    <FieldValidationError error={normalizedError} testId={testId} />
+    <>
+      {description ? (
+        <div className="px-1 pt-1 text-foreground-400">{description}</div>
+      ) : null}
+      <FieldValidationError error={normalizedError} testId={testId} />
+    </>
   );
 
   // Generate standardized props for label, helper wrapper and error message

@@ -162,6 +162,22 @@ export const Invalid: Story = {
   },
 };
 
+export const InvalidWithDescription: Story = {
+  parameters: Invalid.parameters,
+  args: {
+    ...Invalid.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async (context) => {
+    await Invalid.play?.(context);
+    const canvas = within(context.canvasElement);
+    // the description stays visible above the validation error
+    await expect(
+      canvas.getByText('Shown below the field as permanent help text'),
+    ).toBeVisible();
+  },
+};
+
 export const WithSelect: Story = {
   args: {
     name: 'inputField',

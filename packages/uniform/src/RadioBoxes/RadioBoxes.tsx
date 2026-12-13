@@ -26,6 +26,8 @@ export const radioBoxesVariants = tv({
     boxDescription: '',
     boxLabel: '',
     boxLabelWrapper: '',
+    /** help text below the field */
+    description: 'px-1 pt-1',
     // see HeroUI styles for group-data condition,
     // e.g.: https://github.com/heroui-inc/heroui/blob/main/packages/core/theme/src/components/select.ts
     label:
@@ -66,7 +68,7 @@ export interface RadioBoxesProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
-  /** Shows help text below the field while no validation error is visible */
+  /** Shows help text below the field, kept above validation errors */
   description?: ReactNode;
   /** Determines if the Buttons are disabled or not. */
   disabled?: boolean;

@@ -1529,6 +1529,7 @@ exports[`Story Snapshots > EdgeCaseRequiredTouchedViaTab 1`] = `
             />
           </div>
           <div
+            aria-describedby="react-aria-«replaced-aria-id»"
             aria-label="Required Slider (Tab Test)"
             aria-labelledby="react-aria-«replaced-aria-id» react-aria-«replaced-aria-id»"
             class="flex flex-col w-full gap-1"
@@ -1589,7 +1590,7 @@ exports[`Story Snapshots > EdgeCaseRequiredTouchedViaTab 1`] = `
                     style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                   >
                     <input
-                      aria-describedby=""
+                      aria-describedby="react-aria-«replaced-aria-id»"
                       aria-details=""
                       aria-labelledby="react-aria-«replaced-aria-id»"
                       aria-orientation="horizontal"
@@ -1689,6 +1690,7 @@ exports[`Story Snapshots > Invalid 1`] = `
           />
         </div>
         <div
+          aria-describedby="react-aria-«replaced-aria-id»"
           aria-label="Minimum Threshold"
           aria-labelledby="react-aria-«replaced-aria-id» react-aria-«replaced-aria-id»"
           class="flex flex-col w-full gap-1"
@@ -1752,7 +1754,7 @@ exports[`Story Snapshots > Invalid 1`] = `
                   style="border: 0px; clip: rect(0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
                 >
                   <input
-                    aria-describedby=""
+                    aria-describedby="react-aria-«replaced-aria-id»"
                     aria-details=""
                     aria-labelledby="react-aria-«replaced-aria-id»"
                     aria-orientation="horizontal"
@@ -2200,7 +2202,7 @@ exports[`Story Snapshots > WithDescription 1`] = `
           data-slot="helper-wrapper"
         >
           <div
-            class="text-tiny text-foreground-400"
+            class="px-1 pt-1 text-foreground-400 text-tiny"
             data-slot="description"
             id="react-aria-«replaced-aria-id»"
           >

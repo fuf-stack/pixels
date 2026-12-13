@@ -39,8 +39,8 @@ while the user edits it:
 
 `Checkboxes`, `DatePicker`, `Input`, `RadioBoxes`, `Radios`, `RadioTabs`,
 `Select`, `Slider`, `Switch`, `TextArea` and `Time` accept `description`
-(`SwitchBox` renders its own inside the box). A visible validation error
-replaces it until the field is valid again.
+(`SwitchBox` renders its own inside the box). It stays visible above
+validation errors.
 
 Supply a non-null `resetValue` after loading it. It is both the reset destination
 and the comparison value, independent of `Form.initialValues`. Pass the supplied

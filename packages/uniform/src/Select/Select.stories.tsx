@@ -70,9 +70,14 @@ export const WithDescription: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      canvas.getByText('Shown below the field as permanent help text'),
-    ).toBeVisible();
+    const description = canvas.getByText(
+      'Shown below the field as permanent help text',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByRole('combobox')).toHaveAttribute(
+      'aria-describedby',
+      expect.stringContaining(description.id),
+    );
   },
 };
 
