@@ -98,8 +98,8 @@ const SelectCombobox = ({
   } = field;
   const controlProps = getFieldControlProps(field);
 
-  // react-select has no read-only mode, the input announces the state while
-  // the menu, search, clearing and value removal are blocked below
+  // react-select has no read-only mode, the input announces the state and
+  // blocks typing, while the menu, clearing and value removal are blocked below
   const inputAssociations = useMemo(() => {
     return { ...controlProps, 'aria-readonly': readOnly || undefined };
   }, [controlProps, readOnly]);
@@ -201,7 +201,9 @@ const SelectCombobox = ({
           isDisabled={disabled}
           isLoading={loading}
           isMulti={multiSelect}
-          isSearchable={!readOnly}
+          // keep the searchable input in read-only mode, react-select's
+          // non-searchable dummy input would drop the field associations
+          isSearchable
           menuIsOpen={menuIsOpen}
           // set menuPosition to fixed so that menu can be rendered
           // inside Card / Modal components, menuShouldBlockScroll

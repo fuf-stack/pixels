@@ -6,7 +6,7 @@ import { SelectControlContext } from './SelectContext';
 /** Props inherited from the corresponding React Select adapter */
 type SelectInputProps = Parameters<typeof components.Input>[0];
 
-/** Mirrors the select test id onto the underlying react-select input element. */
+/** Mirrors the select test id and field associations onto the react-select input */
 const SelectInput = (props: SelectInputProps) => {
   const associations = useContext(SelectControlContext);
 
@@ -25,6 +25,8 @@ const SelectInput = (props: SelectInputProps) => {
       {...associations}
       aria-describedby={describedBy}
       data-testid={testId}
+      // read-only selects stay focusable but never start a search
+      readOnly={associations['aria-readonly'] === true}
     />
   );
 };
