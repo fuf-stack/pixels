@@ -19,6 +19,8 @@ export const inputVariants = tv({
     base: '',
     /** clear button */
     clearButton: '',
+    /** help text below the field */
+    description: 'px-1 pt-1',
     /** actual input element */
     input: '',
     /** inner wrapper (HeroUI inputWrapper slot) */
@@ -46,6 +48,8 @@ export interface InputProps extends VariantProps {
   clearable?: boolean;
   /** Sets the delay in milliseconds before updating form state (default: 300) */
   debounceDelay?: number;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** Disables the input */
   disabled?: boolean;
   /** Displays content at the end of the input */
@@ -95,6 +99,7 @@ const Input = ({
 }: InputProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     field: {
       onChange: fieldOnChange,
@@ -145,12 +150,14 @@ const Input = ({
     classNames: {
       base: classNames.base,
       clearButton: classNames.clearButton,
+      description: classNames.description,
       // set padding to 0 for error message exit animation
       helperWrapper: 'p-0',
       input: classNames.input,
       inputWrapper: classNames.inputWrapper,
     },
     'data-testid': testId,
+    description,
     endContent,
     errorMessage,
     id: testId,

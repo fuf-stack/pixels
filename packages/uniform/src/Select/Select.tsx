@@ -2,7 +2,10 @@ import type { TVClassName, TVProps } from '@fuf-stack/pixel-utils';
 import type { ReactNode } from 'react';
 import type { MultiValue, Props, SingleValue } from 'react-select';
 import type { InputValueTransform } from '../hooks/useInputValueTransform';
-import type { ReactSelectContentProps } from './SelectComponents';
+import type {
+  ReactSelectContentProps,
+  ReactSelectDescriptionProps,
+} from './SelectComponents';
 
 import { useState } from 'react';
 import ReactSelect from 'react-select';
@@ -40,6 +43,8 @@ export const selectVariants = tv({
       'duration-150! min-h-10 rounded-lg border-2 border-default-200 bg-content1 transition-background hover:border-default-400 group-data-[invalid=true]:border-danger group-data-[invalid=true]:hover:border-danger motion-reduce:transition-none',
     control_focused: 'border-focus',
     crossIcon: '',
+    /** help text below the field */
+    description: 'px-1 pt-1 text-foreground-400 text-tiny',
     downChevron: '',
     dropdownIndicator:
       'rounded-md p-1 text-foreground-500 hover:cursor-pointer hover:bg-default-200 hover:text-black',
@@ -128,6 +133,8 @@ export interface SelectProps extends VariantProps {
   clearable?: boolean;
   /** Force menu open for debugging or visual testing. */
   debugMenuOpen?: boolean;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** Set the select to disabled state. */
   disabled?: boolean;
   /** Displays content at the end of the select control, before the clear and dropdown buttons */
@@ -200,9 +207,11 @@ const Select = ({
 }: SelectProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
+    getDescriptionProps,
     getErrorMessageProps,
     getHelperWrapperProps,
     getLabelProps,
@@ -440,6 +449,11 @@ const Select = ({
     setIsFocused(true);
   };
 
+  // Link the input to the visible help text: the error message (which keeps
+  // the description above the errors) while invalid, else the description
+  const helpTextId = description ? getDescriptionProps().id : undefined;
+  const descriptionId = invalid ? getErrorMessageProps().id : helpTextId;
+
   return (
     <div
       {...getBaseProps()}
@@ -524,10 +538,22 @@ const Select = ({
           startContent,
           startContentClassName: classNames.startContent,
         } satisfies ReactSelectContentProps)}
+        // help text id read by InputComponent (via selectProps)
+        {...({ descriptionId } satisfies ReactSelectDescriptionProps)}
       />
-      {invalid ? (
+      {invalid || description ? (
         <div {...getHelperWrapperProps()}>
-          <div {...getErrorMessageProps()}>{errorMessage}</div>
+          {invalid ? (
+            <div {...getErrorMessageProps()}>{errorMessage}</div>
+          ) : (
+            <div
+              className={classNames.description}
+              data-slot="description"
+              id={getDescriptionProps().id}
+            >
+              {description}
+            </div>
+          )}
         </div>
       ) : null}
     </div>

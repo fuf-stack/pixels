@@ -19,6 +19,29 @@ import FieldReset from '@fuf-stack/uniform/FieldReset';
 </FieldReset>;
 ```
 
+Use the field's `description` to keep the current value visible below the field
+while the user edits it:
+
+```tsx
+<FieldReset name="cpuCount" resetValue={server.cpuCount}>
+  {({ transform, resetAction }) => (
+    <Input
+      name="cpuCount"
+      label="CPU count"
+      description={`Current: ${server.cpuCount} cores`}
+      type="number"
+      transform={transform}
+      endContent={resetAction}
+    />
+  )}
+</FieldReset>
+```
+
+`Checkboxes`, `DatePicker`, `Input`, `RadioBoxes`, `Radios`, `RadioTabs`,
+`Select`, `Slider`, `Switch`, `TextArea` and `Time` accept `description`
+(`SwitchBox` renders its own inside the box). It stays visible above
+validation errors.
+
 Supply a non-null `resetValue` after loading it. It is both the reset destination
 and the comparison value, independent of `Form.initialValues`. Pass the supplied
 `transform` to the matching field. No field hook or form submission changes are

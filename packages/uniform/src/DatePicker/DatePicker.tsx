@@ -19,6 +19,8 @@ export const datePickerVariants = tv({
   slots: {
     /** wrapper around the whole date picker */
     base: '',
+    /** help text below the field */
+    description: 'px-1 pt-1',
     /** helper wrapper for error/description */
     helperWrapper: [
       // set padding to 0 for error message exit animation
@@ -67,6 +69,8 @@ export interface DatePickerProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** date picker is disabled */
   disabled?: boolean;
   /** hide timezone abbreviation for zoned values */
@@ -124,6 +128,7 @@ const DatePicker = ({
 }: DatePickerProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -193,6 +198,7 @@ const DatePicker = ({
         base: classNames.base,
         calendar: classNames.calendar,
         calendarContent: classNames.calendarContent,
+        description: classNames.description,
         helperWrapper: classNames.helperWrapper,
         inputWrapper: classNames.inputWrapper,
         label: classNames.label,
@@ -203,6 +209,7 @@ const DatePicker = ({
         timeInputLabel: classNames.timeInputLabel,
       }}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       granularity={withTime ? 'minute' : 'day'}
       hideTimeZone={hideTimeZone}

@@ -18,6 +18,8 @@ export const timeVariants = tv({
   slots: {
     /** wrapper around the whole time input */
     base: '',
+    /** help text below the field */
+    description: 'px-1 pt-1',
     /** helper wrapper for error/description */
     helperWrapper: [
       // set padding to 0 for error message exit animation
@@ -52,6 +54,8 @@ export interface TimeProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** input is disabled */
   disabled?: boolean;
   /** smallest visible unit in the segmented time input */
@@ -95,6 +99,7 @@ const Time = ({
 }: TimeProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -163,6 +168,7 @@ const Time = ({
       aria-label={label ? undefined : ariaLabel}
       classNames={{
         base: classNames.base,
+        description: classNames.description,
         helperWrapper: classNames.helperWrapper,
         innerWrapper: classNames.innerWrapper,
         input: classNames.input,
@@ -171,6 +177,7 @@ const Time = ({
         segment: classNames.segment,
       }}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       granularity={effectiveGranularity}
       hideTimeZone={hideTimeZone}

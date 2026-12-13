@@ -26,6 +26,8 @@ export const checkboxesVariants = tv({
       // Keep spacing between label/group consistent.
       'gap-y-1.5',
     ],
+    /** help text below the field */
+    description: 'px-1 pt-1',
     errorMessage: 'text-tiny',
     // see HeroUI styles for group-data condition,
     // e.g.: https://github.com/heroui-inc/heroui/blob/main/packages/core/theme/src/components/select.ts
@@ -116,6 +118,8 @@ export interface CheckboxesProps extends VariantProps {
   className?: ClassName;
   /** Color scheme of the checkboxes */
   color?: VariantProps['color'];
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** Sets all checkboxes disabled */
   disabled?: boolean;
   /** Orientation of the checkboxes */
@@ -152,6 +156,7 @@ const Checkboxes = ({
 }: CheckboxesProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onChange, value: fieldValue, ref, onBlur },
@@ -177,6 +182,7 @@ const Checkboxes = ({
   // map slots to HeroUI class names
   const heroCheckboxGroupClassNames: HeroCheckboxGroupProps['classNames'] = {
     base: classNames.base,
+    description: classNames.description,
     label: classNames.label,
     wrapper: classNames.wrapper,
   };
@@ -253,6 +259,7 @@ const Checkboxes = ({
       // e.g.: https://github.com/heroui-inc/heroui/blob/main/packages/components/select/src/use-select.ts
       data-invalid={invalid}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       isDisabled={disabled}
       isInvalid={invalid}

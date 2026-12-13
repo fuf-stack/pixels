@@ -28,6 +28,8 @@ export const radioTabsVariants = tv({
     /** row around start content, tabs and end content (only rendered with start or end content) */
     contentWrapper: 'flex w-fit gap-2',
     cursor: '',
+    /** help text below the field */
+    description: 'px-1 pt-1',
     /** wrapper around end content (hidden when the content renders nothing, e.g. an inactive FieldReset action) */
     endContent: 'flex shrink-0 items-center empty:hidden',
     label:
@@ -165,6 +167,8 @@ export interface RadioTabsProps extends Omit<
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** Determines if the Buttons are disabled or not. */
   disabled?: boolean;
   /** Displays content after the tabs, e.g. a FieldReset action */
@@ -208,6 +212,7 @@ const RadioTabs = ({
 }: RadioTabsProps): ReactElement => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -321,6 +326,7 @@ const RadioTabs = ({
         aria-label={ariaLabel}
         classNames={{
           base: classNames.base,
+          description: classNames.description,
           label: classNames.label,
           wrapper: classNames.wrapper,
         }}
@@ -329,6 +335,7 @@ const RadioTabs = ({
         data-invalid={invalid}
         data-required={required}
         data-testid={testId}
+        description={description}
         errorMessage={errorMessage}
         isDisabled={disabled}
         isInvalid={invalid}

@@ -43,6 +43,24 @@ export const Default: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: {
+    ...Default.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'Shown below the field as permanent help text',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByRole('switch')).toHaveAttribute(
+      'aria-describedby',
+      description.id,
+    );
+  },
+};
+
 export const WithInitialValue: Story = {
   parameters: {
     formProps: { initialValues: { switchField: true } },
@@ -107,6 +125,26 @@ export const Invalid: Story = {
     await waitFor(() => {
       expect(canvas.getByTestId('switchfield_error')).toBeVisible();
     });
+  },
+};
+
+export const InvalidWithDescription: Story = {
+  parameters: Invalid.parameters,
+  args: {
+    ...Invalid.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async (context) => {
+    await Invalid.play?.(context);
+    const canvas = within(context.canvasElement);
+    // the description stays visible above the validation error
+    await expect(
+      canvas.getByText('Shown below the field as permanent help text'),
+    ).toBeVisible();
+    await expect(canvas.getByRole('switch')).toHaveAttribute(
+      'aria-describedby',
+      canvas.getByTestId('switchfield_error').parentElement?.id,
+    );
   },
 };
 

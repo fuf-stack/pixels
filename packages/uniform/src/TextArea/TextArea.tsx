@@ -16,6 +16,8 @@ export const textAreaVariants = tv({
     base: '',
     /** clear button */
     clearButton: '',
+    /** help text below the field */
+    description: 'px-1 pt-1',
     /** actual input element */
     input: '',
     /** inner wrapper (HeroUI inputWrapper slot) */
@@ -43,6 +45,8 @@ export interface TextAreaProps extends VariantProps {
   className?: ClassName;
   /** debounce delay in milliseconds for form state updates (default: 300ms) */
   debounceDelay?: number;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** Determines if the TextArea is disabled or not. */
   disabled?: boolean;
   /** Displays content at the end of the text area */
@@ -78,6 +82,7 @@ const TextArea = ({
 }: TextAreaProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: {
@@ -116,12 +121,14 @@ const TextArea = ({
       classNames={{
         base: classNames.base,
         clearButton: classNames.clearButton,
+        description: classNames.description,
         // set padding to 0 for error message exit animation
         helperWrapper: 'p-0',
         input: classNames.input,
         inputWrapper: classNames.inputWrapper,
       }}
       data-testid={testId}
+      description={description}
       endContent={endContent}
       errorMessage={errorMessage}
       id={testId}

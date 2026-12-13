@@ -63,6 +63,24 @@ export const Default: Story = {
   args,
 };
 
+export const WithDescription: Story = {
+  args: {
+    ...args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'Shown below the field as permanent help text',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByRole('combobox')).toHaveAttribute(
+      'aria-describedby',
+      expect.stringContaining(description.id),
+    );
+  },
+};
+
 export const NumberValues: Story = {
   args: {
     name: 'selectField',
@@ -357,6 +375,7 @@ export const WithFieldReset: Story = {
           return (
             <Select
               {...storyArgs}
+              description="Current: Vanilla"
               endContent={resetAction}
               label="Flavor"
               transform={transform}
@@ -371,8 +390,9 @@ export const WithFieldReset: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement?.parentElement as HTMLElement);
 
-    // reset value is shown initially
+    // reset value is shown initially and as description
     await expect(canvas.getByText('Vanilla')).toBeVisible();
+    await expect(canvas.getByText('Current: Vanilla')).toBeVisible();
 
     // change value
     await userEvent.click(

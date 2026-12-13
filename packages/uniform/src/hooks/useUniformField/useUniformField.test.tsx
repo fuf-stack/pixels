@@ -363,6 +363,19 @@ describe('useUniformField', () => {
     expect(result.current.label).toBeNull();
   });
 
+  it('returns the description and description props with an id', () => {
+    const { result } = renderHook(() =>
+      useUniformField({ name: 'f', description: 'Help text' }),
+    );
+    expect(result.current.description).toBe('Help text');
+    expect(result.current.getDescriptionProps().id).toEqual(expect.any(String));
+  });
+
+  it('returns no description when not provided', () => {
+    const { result } = renderHook(() => useUniformField({ name: 'f' }));
+    expect(result.current.description).toBeUndefined();
+  });
+
   describe('ariaLabel behavior', () => {
     it('uses custom ariaLabel when provided', () => {
       const { result } = renderHook(() =>

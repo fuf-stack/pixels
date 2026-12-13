@@ -12,7 +12,12 @@ export interface ReactSelectContentProps {
   startContentClassName?: string;
 }
 
-/** Mirrors the select test id and read-only state onto the underlying react-select input element. */
+/** Help text id passed to react-select and read by InputComponent */
+export interface ReactSelectDescriptionProps {
+  descriptionId?: string;
+}
+
+/** Mirrors the select test id, read-only state and help text onto the underlying react-select input element. */
 export const InputComponent: typeof components.Input = (props) => {
   // @ts-expect-error data-testid is not a default prop
   // eslint-disable-next-line react/destructuring-assignment
@@ -20,11 +25,18 @@ export const InputComponent: typeof components.Input = (props) => {
   // @ts-expect-error aria-readonly is not a default prop
   // eslint-disable-next-line react/destructuring-assignment
   const ariaReadOnly = props.selectProps['aria-readonly'] as true | undefined;
+  const { 'aria-describedby': selectDescribedBy, selectProps } = props;
+  const { descriptionId } = selectProps as typeof selectProps &
+    ReactSelectDescriptionProps;
+  // keep react-select's own descriptions (placeholder, live region) and add the help text
+  const ariaDescribedBy =
+    [selectDescribedBy, descriptionId].filter(Boolean).join(' ') || undefined;
   return (
     <components.Input
       aria-readonly={ariaReadOnly}
       data-testid={testId}
       {...props}
+      aria-describedby={ariaDescribedBy}
     />
   );
 };

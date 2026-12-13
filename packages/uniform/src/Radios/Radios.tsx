@@ -21,6 +21,8 @@ export const radiosVariants = tv({
       // Keep spacing between label/group consistent.
       'gap-y-1.5',
     ],
+    /** help text below the field */
+    description: 'px-1 pt-1',
     errorMessage: '',
     itemBase: [
       // HeroUI disables pointer events on disabled options, which hides the
@@ -92,6 +94,8 @@ export interface RadiosProps extends VariantProps {
   children?: (options: RadioRenderedOption[]) => ReactNode;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field, kept above validation errors */
+  description?: ReactNode;
   /** Determines if the Buttons are disabled or not. */
   disabled?: boolean;
   /** determines orientation of the Buttons. */
@@ -121,6 +125,7 @@ const Radios = ({
 }: RadiosProps): ReactElement => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -193,6 +198,7 @@ const Radios = ({
       data-invalid={invalid}
       data-required={required}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       isDisabled={disabled}
       isInvalid={invalid}

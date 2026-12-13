@@ -48,6 +48,25 @@ export const WithLabel: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: {
+    description: 'Shown below the field as permanent help text',
+    label: 'Some Label',
+    name: 'inputField',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'Shown below the field as permanent help text',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByTestId('inputfield')).toHaveAttribute(
+      'aria-describedby',
+      expect.stringContaining(description.id),
+    );
+  },
+};
+
 export const WithInitialValue: Story = {
   parameters: { formProps: { initialValues: { inputField: 'initial value' } } },
   args: {
@@ -140,6 +159,22 @@ export const Invalid: Story = {
       expect(input.getAttribute('aria-invalid')).toBe('true');
       expect(canvas.getByTestId('inputfield_error')).toBeVisible();
     });
+  },
+};
+
+export const InvalidWithDescription: Story = {
+  parameters: Invalid.parameters,
+  args: {
+    ...Invalid.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async (context) => {
+    await Invalid.play?.(context);
+    const canvas = within(context.canvasElement);
+    // the description stays visible above the validation error
+    await expect(
+      canvas.getByText('Shown below the field as permanent help text'),
+    ).toBeVisible();
   },
 };
 
