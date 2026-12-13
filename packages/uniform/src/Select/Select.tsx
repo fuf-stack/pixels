@@ -128,6 +128,8 @@ export interface SelectProps extends VariantProps {
   clearable?: boolean;
   /** Force menu open for debugging or visual testing. */
   debugMenuOpen?: boolean;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** Set the select to disabled state. */
   disabled?: boolean;
   /** Displays content at the end of the select control, before the clear and dropdown buttons */
@@ -200,9 +202,11 @@ const Select = ({
 }: SelectProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
+    getDescriptionProps,
     getErrorMessageProps,
     getHelperWrapperProps,
     getLabelProps,
@@ -525,9 +529,13 @@ const Select = ({
           startContentClassName: classNames.startContent,
         } satisfies ReactSelectContentProps)}
       />
-      {invalid ? (
+      {invalid || description ? (
         <div {...getHelperWrapperProps()}>
-          <div {...getErrorMessageProps()}>{errorMessage}</div>
+          {invalid ? (
+            <div {...getErrorMessageProps()}>{errorMessage}</div>
+          ) : (
+            <div {...getDescriptionProps()}>{description}</div>
+          )}
         </div>
       ) : null}
     </div>

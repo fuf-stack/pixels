@@ -2,7 +2,7 @@ import type { TVClassName, TVProps } from '@fuf-stack/pixel-utils';
 import type { SwitchProps as HeroSwitchProps } from '@heroui/switch';
 import type { ReactNode } from 'react';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { Switch as HeroSwitch } from '@heroui/switch';
 import { VisuallyHidden } from '@react-aria/visually-hidden';
@@ -44,6 +44,8 @@ export interface SwitchProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** whether the select should be disabled */
   disabled?: boolean;
   /** Icon to be displayed at the end of the switch (when enabled) */
@@ -79,9 +81,11 @@ const Switch = ({
   const {
     ariaLabel,
     defaultValue,
+    description,
     disabled,
     errorMessage,
     field,
+    getDescriptionProps,
     getErrorMessageProps,
     getHelperWrapperProps,
     invalid,
@@ -97,8 +101,26 @@ const Switch = ({
     ...uniformFieldProps,
   });
 
+  // Link the visible control to its help text while the text is shown
+  const descriptionId =
+    description && !invalid ? getDescriptionProps().id : undefined;
+
   // Ref for the visual switch to forward focus
   const visualSwitchRef = useRef<HTMLInputElement>(null);
+
+  // HeroUI Switch does not forward aria-describedby to its input and resets
+  // the attribute when it re-renders, so link the help text after every render
+  useEffect(() => {
+    const input = visualSwitchRef.current;
+    if (!input) {
+      return;
+    }
+    if (descriptionId) {
+      input.setAttribute('aria-describedby', descriptionId);
+    } else {
+      input.removeAttribute('aria-describedby');
+    }
+  });
 
   // classNames from slots
   const variants = switchVariants({ readOnly });
@@ -148,7 +170,7 @@ const Switch = ({
       >
         {label}
       </HeroSwitch>
-      {invalid ? (
+      {invalid || description ? (
         <div
           {...getHelperWrapperProps()}
           className={cn(
@@ -157,7 +179,11 @@ const Switch = ({
             'ml-0 block',
           )}
         >
-          <div {...getErrorMessageProps()}>{errorMessage}</div>
+          {invalid ? (
+            <div {...getErrorMessageProps()}>{errorMessage}</div>
+          ) : (
+            <div {...getDescriptionProps()}>{description}</div>
+          )}
         </div>
       ) : null}
     </div>

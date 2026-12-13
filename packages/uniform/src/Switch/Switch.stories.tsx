@@ -43,6 +43,24 @@ export const Default: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: {
+    ...Default.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'Shown below the field as permanent help text',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByRole('switch')).toHaveAttribute(
+      'aria-describedby',
+      description.id,
+    );
+  },
+};
+
 export const WithInitialValue: Story = {
   parameters: {
     formProps: { initialValues: { switchField: true } },

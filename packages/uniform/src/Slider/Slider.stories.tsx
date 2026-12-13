@@ -48,6 +48,23 @@ export const WithLabel: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: {
+    ...WithLabel.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'Shown below the field as permanent help text',
+    );
+    await expect(description).toBeVisible();
+    await expect(
+      canvasElement.querySelector(`[aria-describedby~="${description.id}"]`),
+    ).not.toBeNull();
+  },
+};
+
 export const WithInitialValue: Story = {
   parameters: {
     formProps: { initialValues: { sliderField: 75 } },

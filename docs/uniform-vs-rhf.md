@@ -19,6 +19,7 @@ It provides prewired helpers like:
 - `field` handlers/value mapping
 - `invalid` visibility behavior
 - `errorMessage` rendering
+- `description` help text with `getDescriptionProps`, shown below the field while no validation error is visible
 - label/test-id helper props
 
 ### 2) Error rendering behavior is opinionated

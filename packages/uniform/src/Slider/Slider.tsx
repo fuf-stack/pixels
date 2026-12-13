@@ -61,6 +61,8 @@ export interface SliderProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** input field is disabled */
   disabled?: boolean;
   /** Content to display at the end of the slider */
@@ -124,8 +126,10 @@ const Slider = ({
 }: SliderProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     field,
+    getDescriptionProps,
     getErrorMessageProps,
     getHelperWrapperProps,
     invalid,
@@ -141,6 +145,10 @@ const Slider = ({
     name,
     ...uniformFieldProps,
   });
+
+  // Link the visible control to its help text while the text is shown
+  const descriptionId =
+    description && !invalid ? getDescriptionProps().id : undefined;
 
   // Ref for the visual slider to forward focus
   const visualSliderRef = useRef<HTMLDivElement>(null);
@@ -225,6 +233,7 @@ const Slider = ({
       {/* Visual HeroUISlider component */}
       <HeroUISlider
         ref={visualSliderRef}
+        aria-describedby={descriptionId}
         aria-label={ariaLabel}
         classNames={{
           endContent: classNames.endContent,
@@ -255,7 +264,7 @@ const Slider = ({
         step={step}
         value={currentValue}
       />
-      {invalid ? (
+      {invalid || description ? (
         <div
           {...getHelperWrapperProps()}
           className={cn(
@@ -264,7 +273,11 @@ const Slider = ({
             'ml-0 block',
           )}
         >
-          <div {...getErrorMessageProps()}>{errorMessage}</div>
+          {invalid ? (
+            <div {...getErrorMessageProps()}>{errorMessage}</div>
+          ) : (
+            <div {...getDescriptionProps()}>{description}</div>
+          )}
         </div>
       ) : null}
     </div>

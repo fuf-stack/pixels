@@ -52,6 +52,8 @@ export interface TimeProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** input is disabled */
   disabled?: boolean;
   /** smallest visible unit in the segmented time input */
@@ -95,6 +97,7 @@ const Time = ({
 }: TimeProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -171,6 +174,7 @@ const Time = ({
         segment: classNames.segment,
       }}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       granularity={effectiveGranularity}
       hideTimeZone={hideTimeZone}

@@ -66,6 +66,8 @@ export interface RadioBoxesProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** Determines if the Buttons are disabled or not. */
   disabled?: boolean;
   /** determines orientation of the Buttons. */
@@ -96,6 +98,7 @@ const RadioBoxes = ({
     ariaLabel,
     errorMessage,
     invalid,
+    description,
     disabled,
     label,
     field: { onBlur, onChange, ref, value },
@@ -131,6 +134,7 @@ const RadioBoxes = ({
       data-invalid={invalid}
       data-required={required}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       isDisabled={disabled}
       isInvalid={invalid}

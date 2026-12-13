@@ -56,6 +56,19 @@ export const Default: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: {
+    ...Default.args,
+    description: 'Shown below the field as permanent help text',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByText('Shown below the field as permanent help text'),
+    ).toBeVisible();
+  },
+};
+
 export const NumberValues: Story = {
   args: {
     name: 'radioTabsField',

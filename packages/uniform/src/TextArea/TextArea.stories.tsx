@@ -43,6 +43,20 @@ export const Default: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  args: {
+    description: 'Shown below the field as permanent help text',
+    label: 'Some Label',
+    name: 'textareaField',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByText('Shown below the field as permanent help text'),
+    ).toBeVisible();
+  },
+};
+
 export const WithInitialValue: Story = {
   parameters: {
     formProps: {

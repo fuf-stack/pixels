@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
-import { Label } from '@fuf-stack/pixels/Label';
 import { number, object, refineObject, string, veto } from '@fuf-stack/veto';
 
 import Form from '../Form';
@@ -18,27 +17,16 @@ const onSubmit = fn(action('onSubmit'));
 
 const storageTierResetValue = 'standard';
 
-// mark the option matching the reset value as current
 const storageTierOptions = [
   { label: 'Archive', value: 'archive' },
   { label: 'Performance', value: 'performance' },
   { label: 'Standard', value: 'standard' },
-].map(({ label, value }) => {
-  return {
-    label:
-      value === storageTierResetValue ? (
-        <span className="flex items-center gap-2">
-          {label}
-          <Label color="success" size="sm" variant="flat">
-            Current
-          </Label>
-        </span>
-      ) : (
-        label
-      ),
-    value,
-  };
-});
+];
+
+// show the reset value as permanent help text below the field
+const storageTierResetLabel = storageTierOptions.find(({ value }) => {
+  return value === storageTierResetValue;
+})?.label;
 
 const FieldResetForm = ({
   always = false,
@@ -82,6 +70,7 @@ const FieldResetForm = ({
             return (
               <Input
                 debounceDelay={0}
+                description="Current: 4 cores"
                 endContent={
                   <span className="inline-flex shrink-0 items-center gap-2">
                     <span className="text-default-600 text-small">Cores</span>
@@ -105,6 +94,7 @@ const FieldResetForm = ({
             return (
               <Input
                 debounceDelay={0}
+                description="Current: 16 GB"
                 endContent={
                   <span className="inline-flex shrink-0 items-center gap-2">
                     <span className="text-default-600 text-small">GB</span>
@@ -128,6 +118,7 @@ const FieldResetForm = ({
             return (
               <Select
                 clearable={false}
+                description={`Current: ${storageTierResetLabel}`}
                 endContent={resetAction}
                 label="Storage tier"
                 name="storageTier"
@@ -172,12 +163,19 @@ export const Changed: Story = {
     await expect(canvas.getByText('Cores')).toBeVisible();
     await expect(canvas.getByText('GB')).toBeVisible();
     const cpu = canvas.getByRole('textbox', { name: /CPU count/ });
+    const currentCpu = canvas.getByText('Current: 4 cores');
+    await expect(cpu).toHaveAttribute(
+      'aria-describedby',
+      expect.stringContaining(currentCpu.id),
+    );
     await userEvent.clear(cpu);
     await userEvent.type(cpu, '8');
     await userEvent.tab();
     await expect(
       canvas.getByRole('button', { name: 'Reset to original: cpuCount' }),
     ).toBeVisible();
+    // the description keeps showing the current value while the field is changed
+    await expect(canvas.getByText('Current: 4 cores')).toBeVisible();
     const reset = canvas.getByRole('button', {
       name: 'Reset to original: cpuCount',
     });
@@ -224,8 +222,9 @@ export const ResetSelect: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement?.parentElement as HTMLElement);
 
-    // reset value is shown initially, reset action is hidden
+    // reset value is shown initially and as description, reset action is hidden
     await expect(canvas.getByText('Standard')).toBeVisible();
+    await expect(canvas.getByText('Current: Standard')).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: storageTier' }),
     ).not.toBeInTheDocument();
@@ -242,6 +241,7 @@ export const ResetSelect: Story = {
       { delay: 100 },
     );
     await expect(canvas.getByText('Performance')).toBeVisible();
+    await expect(canvas.getByText('Current: Standard')).toBeVisible();
 
     // changed value is submitted
     await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
@@ -297,6 +297,10 @@ export const ValidationError: Story = {
     await waitFor(() => {
       expect(canvas.getByText('Field is required')).toBeVisible();
     });
+    // the validation error replaces the description while it is shown
+    await expect(
+      canvas.queryByText('Current: 4 cores'),
+    ).not.toBeInTheDocument();
     const reset = canvas.getByRole('button', {
       name: 'Reset to original: cpuCount',
     });
@@ -309,6 +313,7 @@ export const ValidationError: Story = {
     await waitFor(() => {
       expect(canvas.queryByText('Field is required')).not.toBeInTheDocument();
     });
+    await expect(canvas.getByText('Current: 4 cores')).toBeVisible();
   },
 };
 
@@ -330,6 +335,7 @@ const TextAreaFieldResetForm = () => {
           return (
             <TextArea
               debounceDelay={0}
+              description={`Current: ${descriptionResetValue}`}
               endContent={resetAction}
               label="Description"
               name="description"
@@ -354,8 +360,11 @@ export const ResetTextArea: Story = {
     const canvas = within(canvasElement);
     const description = canvas.getByRole('textbox', { name: /Description/ });
 
-    // reset value is shown initially, reset action is hidden
+    // reset value is shown initially and as description, reset action is hidden
     await expect(description).toHaveValue(descriptionResetValue);
+    await expect(
+      canvas.getByText(`Current: ${descriptionResetValue}`),
+    ).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: description' }),
     ).not.toBeInTheDocument();
@@ -387,6 +396,12 @@ export const ResetTextArea: Story = {
   },
 };
 
+const regionOptions = [
+  { label: 'EU', value: 'eu' },
+  { label: 'US', value: 'us' },
+  { label: 'Asia', value: 'asia' },
+];
+
 const regionResetValue = 'eu';
 
 const RadioTabsFieldResetForm = () => {
@@ -404,14 +419,15 @@ const RadioTabsFieldResetForm = () => {
         {({ transform, resetAction }) => {
           return (
             <RadioTabs
+              description={`Current: ${
+                regionOptions.find(({ value }) => {
+                  return value === regionResetValue;
+                })?.label
+              }`}
               endContent={resetAction}
               label="Region"
               name="region"
-              options={[
-                { label: 'EU', value: 'eu' },
-                { label: 'US', value: 'us' },
-                { label: 'Asia', value: 'asia' },
-              ]}
+              options={regionOptions}
               transform={transform}
             />
           );
@@ -432,11 +448,12 @@ export const ResetRadioTabs: Story = {
     onSubmit.mockClear();
     const canvas = within(canvasElement);
 
-    // reset value is selected initially, reset action is hidden
+    // reset value is selected initially and shown as description, reset action is hidden
     await expect(canvas.getByRole('tab', { name: 'EU' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
+    await expect(canvas.getByText('Current: EU')).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: region' }),
     ).not.toBeInTheDocument();

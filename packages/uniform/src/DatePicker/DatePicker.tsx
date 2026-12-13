@@ -67,6 +67,8 @@ export interface DatePickerProps extends VariantProps {
   ariaLabel?: string;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** date picker is disabled */
   disabled?: boolean;
   /** hide timezone abbreviation for zoned values */
@@ -124,6 +126,7 @@ const DatePicker = ({
 }: DatePickerProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -203,6 +206,7 @@ const DatePicker = ({
         timeInputLabel: classNames.timeInputLabel,
       }}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       granularity={withTime ? 'minute' : 'day'}
       hideTimeZone={hideTimeZone}

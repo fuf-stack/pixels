@@ -92,6 +92,8 @@ export interface RadiosProps extends VariantProps {
   children?: (options: RadioRenderedOption[]) => ReactNode;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** Determines if the Buttons are disabled or not. */
   disabled?: boolean;
   /** determines orientation of the Buttons. */
@@ -121,6 +123,7 @@ const Radios = ({
 }: RadiosProps): ReactElement => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: { onBlur, onChange, ref, value },
@@ -193,6 +196,7 @@ const Radios = ({
       data-invalid={invalid}
       data-required={required}
       data-testid={testId}
+      description={description}
       errorMessage={errorMessage}
       isDisabled={disabled}
       isInvalid={invalid}

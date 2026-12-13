@@ -43,6 +43,8 @@ export interface TextAreaProps extends VariantProps {
   className?: ClassName;
   /** debounce delay in milliseconds for form state updates (default: 300ms) */
   debounceDelay?: number;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** Determines if the TextArea is disabled or not. */
   disabled?: boolean;
   /** Displays content at the end of the text area */
@@ -78,6 +80,7 @@ const TextArea = ({
 }: TextAreaProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     errorMessage,
     field: {
@@ -122,6 +125,7 @@ const TextArea = ({
         inputWrapper: classNames.inputWrapper,
       }}
       data-testid={testId}
+      description={description}
       endContent={endContent}
       errorMessage={errorMessage}
       id={testId}

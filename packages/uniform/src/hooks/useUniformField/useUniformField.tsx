@@ -21,6 +21,8 @@ export interface UseUniformFieldParams<
 > {
   /** Custom aria-label for accessibility. If not provided, falls back to field name when no visible label exists */
   ariaLabel?: string;
+  /** Shows help text below the field while it has no visible validation error */
+  description?: ReactNode;
   /** Disables the field and omits its value from validation data and submission */
   disabled?: boolean;
   /** Normalize nested RHF errors into a flat array for array-like fields */
@@ -52,6 +54,8 @@ export interface UseUniformFieldReturn<
   debugMode: ReturnType<typeof useFormContext<TFieldValues>>['debugMode'];
   /** Current value used to initialize uncontrolled components */
   defaultValue: unknown;
+  /** Help text shown below the field while it has no visible validation error */
+  description: ReactNode | undefined;
   /** Whether the field is currently disabled (from RHF) */
   disabled: boolean | undefined;
   /** Validation errors from form state; flattened only when `isArrayValue` is enabled */
@@ -60,6 +64,8 @@ export interface UseUniformFieldReturn<
   errorMessage: ReactNode | null;
   /** RHF controller field with transformed value/onChange (use this for simple components) */
   field: ReturnType<typeof useController<TFieldValues>>['field'];
+  /** Helper to spread standardized description props (id and styles) to custom help text */
+  getDescriptionProps: ReturnType<typeof useInput>['getDescriptionProps'];
   /** Helper to spread standardized error message props to underlying components */
   getErrorMessageProps: ReturnType<typeof useInput>['getErrorMessageProps'];
   /** Helper to spread standardized helper wrapper props (for spacing/animation) */
@@ -116,8 +122,10 @@ export interface UseUniformFieldReturn<
  *   `debug-testids` mode
  * - `defaultValue` for uncontrolled defaults and all usual field handlers
  * - Access to form utilities: `control`, `getValues`, `resetField`
- * - Presentation helpers: `getLabelProps`, `getErrorMessageProps`,
- *   `getHelperWrapperProps` for consistent wiring to underlying UI components
+ * - Optional `description` help text, shown below the field while no
+ *   validation error is visible
+ * - Presentation helpers: `getLabelProps`, `getDescriptionProps`,
+ *   `getErrorMessageProps`, `getHelperWrapperProps` for consistent wiring to underlying UI components
  */
 export const useUniformField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -128,6 +136,7 @@ export const useUniformField = <
   const {
     name,
     ariaLabel: customAriaLabel,
+    description,
     disabled = false,
     isArrayValue = false,
     readOnly = false,
@@ -256,19 +265,24 @@ export const useUniformField = <
   // Generate standardized props for label, helper wrapper and error message
   // so consumers can spread them directly into UI components (e.g. HeroUI),
   // keeping animations/spacing consistent across fields
-  const { getErrorMessageProps, getLabelProps, getHelperWrapperProps } =
-    useInput({
-      ref,
-      classNames: {
-        // set padding to 0 for error message exit animation
-        helperWrapper: 'p-0',
-      },
-      errorMessage: JSON.stringify(error),
-      isInvalid: invalid,
-      isRequired: required,
-      label,
-      labelPlacement: 'outside',
-    });
+  const {
+    getDescriptionProps,
+    getErrorMessageProps,
+    getLabelProps,
+    getHelperWrapperProps,
+  } = useInput({
+    ref,
+    classNames: {
+      // set padding to 0 for error message exit animation
+      helperWrapper: 'p-0',
+    },
+    description,
+    errorMessage: JSON.stringify(error),
+    isInvalid: invalid,
+    isRequired: required,
+    label,
+    labelPlacement: 'outside',
+  });
 
   // Compute aria-label: prefer custom prop, then use string label if available, otherwise field name
   // Components can further override this based on their specific accessibility needs
@@ -281,6 +295,7 @@ export const useUniformField = <
     control,
     debugMode,
     defaultValue,
+    description,
     disabled: isDisabled,
     error,
     errorMessage,
@@ -289,6 +304,7 @@ export const useUniformField = <
       value: transformedValue as typeof field.value,
       onChange: transformedOnChange as typeof field.onChange,
     },
+    getDescriptionProps,
     getErrorMessageProps,
     getHelperWrapperProps,
     getLabelProps,

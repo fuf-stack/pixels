@@ -46,6 +46,8 @@ export interface InputProps extends VariantProps {
   clearable?: boolean;
   /** Sets the delay in milliseconds before updating form state (default: 300) */
   debounceDelay?: number;
+  /** Shows help text below the field while no validation error is visible */
+  description?: ReactNode;
   /** Disables the input */
   disabled?: boolean;
   /** Displays content at the end of the input */
@@ -95,6 +97,7 @@ const Input = ({
 }: InputProps) => {
   const {
     ariaLabel,
+    description,
     disabled,
     field: {
       onChange: fieldOnChange,
@@ -151,6 +154,7 @@ const Input = ({
       inputWrapper: classNames.inputWrapper,
     },
     'data-testid': testId,
+    description,
     endContent,
     errorMessage,
     id: testId,
