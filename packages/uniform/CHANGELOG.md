@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.33.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.32.0...uniform-v1.33.0) (2026-12-13)
+
+
+### Features
+
+* **uniform:** support description help text in all fields ([3d358b8](https://github.com/fuf-stack/pixels/commit/3d358b86aaf7f9ef5f393c4e4f5815d821399577))
+* **uniform:** support description help text in all fields ([16e17c1](https://github.com/fuf-stack/pixels/commit/16e17c102099e1e4c5a06d28f4bfa9be814a6016))
+
+
+### Bug Fixes
+
+* **uniform:** keep field descriptions visible above validation errors ([c57d4a7](https://github.com/fuf-stack/pixels/commit/c57d4a7c373c9428baae8122cc0435b784795fa6))
+
 ## [1.32.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.31.1...uniform-v1.32.0) (2026-12-11)
 
 
