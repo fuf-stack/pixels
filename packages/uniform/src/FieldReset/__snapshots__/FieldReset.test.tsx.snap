@@ -68,6 +68,7 @@ exports[`Story Snapshots > Changed 1`] = `
                   data-slot="inner-wrapper"
                 >
                   <input
+                    aria-describedby="uniform-«replaced-aria-id»-description"
                     aria-labelledby="uniform-«replaced-aria-id»-label"
                     aria-roledescription="Number field"
                     autocomplete="off"
@@ -189,6 +190,18 @@ exports[`Story Snapshots > Changed 1`] = `
                   </div>
                 </div>
               </div>
+              <div
+                class="relative flex flex-col p-0"
+                data-slot="helper-wrapper"
+              >
+                <div
+                  class="pt-1 text-tiny text-foreground-500"
+                  data-slot="description"
+                  id="uniform-«replaced-aria-id»-description"
+                >
+                  Current: 4 cores
+                </div>
+              </div>
             </div>
             <input
               name="cpuCount"
@@ -235,6 +248,7 @@ exports[`Story Snapshots > Changed 1`] = `
                   data-slot="inner-wrapper"
                 >
                   <input
+                    aria-describedby="uniform-«replaced-aria-id»-description"
                     aria-labelledby="uniform-«replaced-aria-id»-label"
                     aria-roledescription="Number field"
                     autocomplete="off"
@@ -325,6 +339,18 @@ exports[`Story Snapshots > Changed 1`] = `
                   </div>
                 </div>
               </div>
+              <div
+                class="relative flex flex-col p-0"
+                data-slot="helper-wrapper"
+              >
+                <div
+                  class="pt-1 text-tiny text-foreground-500"
+                  data-slot="description"
+                  id="uniform-«replaced-aria-id»-description"
+                >
+                  Current: 16 GB
+                </div>
+              </div>
             </div>
             <input
               name="memory"
@@ -382,23 +408,7 @@ exports[`Story Snapshots > Changed 1`] = `
                       <div
                         class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
                       >
-                        <span
-                          class="flex items-center gap-2"
-                        >
-                          Standard
-                          <div
-                            class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
-                            data-component="label"
-                            data-slot="base"
-                          >
-                            <span
-                              class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
-                              data-slot="content"
-                            >
-                              Current
-                            </span>
-                          </div>
-                        </span>
+                        Standard
                       </div>
                       <div
                         class="py-0.5 pl-1 css-n9qnu9"
@@ -407,6 +417,7 @@ exports[`Story Snapshots > Changed 1`] = `
                         <input
                           aria-activedescendant=""
                           aria-autocomplete="list"
+                          aria-describedby="uniform-«replaced-aria-id»-description"
                           aria-errormessage=""
                           aria-expanded="false"
                           aria-haspopup="true"
@@ -465,6 +476,18 @@ exports[`Story Snapshots > Changed 1`] = `
                   type="hidden"
                   value="standard"
                 />
+              </div>
+              <div
+                class="relative flex flex-col p-0"
+                data-slot="helper-wrapper"
+              >
+                <div
+                  class="pt-1 text-tiny text-foreground-500"
+                  data-slot="description"
+                  id="uniform-«replaced-aria-id»-description"
+                >
+                  Current: Standard
+                </div>
               </div>
             </div>
             <span
@@ -548,6 +571,7 @@ exports[`Story Snapshots > Default 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -638,6 +662,18 @@ exports[`Story Snapshots > Default 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 4 cores
+              </div>
+            </div>
           </div>
           <input
             name="cpuCount"
@@ -682,6 +718,7 @@ exports[`Story Snapshots > Default 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -772,6 +809,18 @@ exports[`Story Snapshots > Default 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 16 GB
+              </div>
+            </div>
           </div>
           <input
             name="memory"
@@ -829,23 +878,7 @@ exports[`Story Snapshots > Default 1`] = `
                     <div
                       class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
                     >
-                      <span
-                        class="flex items-center gap-2"
-                      >
-                        Standard
-                        <div
-                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
-                          data-component="label"
-                          data-slot="base"
-                        >
-                          <span
-                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
-                            data-slot="content"
-                          >
-                            Current
-                          </span>
-                        </div>
-                      </span>
+                      Standard
                     </div>
                     <div
                       class="py-0.5 pl-1 css-n9qnu9"
@@ -854,6 +887,7 @@ exports[`Story Snapshots > Default 1`] = `
                       <input
                         aria-activedescendant=""
                         aria-autocomplete="list"
+                        aria-describedby="uniform-«replaced-aria-id»-description"
                         aria-errormessage=""
                         aria-expanded="false"
                         aria-haspopup="true"
@@ -912,6 +946,18 @@ exports[`Story Snapshots > Default 1`] = `
                 type="hidden"
                 value="standard"
               />
+            </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: Standard
+              </div>
             </div>
           </div>
           <span
@@ -990,6 +1036,7 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -1080,6 +1127,18 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 4 cores
+              </div>
+            </div>
           </div>
           <input
             name="cpuCount"
@@ -1124,6 +1183,7 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -1214,6 +1274,18 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 16 GB
+              </div>
+            </div>
           </div>
           <input
             name="memory"
@@ -1271,23 +1343,7 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                     <div
                       class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
                     >
-                      <span
-                        class="flex items-center gap-2"
-                      >
-                        Standard
-                        <div
-                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
-                          data-component="label"
-                          data-slot="base"
-                        >
-                          <span
-                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
-                            data-slot="content"
-                          >
-                            Current
-                          </span>
-                        </div>
-                      </span>
+                      Standard
                     </div>
                     <div
                       class="py-0.5 pl-1 css-n9qnu9"
@@ -1296,6 +1352,7 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                       <input
                         aria-activedescendant=""
                         aria-autocomplete="list"
+                        aria-describedby="uniform-«replaced-aria-id»-description"
                         aria-errormessage=""
                         aria-expanded="false"
                         aria-haspopup="true"
@@ -1354,6 +1411,18 @@ exports[`Story Snapshots > IncludeAlways 1`] = `
                 type="hidden"
                 value="standard"
               />
+            </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: Standard
+              </div>
             </div>
           </div>
           <span
@@ -1440,6 +1509,7 @@ exports[`Story Snapshots > Reset 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -1532,6 +1602,18 @@ exports[`Story Snapshots > Reset 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 4 cores
+              </div>
+            </div>
           </div>
           <input
             name="cpuCount"
@@ -1576,6 +1658,7 @@ exports[`Story Snapshots > Reset 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -1666,6 +1749,18 @@ exports[`Story Snapshots > Reset 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 16 GB
+              </div>
+            </div>
           </div>
           <input
             name="memory"
@@ -1723,23 +1818,7 @@ exports[`Story Snapshots > Reset 1`] = `
                     <div
                       class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
                     >
-                      <span
-                        class="flex items-center gap-2"
-                      >
-                        Standard
-                        <div
-                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
-                          data-component="label"
-                          data-slot="base"
-                        >
-                          <span
-                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
-                            data-slot="content"
-                          >
-                            Current
-                          </span>
-                        </div>
-                      </span>
+                      Standard
                     </div>
                     <div
                       class="py-0.5 pl-1 css-n9qnu9"
@@ -1748,6 +1827,7 @@ exports[`Story Snapshots > Reset 1`] = `
                       <input
                         aria-activedescendant=""
                         aria-autocomplete="list"
+                        aria-describedby="uniform-«replaced-aria-id»-description"
                         aria-errormessage=""
                         aria-expanded="false"
                         aria-haspopup="true"
@@ -1807,6 +1887,18 @@ exports[`Story Snapshots > Reset 1`] = `
                 value="standard"
               />
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: Standard
+              </div>
+            </div>
           </div>
           <span
             aria-live="polite"
@@ -1857,6 +1949,7 @@ exports[`Story Snapshots > ResetRadioTabs 1`] = `
         data-slot="base"
       >
         <div
+          aria-describedby="uniform-«replaced-aria-id»-description"
           aria-labelledby="uniform-«replaced-aria-id»-label"
           class="group flex w-full flex-col relative"
           data-component="radio-tabs"
@@ -1912,6 +2005,7 @@ exports[`Story Snapshots > ResetRadioTabs 1`] = `
                     style="left: 0px; top: 0px; width: 0px; height: 0px;"
                   />
                   <div
+                    aria-describedby="uniform-«replaced-aria-id»-description"
                     aria-selected="true"
                     class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
                     data-collection="react-aria-«replaced-aria-id»"
@@ -1935,6 +2029,7 @@ exports[`Story Snapshots > ResetRadioTabs 1`] = `
                     </span>
                   </div>
                   <div
+                    aria-describedby="uniform-«replaced-aria-id»-description"
                     aria-selected="false"
                     class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
                     data-collection="react-aria-«replaced-aria-id»"
@@ -1955,6 +2050,7 @@ exports[`Story Snapshots > ResetRadioTabs 1`] = `
                     </span>
                   </div>
                   <div
+                    aria-describedby="uniform-«replaced-aria-id»-description"
                     aria-selected="false"
                     class="group relative z-0 flex h-8 w-full cursor-pointer items-center justify-center rounded-small px-3 py-1 text-small outline-transparent transition-opacity outline-solid data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-30 data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus motion-reduce:transition-none"
                     data-collection="react-aria-«replaced-aria-id»"
@@ -1980,6 +2076,18 @@ exports[`Story Snapshots > ResetRadioTabs 1`] = `
                   data-slot="end-content"
                 />
               </div>
+            </div>
+          </div>
+          <div
+            class="relative flex flex-col p-0"
+            data-slot="helper-wrapper"
+          >
+            <div
+              class="pt-1 text-tiny text-foreground-500"
+              data-slot="description"
+              id="uniform-«replaced-aria-id»-description"
+            >
+              Current: EU
             </div>
           </div>
         </div>
@@ -2058,6 +2166,7 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -2148,6 +2257,18 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 4 cores
+              </div>
+            </div>
           </div>
           <input
             name="cpuCount"
@@ -2192,6 +2313,7 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -2282,6 +2404,18 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 16 GB
+              </div>
+            </div>
           </div>
           <input
             name="memory"
@@ -2323,7 +2457,7 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                 <span
                   id="aria-selection"
                 >
-                  option [object Object], selected.
+                  option Standard, selected.
                 </span>
                 <span
                   id="aria-focused"
@@ -2356,23 +2490,7 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                     <div
                       class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
                     >
-                      <span
-                        class="flex items-center gap-2"
-                      >
-                        Standard
-                        <div
-                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
-                          data-component="label"
-                          data-slot="base"
-                        >
-                          <span
-                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
-                            data-slot="content"
-                          >
-                            Current
-                          </span>
-                        </div>
-                      </span>
+                      Standard
                     </div>
                     <div
                       class="py-0.5 pl-1 css-n9qnu9"
@@ -2381,7 +2499,7 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                       <input
                         aria-activedescendant=""
                         aria-autocomplete="list"
-                        aria-describedby="react-select-uniform-«replaced-aria-id»-live-region"
+                        aria-describedby="react-select-uniform-«replaced-aria-id»-live-region uniform-«replaced-aria-id»-description"
                         aria-errormessage=""
                         aria-expanded="false"
                         aria-haspopup="true"
@@ -2440,6 +2558,18 @@ exports[`Story Snapshots > ResetSelect 1`] = `
                 type="hidden"
                 value="standard"
               />
+            </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: Standard
+              </div>
             </div>
           </div>
           <span
@@ -2522,6 +2652,7 @@ exports[`Story Snapshots > ResetTextArea 1`] = `
                 data-slot="inner-wrapper"
               >
                 <textarea
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   class="w-full min-w-0 resize-none bg-transparent bg-clip-text font-normal text-inherit outline-none text-small transition-height duration-100 placeholder:text-foreground-500 autofill:bg-transparent data-[hide-scroll=true]:[scrollbar-width:none] motion-reduce:transition-none dark:autofill:[-webkit-text-fill-color:var(--pixel-color-foreground)] data-[hide-scroll=true]:[&::-webkit-scrollbar]:hidden is-filled"
                   data-filled="true"
@@ -2535,6 +2666,18 @@ exports[`Story Snapshots > ResetTextArea 1`] = `
                 >
                   Primary database server
                 </textarea>
+              </div>
+            </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: Primary database server
               </div>
             </div>
           </div>
@@ -2630,6 +2773,7 @@ exports[`Story Snapshots > ValidationError 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-required="true"
                   aria-roledescription="Number field"
@@ -2722,6 +2866,18 @@ exports[`Story Snapshots > ValidationError 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 4 cores
+              </div>
+            </div>
           </div>
           <input
             name="cpuCount"
@@ -2766,6 +2922,7 @@ exports[`Story Snapshots > ValidationError 1`] = `
                 data-slot="inner-wrapper"
               >
                 <input
+                  aria-describedby="uniform-«replaced-aria-id»-description"
                   aria-labelledby="uniform-«replaced-aria-id»-label"
                   aria-roledescription="Number field"
                   autocomplete="off"
@@ -2856,6 +3013,18 @@ exports[`Story Snapshots > ValidationError 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: 16 GB
+              </div>
+            </div>
           </div>
           <input
             name="memory"
@@ -2913,23 +3082,7 @@ exports[`Story Snapshots > ValidationError 1`] = `
                     <div
                       class="w-full truncate text-start text-small font-normal ml-1! leading-7! css-w54w9q-singleValue"
                     >
-                      <span
-                        class="flex items-center gap-2"
-                      >
-                        Standard
-                        <div
-                          class="relative box-border inline-flex max-w-fit min-w-min items-center justify-between whitespace-nowrap rounded-full h-6 px-1 text-tiny bg-success/20 text-success-700 dark:text-success"
-                          data-component="label"
-                          data-slot="base"
-                        >
-                          <span
-                            class="flex-1 font-normal text-inherit flex items-center gap-2 px-1"
-                            data-slot="content"
-                          >
-                            Current
-                          </span>
-                        </div>
-                      </span>
+                      Standard
                     </div>
                     <div
                       class="py-0.5 pl-1 css-n9qnu9"
@@ -2938,6 +3091,7 @@ exports[`Story Snapshots > ValidationError 1`] = `
                       <input
                         aria-activedescendant=""
                         aria-autocomplete="list"
+                        aria-describedby="uniform-«replaced-aria-id»-description"
                         aria-errormessage=""
                         aria-expanded="false"
                         aria-haspopup="true"
@@ -2996,6 +3150,18 @@ exports[`Story Snapshots > ValidationError 1`] = `
                 type="hidden"
                 value="standard"
               />
+            </div>
+            <div
+              class="relative flex flex-col p-0"
+              data-slot="helper-wrapper"
+            >
+              <div
+                class="pt-1 text-tiny text-foreground-500"
+                data-slot="description"
+                id="uniform-«replaced-aria-id»-description"
+              >
+                Current: Standard
+              </div>
             </div>
           </div>
           <span

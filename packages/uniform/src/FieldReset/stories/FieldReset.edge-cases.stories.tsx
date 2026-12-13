@@ -23,6 +23,8 @@ export const ValidationError: Story = {
     await waitFor(() => {
       expect(canvas.getByText('Field is required')).toBeVisible();
     });
+    // the current value stays visible next to the validation error
+    await expect(canvas.getByText('Current: 4 cores')).toBeVisible();
     const reset = canvas.getByRole('button', {
       name: 'Reset to original: cpuCount',
     });

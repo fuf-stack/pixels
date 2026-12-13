@@ -37,12 +37,19 @@ export const Changed: Story = {
     await expect(canvas.getByText('Cores')).toBeVisible();
     await expect(canvas.getByText('GB')).toBeVisible();
     const cpu = canvas.getByRole('textbox', { name: /CPU count/ });
+    const currentCpu = canvas.getByText('Current: 4 cores');
+    await expect(cpu).toHaveAttribute(
+      'aria-describedby',
+      expect.stringContaining(currentCpu.id),
+    );
     await userEvent.clear(cpu);
     await userEvent.type(cpu, '8');
     await userEvent.tab();
     await expect(
       canvas.getByRole('button', { name: 'Reset to original: cpuCount' }),
     ).toBeVisible();
+    // the description keeps showing the current value while the field is changed
+    await expect(canvas.getByText('Current: 4 cores')).toBeVisible();
     const reset = canvas.getByRole('button', {
       name: 'Reset to original: cpuCount',
     });
@@ -88,8 +95,9 @@ export const ResetSelect: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement?.parentElement as HTMLElement);
 
-    // reset value is shown initially, reset action is hidden
+    // reset value is shown initially and as description, reset action is hidden
     await expect(canvas.getByText('Standard')).toBeVisible();
+    await expect(canvas.getByText('Current: Standard')).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: storageTier' }),
     ).not.toBeInTheDocument();
@@ -106,6 +114,7 @@ export const ResetSelect: Story = {
       { delay: 100 },
     );
     await expect(canvas.getByText('Performance')).toBeVisible();
+    await expect(canvas.getByText('Current: Standard')).toBeVisible();
 
     // changed value is submitted
     await userEvent.click(canvas.getByRole('button', { name: 'Submit form' }));
@@ -141,6 +150,7 @@ const TextAreaFieldResetForm = () => {
           return (
             <TextArea
               debounceDelay={0}
+              description={`Current: ${descriptionResetValue}`}
               endContent={resetAction}
               label="Description"
               name="description"
@@ -166,8 +176,11 @@ export const ResetTextArea: Story = {
     const canvas = within(canvasElement);
     const description = canvas.getByRole('textbox', { name: /Description/ });
 
-    // reset value is shown initially, reset action is hidden
+    // reset value is shown initially and as description, reset action is hidden
     await expect(description).toHaveValue(descriptionResetValue);
+    await expect(
+      canvas.getByText(`Current: ${descriptionResetValue}`),
+    ).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: description' }),
     ).not.toBeInTheDocument();
@@ -199,7 +212,17 @@ export const ResetTextArea: Story = {
   },
 };
 
+const regionOptions = [
+  { label: 'EU', value: 'eu' },
+  { label: 'US', value: 'us' },
+  { label: 'Asia', value: 'asia' },
+];
+
 const regionResetValue = 'eu';
+
+const regionResetLabel = regionOptions.find(({ value }) => {
+  return value === regionResetValue;
+})?.label;
 
 const RadioTabsFieldResetForm = () => {
   return (
@@ -212,14 +235,11 @@ const RadioTabsFieldResetForm = () => {
         {({ transform, resetAction }) => {
           return (
             <RadioTabs
+              description={`Current: ${regionResetLabel}`}
               endContent={resetAction}
               label="Region"
               name="region"
-              options={[
-                { label: 'EU', value: 'eu' },
-                { label: 'US', value: 'us' },
-                { label: 'Asia', value: 'asia' },
-              ]}
+              options={regionOptions}
               transform={transform}
             />
           );
@@ -241,11 +261,12 @@ export const ResetRadioTabs: Story = {
     onSubmit.mockClear();
     const canvas = within(canvasElement);
 
-    // reset value is selected initially, reset action is hidden
+    // reset value is selected initially and shown as description, reset action is hidden
     await expect(canvas.getByRole('tab', { name: 'EU' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
+    await expect(canvas.getByText('Current: EU')).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Reset to original: region' }),
     ).not.toBeInTheDocument();

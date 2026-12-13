@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { fn } from 'storybook/test';
 
-import { Label } from '@fuf-stack/pixels/Label';
 import { number, object, refineObject, string, veto } from '@fuf-stack/veto';
 
 import Form from '../../Form';
@@ -16,27 +15,16 @@ export const onSubmit = fn(action('onSubmit'));
 
 const storageTierResetValue = 'standard';
 
-// mark the option matching the reset value as current
 const storageTierOptions = [
   { label: 'Archive', value: 'archive' },
   { label: 'Performance', value: 'performance' },
   { label: 'Standard', value: 'standard' },
-].map(({ label, value }) => {
-  return {
-    label:
-      value === storageTierResetValue ? (
-        <span className="flex items-center gap-2">
-          {label}
-          <Label color="success" size="sm" variant="flat">
-            Current
-          </Label>
-        </span>
-      ) : (
-        label
-      ),
-    value,
-  };
-});
+];
+
+// show the reset value as permanent help text below the field
+const storageTierResetLabel = storageTierOptions.find(({ value }) => {
+  return value === storageTierResetValue;
+})?.label;
 
 interface FieldResetFormProps {
   /** Includes unchanged values */
@@ -84,6 +72,7 @@ export const FieldResetForm = ({
             return (
               <Input
                 debounceDelay={0}
+                description="Current: 4 cores"
                 endContent={
                   <span className="inline-flex shrink-0 items-center gap-2">
                     <span className="text-small text-default-600">Cores</span>
@@ -107,6 +96,7 @@ export const FieldResetForm = ({
             return (
               <Input
                 debounceDelay={0}
+                description="Current: 16 GB"
                 endContent={
                   <span className="inline-flex shrink-0 items-center gap-2">
                     <span className="text-small text-default-600">GB</span>
@@ -130,6 +120,7 @@ export const FieldResetForm = ({
             return (
               <Select
                 clearable={false}
+                description={`Current: ${storageTierResetLabel}`}
                 endContent={resetAction}
                 label="Storage tier"
                 name="storageTier"
