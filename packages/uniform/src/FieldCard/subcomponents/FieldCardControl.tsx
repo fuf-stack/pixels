@@ -3,6 +3,7 @@ import type { FieldCardProps } from '../FieldCard';
 
 import { useStyling } from '@fuf-stack/pixels/StylingProvider';
 
+import FieldDescription from '../../partials/FieldDescription/FieldDescription';
 import FieldLabel from '../../partials/FieldLabel/FieldLabel';
 import { fieldCardVariants } from '../fieldCardVariants';
 import FieldCardValidationError from './FieldCardValidationError';
@@ -21,7 +22,16 @@ const FieldCardControl = ({
   children,
   className,
 }: FieldCardControlProps) => {
-  const { ariaLabel, error, ids, invalid, label, required, testId } = field;
+  const {
+    ariaLabel,
+    description,
+    error,
+    ids,
+    invalid,
+    label,
+    required,
+    testId,
+  } = field;
 
   const styling = useStyling();
 
@@ -29,12 +39,25 @@ const FieldCardControl = ({
   const hasObjectErrors = !!error?._errors;
 
   // classNames from slots
-  const variants = styling.resolve(fieldCardVariants, { invalid });
+  const variants = styling.resolve(fieldCardVariants, {
+    hasDescription: !!description,
+    hasLabel: !!label,
+    invalid,
+  });
+
+  // the help text and object-level errors describe the group
+  const describedBy =
+    [
+      description ? ids.description : undefined,
+      hasObjectErrors ? ids.error : undefined,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined;
   const classNames = styling.variantsToClassNames(variants, className, 'base');
 
   return (
     <div
-      aria-describedby={hasObjectErrors ? ids.error : undefined}
+      aria-describedby={describedBy}
       aria-label={!label ? ariaLabel : undefined}
       aria-labelledby={label ? ids.label : undefined}
       className={classNames.base}
@@ -54,6 +77,11 @@ const FieldCardControl = ({
           {label}
         </FieldLabel>
       ) : null}
+
+      {/* help text below the heading */}
+      <FieldDescription className={classNames.description} id={ids.description}>
+        {description}
+      </FieldDescription>
 
       {/* card content */}
       <div className={classNames.content}>{children}</div>

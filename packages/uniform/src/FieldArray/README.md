@@ -25,6 +25,7 @@ import Input from '@fuf-stack/uniform/Input';
 - The render callback supplies each row’s field path. Use it when naming child inputs.
 - `flat` supports arrays of primitive values. In that mode, pass the supplied `name` directly to the input.
 - `sortable`, `duplicate` and `insertAfter` enable additional row actions.
+- `description` shows help text below the heading and describes the array group.
 
 [Props](types.ts) · [Stories](stories/FieldArray.stories.tsx)
 

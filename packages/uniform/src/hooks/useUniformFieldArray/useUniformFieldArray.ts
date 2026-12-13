@@ -22,6 +22,8 @@ import { useWatchFormReset } from '../useWatchFormReset';
 export interface UseUniformFieldArrayProps<
   TFieldValues extends FieldValues = FieldValues,
 > {
+  /** Help text associated with the array */
+  description?: ReactNode;
   /** Disable the field */
   disabled?: boolean;
   /** Initial value for new array elements */

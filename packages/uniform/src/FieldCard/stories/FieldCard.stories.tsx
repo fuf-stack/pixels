@@ -47,6 +47,29 @@ export const Default: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  tags: ['visual'],
+  parameters: {
+    visual: { target: '[data-component="field-card"]' },
+    formProps: { validation: validationPizzaDelivery },
+  },
+  args: {
+    ...Default.args,
+    description: 'We only deliver within the city limits',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'We only deliver within the city limits',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByRole('group')).toHaveAttribute(
+      'aria-describedby',
+      description.id,
+    );
+  },
+};
+
 export const WithInitialValues: Story = {
   parameters: {
     formProps: {

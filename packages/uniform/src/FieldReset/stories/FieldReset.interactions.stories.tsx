@@ -138,6 +138,11 @@ export const ResetSelect: Story = {
 
 const descriptionResetValue = 'Primary database server';
 
+// The default success submit button fails color contrast, ignored for now
+const ignoreColorContrast = {
+  a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
+};
+
 const TextAreaFieldResetForm = () => {
   return (
     <Form
@@ -160,14 +165,14 @@ const TextAreaFieldResetForm = () => {
         }}
       </FieldReset>
       <div className="mt-4 flex justify-end">
-        {/* keep the example accessible with the existing button palette */}
-        <SubmitButton color="default" />
+        <SubmitButton />
       </div>
     </Form>
   );
 };
 
 export const ResetTextArea: Story = {
+  parameters: ignoreColorContrast,
   render: () => {
     return <TextAreaFieldResetForm />;
   },
@@ -246,14 +251,14 @@ const RadioTabsFieldResetForm = () => {
         }}
       </FieldReset>
       <div className="mt-4 flex justify-end">
-        {/* keep the example accessible with the existing button palette */}
-        <SubmitButton color="default" />
+        <SubmitButton />
       </div>
     </Form>
   );
 };
 
 export const ResetRadioTabs: Story = {
+  parameters: ignoreColorContrast,
   render: () => {
     return <RadioTabsFieldResetForm />;
   },

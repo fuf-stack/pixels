@@ -6,6 +6,7 @@ import { useId } from 'react';
 
 import { useStyling } from '@fuf-stack/pixels/StylingProvider';
 
+import FieldDescription from '../../partials/FieldDescription/FieldDescription';
 import { fieldArrayVariants } from '../fieldArrayVariants';
 import ElementAppendButton from './ElementAppendButton';
 import FieldArrayElement from './FieldArrayElement';
@@ -57,7 +58,7 @@ const FieldArrayControl = ({
   onMove,
   sortable = false,
 }: FieldArrayControlProps) => {
-  const { error, ids, invalid, name, required, testId } = field;
+  const { description, error, ids, invalid, name, required, testId } = field;
 
   // keep the array heading hidden when only debug label content exists
   const label = field.hasLabel ? field.label : undefined;
@@ -71,25 +72,46 @@ const FieldArrayControl = ({
   const { cn } = styling;
 
   // classNames from slots
-  const variants = styling.resolve(fieldArrayVariants, { hasLabel: !!label });
+  const variants = styling.resolve(fieldArrayVariants, {
+    hasDescription: !!description,
+    hasLabel: !!label,
+  });
   const classNames = styling.variantsToClassNames(variants, className, 'base');
+
+  // field array label
+  const labelNode = (
+    <FieldArrayLabel
+      className={classNames.label}
+      id={labelId}
+      invalid={hasArrayErrors}
+      label={label}
+      required={required}
+    />
+  );
 
   return (
     <div
+      aria-describedby={description ? ids.description : undefined}
       aria-label={!label ? name : undefined}
       aria-labelledby={label ? labelId : undefined}
       className={classNames.base}
       data-component="field-array"
       role="group"
     >
-      {/* field array label */}
-      <FieldArrayLabel
-        className={classNames.label}
-        id={labelId}
-        invalid={hasArrayErrors}
-        label={label}
-        required={required}
-      />
+      {/* heading and help text share one block between the dividers */}
+      {description ? (
+        <div>
+          {labelNode}
+          <FieldDescription
+            className={classNames.description}
+            id={ids.description}
+          >
+            {description}
+          </FieldDescription>
+        </div>
+      ) : (
+        labelNode
+      )}
 
       {fields.length ? (
         /* sortable rows */

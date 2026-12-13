@@ -18,6 +18,12 @@ export const fieldCardVariants = tv({
       // default grid for form components (see Grid component)
       'grid gap-4',
     ],
+    /** class for the help text below the heading */
+    description: [
+      'border-b px-3 pb-3 text-small text-foreground-500',
+      // animate border color change, respect reduced motion
+      'transition-colors duration-150 motion-reduce:transition-none',
+    ],
     /** class for the error footer wrapper */
     errorFooter: [
       'border-t',
@@ -41,15 +47,29 @@ export const fieldCardVariants = tv({
     ],
   },
   variants: {
+    /** keeps the heading and its help text in one header block */
+    hasDescription: {
+      true: {
+        label: 'border-b-0 pb-1',
+      },
+    },
+    /** adds top spacing to help text rendered without a heading */
+    hasLabel: {
+      false: {
+        description: 'pt-3',
+      },
+    },
     invalid: {
       false: {
         base: 'border-divider',
+        description: 'border-divider',
         errorFooter: 'border-divider',
         errorText: 'text-tiny !text-foreground-500',
         label: 'border-divider text-foreground',
       },
       true: {
         base: 'border-danger-200',
+        description: 'border-danger-200',
         errorFooter: 'border-danger-200',
         errorText: 'text-tiny !text-danger',
         label: 'border-danger-200 text-danger',
@@ -57,6 +77,8 @@ export const fieldCardVariants = tv({
     },
   },
   defaultVariants: {
+    hasDescription: false,
+    hasLabel: true,
     invalid: false,
   },
 });

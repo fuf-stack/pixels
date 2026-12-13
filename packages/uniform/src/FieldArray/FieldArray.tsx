@@ -14,6 +14,8 @@ export interface FieldArrayProps extends FieldArrayFeatures, VariantProps {
   children: FieldArrayChildrenRenderFn;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the array heading */
+  description?: ReactNode;
   /* initial value of a filed that is created in the array */
   elementInitialValue?: unknown;
   /*
