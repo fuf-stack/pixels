@@ -6,7 +6,6 @@ import { Textarea as HeroTextArea } from '@heroui/input';
 
 import { tv, variantsToClassNames } from '@fuf-stack/pixel-utils';
 
-import { useInputValueDebounce } from '../hooks/useInputValueDebounce';
 import { useUniformField } from '../hooks/useUniformField';
 
 // input variants
@@ -85,27 +84,13 @@ const TextArea = ({
     description,
     disabled,
     errorMessage,
-    field: {
-      onChange: fieldOnChange,
-      onBlur: fieldOnBlur,
-      value: fieldValue,
-      ref,
-    },
+    field: { onChange, onBlur, value, ref },
     invalid,
     label,
     readOnly,
     required,
     testId,
-  } = useUniformField({ name, ...uniformFieldProps });
-
-  // Use debounced handlers for form updates
-  const { onChange, onBlur, value } = useInputValueDebounce({
-    debounceDelay,
-    name,
-    onBlur: fieldOnBlur,
-    onChange: fieldOnChange,
-    value: fieldValue,
-  });
+  } = useUniformField({ debounceDelay, name, ...uniformFieldProps });
 
   // classNames from slots
   const variants = textAreaVariants({ readOnly });

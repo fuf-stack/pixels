@@ -8,7 +8,6 @@ import { NumberInput as HeroNumberInput } from '@heroui/number-input';
 
 import { tv, variantsToClassNames } from '@fuf-stack/pixel-utils';
 
-import { useInputValueDebounce } from '../hooks/useInputValueDebounce';
 import { useUniformField } from '../hooks/useUniformField';
 import InputPassword from './InputPassword';
 
@@ -101,12 +100,7 @@ const Input = ({
     ariaLabel,
     description,
     disabled,
-    field: {
-      onChange: fieldOnChange,
-      onBlur: fieldOnBlur,
-      value: fieldValue,
-      ref,
-    },
+    field: { onChange, onBlur, value, ref },
     errorMessage,
     invalid,
     label,
@@ -114,15 +108,11 @@ const Input = ({
     required,
     testId,
     resetField,
-  } = useUniformField({ name, type, ...uniformFieldProps });
-
-  // Use hook that provides debounced onChange and enhanced blur handling
-  const { onChange, onBlur, value } = useInputValueDebounce({
+  } = useUniformField({
     debounceDelay,
     name,
-    onBlur: fieldOnBlur,
-    onChange: fieldOnChange,
-    value: fieldValue,
+    type,
+    ...uniformFieldProps,
   });
 
   const clearValue = () => {

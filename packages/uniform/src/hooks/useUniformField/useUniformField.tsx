@@ -13,6 +13,7 @@ import FieldValidationError from '../../partials/FieldValidationError';
 import { useController } from '../useController/useController';
 import { useFormContext } from '../useFormContext/useFormContext';
 import { useInput } from '../useInput/useInput';
+import { useInputValueDebounce } from '../useInputValueDebounce/useInputValueDebounce';
 import { useInputValueTransform } from '../useInputValueTransform/useInputValueTransform';
 
 export interface UseUniformFieldParams<
@@ -21,6 +22,8 @@ export interface UseUniformFieldParams<
 > {
   /** Custom aria-label for accessibility. If not provided, falls back to field name when no visible label exists */
   ariaLabel?: string;
+  /** Delays form updates by this many milliseconds while edits show immediately, flushing on blur; 0 updates the form on every change (default: no debouncing) */
+  debounceDelay?: number;
   /** Shows help text below the field, above validation errors while they are visible */
   description?: ReactNode;
   /** Disables the field and omits its value from validation data and submission */
@@ -110,6 +113,10 @@ export interface UseUniformFieldDescription {
  *   • Automatically applies `toFormValue` to display value when onChange is called
  *   • Works with `type` prop for automatic number/string conversion
  *   • Examples: storing objects while displaying strings, storing booleans as arrays, enriching values with metadata
+ * - Optional debounced form updates via `debounceDelay`:
+ *   • Edits show immediately, the form value updates after the delay or on blur
+ *   • `transform` applies to the displayed value immediately, before the form update
+ *   • `0` updates the form on every change
  * - Debounced `invalid` state with smart timing:
  *   • `true` (field becomes invalid): applies immediately so errors show right away
  *   • `false` (field becomes valid): delayed 200ms to allow smooth exit animations
@@ -140,6 +147,7 @@ export const useUniformField = <
   const {
     name,
     ariaLabel: customAriaLabel,
+    debounceDelay,
     description,
     disabled = false,
     isArrayValue = false,
@@ -185,22 +193,28 @@ export const useUniformField = <
     ref,
   } = field;
 
-  // Get transform utilities (but don't apply them automatically)
-  // Components can choose how to use them (directly or via useInputValueDebounce)
   const { toDisplayValue, toFormValue } = useInputValueTransform<TDisplay>({
-    type,
     transform,
+    type,
   });
 
-  // For components without special needs: apply transform to value and onChange
-  const transformedValue = toDisplayValue(fieldValue);
-  const transformedOnChange = (eventOrValue: TDisplay | React.ChangeEvent) => {
-    // Extract value from event or use value directly
+  // queue the stored value so a lossy display transform cannot change the commit
+  const debounced = useInputValueDebounce({
+    debounceDelay: debounceDelay ?? 0,
+    name,
+    onBlur,
+    onChange: fieldOnChange,
+    value: fieldValue,
+  });
+  const isDebounced = (debounceDelay ?? 0) > 0;
+  const boundOnBlur = isDebounced ? debounced.onBlur : onBlur;
+  const updateValue = isDebounced ? debounced.onChange : fieldOnChange;
+  const boundValue = toDisplayValue(debounced.value);
+  const boundOnChange = (eventOrValue: TDisplay | React.ChangeEvent) => {
     const displayValue =
       (eventOrValue as React.ChangeEvent<HTMLInputElement>)?.target?.value ??
       eventOrValue;
-    const formValue = toFormValue(displayValue as TDisplay);
-    fieldOnChange(formValue);
+    updateValue(toFormValue(displayValue as TDisplay));
   };
 
   const defaultValue = (getValues() as Record<string, unknown>)?.[
@@ -313,8 +327,9 @@ export const useUniformField = <
     errorMessage,
     field: {
       ...field,
-      value: transformedValue as typeof field.value,
-      onChange: transformedOnChange as typeof field.onChange,
+      onBlur: boundOnBlur,
+      onChange: boundOnChange as typeof field.onChange,
+      value: boundValue as typeof field.value,
     },
     getDescriptionProps,
     getErrorMessageProps,
@@ -323,8 +338,8 @@ export const useUniformField = <
     getValues,
     invalid,
     label: labelNode,
-    onBlur,
-    onChange: transformedOnChange as typeof field.onChange,
+    onBlur: boundOnBlur,
+    onChange: boundOnChange as typeof field.onChange,
     readOnly,
     ref,
     required,
