@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import storySnapshots from '@repo/storybook-config/story-snapshots';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import { string, veto } from '@fuf-stack/veto';
+
 import Form from '../Form';
 import { useWatchUserChange } from '../hooks/useWatchUserChange';
 import TextArea from './TextArea';
@@ -36,6 +38,27 @@ describe('Debounce and transform', () => {
     );
     return { onChange, textArea: screen.getByTestId('text') };
   };
+
+  it('revalidates zero-delay edits before the next blur', async () => {
+    render(
+      <Form
+        debug={{ disable: true }}
+        onSubmit={vi.fn()}
+        validation={veto({ text: string().min(3, 'Too short') })}
+        validationTrigger="onBlur"
+      >
+        <TextArea debounceDelay={0} label="Text" name="text" />
+      </Form>,
+    );
+    const control = screen.getByTestId('text');
+
+    fireEvent.change(control, { target: { value: 'a' } });
+    fireEvent.blur(control);
+    expect(await screen.findByText('Too short')).toBeVisible();
+
+    fireEvent.change(control, { target: { value: 'abc' } });
+    await waitFor(() => expect(screen.queryByText('Too short')).toBeNull());
+  });
 
   it('writes the transformed value before blur at zero delay', () => {
     const { onChange, textArea } = setup(0);

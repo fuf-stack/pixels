@@ -208,7 +208,9 @@ export const useUniformField = <
   });
   const isDebounced = (debounceDelay ?? 0) > 0;
   const boundOnBlur = isDebounced ? debounced.onBlur : onBlur;
-  const updateValue = isDebounced ? debounced.onChange : fieldOnChange;
+  // an explicit zero still validates on commit, other fields keep controller timing
+  const updateValue =
+    debounceDelay === undefined ? fieldOnChange : debounced.onChange;
   const boundValue = toDisplayValue(debounced.value);
   const boundOnChange = (eventOrValue: TDisplay | React.ChangeEvent) => {
     const displayValue =

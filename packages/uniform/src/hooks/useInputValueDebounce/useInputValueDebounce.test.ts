@@ -382,6 +382,62 @@ describe('useInputValueDebounce', () => {
   });
 
   describe('Pending changes', () => {
+    it('preserves the event and metadata and validates when disabling debounce', () => {
+      const { result, rerender } = renderHook(
+        (debounceDelay: number) =>
+          useInputValueDebounce({
+            debounceDelay,
+            name: testFieldName,
+            onBlur: mockOnBlur,
+            onChange: mockOnChange,
+            value: 'initial',
+          }),
+        { initialProps: 300 },
+      );
+      const event = { target: { value: 'edit' } };
+      const metadata = { source: 'keyboard' };
+
+      act(() => {
+        result.current.onChange(event, metadata);
+      });
+      rerender(0);
+
+      expect(mockOnChange).toHaveBeenCalledExactlyOnceWith(event, metadata);
+      expect(mockTrigger).toHaveBeenCalledExactlyOnceWith(testFieldName);
+    });
+
+    it.each(['blur', 'timeout'])(
+      'discards a replaced edit before %s',
+      (action) => {
+        const { result, rerender } = renderHook(
+          (value: string) =>
+            useInputValueDebounce({
+              debounceDelay: 300,
+              name: testFieldName,
+              onBlur: mockOnBlur,
+              onChange: mockOnChange,
+              value,
+            }),
+          { initialProps: 'initial' },
+        );
+
+        act(() => {
+          result.current.onChange('edit');
+        });
+        rerender('replacement');
+
+        expect(result.current.value).toBe('replacement');
+        act(() => {
+          if (action === 'blur') {
+            result.current.onBlur();
+          }
+          vi.advanceTimersByTime(300);
+        });
+        expect(mockOnChange).not.toHaveBeenCalled();
+        expect(mockTrigger).not.toHaveBeenCalled();
+      },
+    );
+
     it('flushes once when the delay switches to zero', () => {
       const { result, rerender } = renderHook(
         (debounceDelay: number) =>

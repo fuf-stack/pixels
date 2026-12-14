@@ -35,5 +35,7 @@ on every edit prevents typing a second word.
 When using `useInputValueDebounce` directly with a delay of zero or less,
 pass the latest committed value back through `value`. The hook now displays
 that value directly, so a rejected edit cannot remain visible. Switching to
-zero flushes any pending edit once. Direct hook calls still trigger validation
-on immediate writes. Fields with zero delay use normal controller validation.
+zero flushes any pending edit once. An explicit zero delay still validates
+each write, even with `validationTrigger="onBlur"`. Omitting the delay in
+`useUniformField` keeps the controller's validation timing. A replacement from
+the form cancels any queued edit.
