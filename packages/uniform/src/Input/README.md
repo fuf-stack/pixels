@@ -15,7 +15,8 @@ import Input from '@fuf-stack/uniform/Input';
 
 ## Notes
 
-- Edits update the display immediately and form state after 300 ms by default; blur flushes pending edits. Use `debounceDelay` to change the delay.
+- Edits update the display immediately and form state after 300 ms by default; blur flushes pending edits. Use `debounceDelay` to change the delay; `0` disables debouncing and writes every edit immediately.
+- A `transform` applies to the displayed value immediately while typing, also before the debounced form update.
 - Accessible names use `ariaLabel`, the visible label, a nonblank placeholder, then the field name, in that order.
 - `type="number"` stores numeric values. Empty values stay visually empty; zero stays visible.
 - Autofill is off by default. Set `autoComplete`, for example `username` or `current-password`, on login fields so browsers and password managers can fill them.
@@ -70,7 +71,7 @@ Labels and hints use Uniform's private [shared field partials](../partials/READM
 ## Internal composition
 
 ```text
-Input                         Field binding, IDs, transforms and debounce
+Input                         Passes field options to useUniformField
   InputControl                Editable ref, focus, interaction state and slot styling
     FieldLayout               Label, supplied children and messages
       InputField (baseAs)      React Aria engine, base element and context
@@ -86,12 +87,10 @@ Input                         Field binding, IDs, transforms and debounce
 ```
 
 [FieldLayout](../partials/FieldLayout/README.md) reuses the existing IDs and slot
-classes, and renders `InputField` as its base via `baseAs`. `Input` passes the debounce hook’s `clear` operation as `onReset`.
-`InputControl` invokes it, notifies the consumer through `onClear` and restores
-focus. The hook cancels pending edits and resets the form value to `null`, with
-`emptyValue: ''` keeping the display empty immediately.
-Display changes pass directly to the debounce hook, which accepts raw values.
-The rendered elements and control associations stay the same.
+classes, and renders `InputField` as its base via `baseAs`. `useUniformField`
+handles transforms and debounce timing. `Input` passes the binding's `clearValue`
+as `onReset`. It cancels pending edits and resets the stored value to `null`.
+`InputControl` then invokes `onClear` and restores focus.
 
 [Props](Input.tsx) · [Stories](stories/Input.stories.tsx)
 

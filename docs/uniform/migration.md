@@ -59,6 +59,11 @@ unchanged: optional empty fields are omitted from submitted values.
 
 ## Debounced custom controls
 
+`Input` and `TextArea` now display transformed edits immediately. Move trimming
+to submission if users need to type spaces between words. With zero delay,
+direct users of `useInputValueDebounce` must feed the committed `value` back
+on change. Switching to zero flushes pending edits once.
+
 `useInputValueDebounce` updates the displayed value immediately and flushes a
 pending edit on blur. A programmatic form reset cancels queued edits, including
 when the reset restores the same committed value. Configure `emptyValue: ''`

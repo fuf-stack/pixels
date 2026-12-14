@@ -21,6 +21,7 @@ interface MockGetFieldStateReturn {
 interface MockUseFormContextReturn {
   control: object;
   debugMode?: string;
+  formReset: { subscribe: () => () => void };
   formState?: { submitCount: number };
   getFieldState: (name: string, testId?: string) => MockGetFieldStateReturn;
   getValues: () => Record<string, unknown>;
@@ -171,6 +172,7 @@ describe('useUniformField', () => {
     mockContext = {
       control: {},
       debugMode: undefined,
+      formReset: { subscribe: vi.fn(() => vi.fn()) },
       formState: mockFormState,
       getFieldState: vi.fn((name: string) => ({
         error: undefined as FieldError[] | undefined,
@@ -324,6 +326,20 @@ describe('useUniformField', () => {
         expect(result.current.field.invalid).toBe(false);
       });
     });
+  });
+
+  it('does not convert a hypothetical empty value when binding a populated field', () => {
+    mockField.value = 'populated';
+    const toDisplayValue = vi.fn((value: unknown) => String(value));
+    const { result } = renderHook(() =>
+      useUniformField({
+        name: 'myField',
+        transform: { toDisplayValue, toFormValue: (value) => value },
+      }),
+    );
+
+    expect(result.current.field.value).toBe('populated');
+    expect(toDisplayValue).not.toHaveBeenCalledWith(null);
   });
 
   it('returns core field data and handlers', () => {

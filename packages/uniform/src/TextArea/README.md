@@ -16,7 +16,7 @@ import TextArea from '@fuf-stack/uniform/TextArea';
 ## Notes
 
 - Grows from three to eight rows as content changes.
-- Uses the same 300 ms default debounce and blur flushing as Input.
+- Uses the same 300 ms default debounce, blur flushing, `debounceDelay={0}` and immediate `transform` behavior as Input.
 - `startContent` and `endContent` render inside the bordered surface, top-aligned
   beside the text, so `FieldReset`'s `resetAction` fits in `endContent`.
 - `transform` converts between the displayed text and the form value, as on Input.
@@ -25,7 +25,7 @@ import TextArea from '@fuf-stack/uniform/TextArea';
 
 ## Composition
 
-`TextArea` binds and debounces form values. `TextAreaControl` owns field layout
+`TextArea` passes `debounceDelay` and `transform` to `useUniformField`. `TextAreaControl` owns field layout
 and root interaction styling. `TextAreaInput` owns the editable ref, React Aria
 text binding, wrapper focus and autosizing. Labels, descriptions and validation
 messages remain exposed as styling slots alongside the input surface.

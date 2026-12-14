@@ -7,7 +7,7 @@ or interactions, simple fields can keep those responsibilities inline.
 
 ## Bound field contract
 
-`useUniformField` returns `{ field, control, debugMode, getValues, resetField }`.
+`useUniformField` returns `{ field, clearValue, control, debugMode, formReset, getValues, resetField }`.
 The private `UniformField` type lives beside the hook. Its explicitly declared
 properties belong to one field:
 
@@ -62,7 +62,7 @@ its row operations.
 ## Input
 
 ```text
-Input                         Form binding, transforms and debounce
+Input                         Passes field options to useUniformField
   InputControl                Editable ref, focus, interactions and slot styling
     FieldLayout               Label, supplied control and supporting messages
       InputField (baseAs)     React Aria engine, root element and state selectors
@@ -76,9 +76,10 @@ Input                         Form binding, transforms and debounce
 ```
 
 [Input](../../packages/uniform/src/Input/Input.tsx) owns its public props and
-connects `useUniformField` to `useInputValueDebounce`. The hook updates the display
-immediately, flushes pending edits on blur and cancels them before resetting.
-Input passes its `clear` operation as `onReset`. `InputControl` calls that operation,
+passes `debounceDelay` and `transform` to `useUniformField`. The binding converts
+each edit once and uses `useInputValueDebounce` to delay the write until timeout
+or blur. Input passes the binding's `clearValue` as `onReset`.
+`InputControl` calls that operation to cancel pending edits and reset the field,
 notifies `onClear` and restores focus.
 
 [InputField](../../packages/uniform/src/Input/subcomponents/InputField.tsx)

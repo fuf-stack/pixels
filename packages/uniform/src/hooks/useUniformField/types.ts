@@ -10,6 +10,8 @@ export interface UseUniformFieldParams<
 > {
   /** Custom accessible name, overrides the visible label and fallback names */
   ariaLabel?: string;
+  /** Delays form updates by this many milliseconds while edits show immediately, flushing on blur; 0 updates the form on every change (default: no debouncing) */
+  debounceDelay?: number;
   /** Optional help text, associated with the editable control. */
   description?: ReactNode;
   /** Disables the field and omits its value from validation data and submission */
@@ -82,6 +84,8 @@ export interface UniformFieldState<
   TFieldValues extends FieldValues = FieldValues,
   TDisplay = unknown,
 > {
+  /** Clears the field to null, cancelling pending debounced edits */
+  clearValue: () => void;
   /** Form control for advanced integrations */
   control: ReturnType<typeof useFormContext<TFieldValues>>['control'];
   /** Debug mode from the Uniform provider */
