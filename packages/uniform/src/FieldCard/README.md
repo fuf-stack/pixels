@@ -20,6 +20,7 @@ import Input from '@fuf-stack/uniform/Input';
 
 - Name child fields explicitly under the card’s path; the card does not prefix them automatically.
 - The card shows group validation feedback and reflects visible child errors.
+- `description` shows help text below the heading and describes the card group.
 
 [Props](FieldCard.tsx) · [Stories](stories/FieldCard.stories.tsx)
 

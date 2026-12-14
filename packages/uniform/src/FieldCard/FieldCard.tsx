@@ -17,6 +17,8 @@ export interface FieldCardProps {
   children: ReactNode;
   /** CSS class name */
   className?: ClassName;
+  /** Shows help text below the card heading */
+  description?: ReactNode;
   /** Field label */
   label: ReactNode;
   /** Field name */

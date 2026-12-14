@@ -69,6 +69,26 @@ export const WithInitialValue: Story = {
   },
 };
 
+export const WithDescription: Story = {
+  tags: ['visual'],
+  parameters: WithInitialValue.parameters,
+  args: {
+    ...WithInitialValue.args,
+    description: 'Add everyone who should receive the invitation',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const description = canvas.getByText(
+      'Add everyone who should receive the invitation',
+    );
+    await expect(description).toBeVisible();
+    await expect(canvas.getByRole('group', { name: 'People' })).toHaveAttribute(
+      'aria-describedby',
+      description.id,
+    );
+  },
+};
+
 export const Required: Story = {
   parameters: {
     formProps: {

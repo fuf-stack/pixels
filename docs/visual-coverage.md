@@ -46,8 +46,8 @@ The current set contains **127 stories / 254 theme comparisons**.
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | [Checkboxes](../packages/uniform/src/Checkboxes/stories/)                                         | With Initial Value, Disabled Option, Invalid                                    |
 | [DatePicker](../packages/uniform/src/DatePicker/stories/)                                         | Disabled, Invalid, With Utc Time Zone, Open Calendar                            |
-| [FieldArray](../packages/uniform/src/FieldArray/stories/)                                         | With Initial Value, Invalid, All Features                                       |
-| [FieldCard](../packages/uniform/src/FieldCard/stories/)                                           | Default, Object Level Error                                                     |
+| [FieldArray](../packages/uniform/src/FieldArray/stories/)                                         | With Initial Value, With Description, Invalid, All Features                     |
+| [FieldCard](../packages/uniform/src/FieldCard/stories/)                                           | Default, With Description, Object Level Error                                   |
 | [FieldReset](../packages/uniform/src/FieldReset/stories/)                                         | Changed                                                                         |
 | [Form](../packages/uniform/src/Form/stories/)                                                     | Default Layout                                                                  |
 | [Grid](../packages/uniform/src/Grid/stories/)                                                     | Responsive Columns, Narrow Columns                                              |

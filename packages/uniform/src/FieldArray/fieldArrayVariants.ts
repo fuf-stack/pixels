@@ -29,6 +29,8 @@ export const fieldArrayVariants = tv({
       // divider between items
       'divide-y divide-divider',
     ],
+    /** class for the help text below the heading */
+    description: ['px-3 pb-3 text-small text-foreground-500'],
     /** class for the element fields grid */
     elementFieldsGrid: ['w-full grow p-3'],
     /** class for the label */
@@ -78,8 +80,16 @@ export const fieldArrayVariants = tv({
     ],
   },
   variants: {
+    /** keeps the heading and its help text in one header block */
+    hasDescription: {
+      true: {
+        label: 'pb-1',
+      },
+    },
     hasLabel: {
       false: {
+        // add top spacing to help text rendered without a heading
+        description: 'pt-3',
         // focus styles - when there is no label, the first item actions menu button should have rounded top right corners
         actionsMenuButton:
           'group-[:first-child]:!rounded-tr-small group-[:first-child]:group-data-[dragging=true]:!rounded-tr-none',

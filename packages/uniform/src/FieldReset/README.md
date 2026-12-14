@@ -23,6 +23,27 @@ import Input from '@fuf-stack/uniform/Input';
 </Form>;
 ```
 
+Use the field's `description` to keep the current value visible below the field
+while the user edits it:
+
+```tsx
+<FieldReset name="cpuCount" resetValue={server.cpuCount}>
+  {({ transform, resetAction }) => (
+    <Input
+      name="cpuCount"
+      label="CPU count"
+      description={`Current: ${server.cpuCount} cores`}
+      type="number"
+      transform={transform}
+      endContent={resetAction}
+    />
+  )}
+</FieldReset>
+```
+
+Every Uniform value field accepts `description`. It stays visible next to validation
+errors.
+
 Supply a non-null `resetValue` after loading it. It is both the reset destination
 and the comparison value, independent of `Form.initialValues`. Pass the supplied
 `transform` to the matching field. No field hook or form submission changes are

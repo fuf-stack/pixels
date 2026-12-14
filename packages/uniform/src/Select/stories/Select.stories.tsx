@@ -372,6 +372,7 @@ export const WithFieldReset: Story = {
           return (
             <Select
               {...storyArgs}
+              description="Current: Vanilla"
               endContent={resetAction}
               label="Flavor"
               transform={transform}
@@ -386,8 +387,9 @@ export const WithFieldReset: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement?.parentElement as HTMLElement);
 
-    // reset value is shown initially
+    // reset value is shown initially and as description
     await expect(canvas.getByText('Vanilla')).toBeVisible();
+    await expect(canvas.getByText('Current: Vanilla')).toBeVisible();
 
     // change value
     await userEvent.click(

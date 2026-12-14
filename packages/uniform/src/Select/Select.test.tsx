@@ -345,6 +345,34 @@ describe('Owned React Select integration', () => {
     expect(input.getAttribute('aria-describedby')).toContain('placeholder');
   });
 
+  it('associates help text and required state with the read-only input', async () => {
+    render(
+      <Form
+        initialValues={{ choice: 2 }}
+        onSubmit={() => {}}
+        validation={veto({ choice: number() })}
+      >
+        <Select
+          description="Pick a number"
+          label="Choice"
+          name="choice"
+          options={options}
+          readOnly
+        />
+      </Form>,
+    );
+    const input = screen.getByRole('combobox', { name: 'Choice' });
+    expect(input).toHaveAttribute('aria-readonly', 'true');
+    expect(input).toHaveAttribute('aria-required', 'true');
+    expect(input).toHaveAccessibleDescription(
+      expect.stringContaining('Pick a number'),
+    );
+    // typing never starts a search in a read-only select
+    await userEvent.type(input, 'Zero');
+    expect(input).toHaveValue('');
+    expect(screen.getByText('Two')).toBeInTheDocument();
+  });
+
   it('preserves numeric zero selection and optional clearing submission', async () => {
     const submit = vi.fn();
     render(
