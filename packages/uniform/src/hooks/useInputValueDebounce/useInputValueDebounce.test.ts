@@ -336,4 +336,157 @@ describe('useInputValueDebounce', () => {
       expect(mockOnChange).not.toHaveBeenCalled();
     });
   });
+
+  describe('Disabled debouncing', () => {
+    it('should display the form value instead of the typed value when debounceDelay is 0', () => {
+      const { result } = renderHook(() =>
+        useInputValueDebounce({
+          debounceDelay: 0,
+          name: testFieldName,
+          onBlur: mockOnBlur,
+          onChange: mockOnChange,
+          value: 'a',
+        }),
+      );
+
+      act(() => {
+        result.current.onChange('A');
+      });
+
+      // the form keeps 'a' (for example because of a lowercase transform)
+      expect(mockOnChange).toHaveBeenCalledWith('A');
+      expect(result.current.value).toBe('a');
+    });
+
+    it('should not flush on blur when debounceDelay is 0', () => {
+      const { result } = renderHook(() =>
+        useInputValueDebounce({
+          debounceDelay: 0,
+          name: testFieldName,
+          onBlur: mockOnBlur,
+          onChange: mockOnChange,
+          value: 'initial',
+        }),
+      );
+
+      act(() => {
+        result.current.onChange('new value');
+      });
+      act(() => {
+        result.current.onBlur();
+      });
+
+      expect(mockOnChange).toHaveBeenCalledOnce();
+      expect(mockOnBlur).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe('Pending changes', () => {
+    it('preserves the event and metadata and validates when disabling debounce', () => {
+      const { result, rerender } = renderHook(
+        (debounceDelay: number) =>
+          useInputValueDebounce({
+            debounceDelay,
+            name: testFieldName,
+            onBlur: mockOnBlur,
+            onChange: mockOnChange,
+            value: 'initial',
+          }),
+        { initialProps: 300 },
+      );
+      const event = { target: { value: 'edit' } };
+      const metadata = { source: 'keyboard' };
+
+      act(() => {
+        result.current.onChange(event, metadata);
+      });
+      rerender(0);
+
+      expect(mockOnChange).toHaveBeenCalledExactlyOnceWith(event, metadata);
+      expect(mockTrigger).toHaveBeenCalledExactlyOnceWith(testFieldName);
+    });
+
+    it.each(['blur', 'timeout'])(
+      'discards a replaced edit before %s',
+      (action) => {
+        const { result, rerender } = renderHook(
+          (value: string) =>
+            useInputValueDebounce({
+              debounceDelay: 300,
+              name: testFieldName,
+              onBlur: mockOnBlur,
+              onChange: mockOnChange,
+              value,
+            }),
+          { initialProps: 'initial' },
+        );
+
+        act(() => {
+          result.current.onChange('edit');
+        });
+        rerender('replacement');
+
+        expect(result.current.value).toBe('replacement');
+        act(() => {
+          if (action === 'blur') {
+            result.current.onBlur();
+          }
+          vi.advanceTimersByTime(300);
+        });
+        expect(mockOnChange).not.toHaveBeenCalled();
+        expect(mockTrigger).not.toHaveBeenCalled();
+      },
+    );
+
+    it('flushes once when the delay switches to zero', () => {
+      const { result, rerender } = renderHook(
+        (debounceDelay: number) =>
+          useInputValueDebounce({
+            debounceDelay,
+            name: testFieldName,
+            onBlur: mockOnBlur,
+            onChange: mockOnChange,
+            value: 'initial',
+          }),
+        { initialProps: 300 },
+      );
+
+      act(() => {
+        result.current.onChange('pending');
+      });
+      rerender(0);
+
+      expect(mockOnChange).toHaveBeenCalledExactlyOnceWith('pending');
+
+      act(() => {
+        vi.advanceTimersByTime(300);
+        result.current.onBlur();
+      });
+      expect(mockOnChange).toHaveBeenCalledOnce();
+    });
+
+    it('should not flush again on blur after the debounced change committed', () => {
+      const { result } = renderHook(() =>
+        useInputValueDebounce({
+          debounceDelay: 300,
+          name: testFieldName,
+          onBlur: mockOnBlur,
+          onChange: mockOnChange,
+          value: '',
+        }),
+      );
+
+      act(() => {
+        result.current.onChange('hello');
+      });
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      act(() => {
+        result.current.onBlur();
+      });
+
+      expect(mockOnChange).toHaveBeenCalledOnce();
+    });
+  });
 });

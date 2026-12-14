@@ -1,9 +1,15 @@
-import { useCallback, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { useFormContext } from '../useFormContext';
 
 export interface UseInputValueDebounceOptions<TValue = unknown> {
-  /** Debounce delay in milliseconds (default: 300) */
+  /** Delays writes by 300 ms by default, zero or less flushes pending edits and writes immediately */
   debounceDelay?: number;
   /** Field name for triggering validation after debounced value commits */
   name: string;
@@ -39,11 +45,12 @@ export interface UseInputValueDebounceReturn<TValue = unknown> {
  * - **Immediate value updates**: UI stays responsive during debouncing
  * - **Blur flushing**: Immediately applies pending changes on blur
  *
- * **Note:** Value transformations should be handled at the `useUniformField` level,
- * not in this hook. This hook only handles debouncing timing.
+ * The caller converts edits to their stored representation before queuing them
+ * and formats the returned value for display. Switching the delay to zero
+ * flushes a pending edit once and makes the supplied value authoritative.
  *
  * @param options Configuration for debounced value handling
- * @param options.debounceDelay Delay in milliseconds (default: 300)
+ * @param options.debounceDelay Delay in milliseconds; 0 or less disables debouncing (default: 300)
  * @param options.onBlur Function to call after flushing debounced value
  * @param options.onChange Function to call with debounced value
  * @param options.value The field value
@@ -69,32 +76,48 @@ export const useInputValueDebounce = <TValue = unknown>({
   value,
 }: UseInputValueDebounceOptions<TValue>): UseInputValueDebounceReturn<TValue> => {
   const { trigger } = useFormContext();
+  const isDebounced = debounceDelay > 0;
 
-  // Track value for synchronous updates
-  const [currentValue, setCurrentValue] = useState<TValue>(value);
-  const [lastExternalValue, setLastExternalValue] = useState<TValue>(value);
+  const [draft, setDraft] = useState<{
+    external: TValue;
+    value: TValue;
+  } | null>(null);
+  const pending = useRef<{
+    commit: () => void;
+    timer: ReturnType<typeof setTimeout>;
+    value: TValue;
+  } | null>(null);
 
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const cancelTimer = useCallback(() => {
+    if (pending.current) {
+      clearTimeout(pending.current.timer);
+      pending.current = null;
+    }
+  }, []);
 
-  // Keep the displayed value in sync during the same render when the form
-  // replaces it (for example after reset), without an extra effect render.
-  if (!Object.is(lastExternalValue, value)) {
-    setLastExternalValue(value);
-    setCurrentValue(value);
+  // cancel before blur or a timeout can overwrite a replacement from the form
+  useLayoutEffect(() => {
+    return cancelTimer;
+  }, [cancelTimer, value]);
+
+  useEffect(() => {
+    if (!isDebounced && pending.current) {
+      const { commit } = pending.current;
+      cancelTimer();
+      commit();
+    }
+  }, [cancelTimer, isDebounced]);
+
+  // a replacement from the form supersedes the local draft
+  if (draft && (!isDebounced || !Object.is(draft.external, value))) {
+    setDraft(null);
   }
 
-  // Enhanced onChange handler with debouncing
   const handleChange = useCallback(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (...event: any[]) => {
-      // Extract the raw value
       const newValue = (event[0]?.target?.value ?? event[0]) as TValue;
-      setCurrentValue(newValue);
-
-      // Clear existing timeout
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
+      cancelTimer();
 
       const executeOnChange = () => {
         // Preserve event structure if original was an event
@@ -115,30 +138,33 @@ export const useInputValueDebounce = <TValue = unknown>({
         trigger(name);
       };
 
-      // Execute immediately or after delay
-      if (debounceDelay <= 0) {
+      if (!isDebounced) {
         executeOnChange();
-      } else {
-        timeoutRef.current = setTimeout(executeOnChange, debounceDelay);
+        return;
       }
+
+      setDraft({ external: value, value: newValue });
+      const timer = setTimeout(() => {
+        pending.current = null;
+        executeOnChange();
+      }, debounceDelay);
+      pending.current = { commit: executeOnChange, timer, value: newValue };
     },
-    [onChange, debounceDelay, trigger, name],
+    [cancelTimer, debounceDelay, isDebounced, name, onChange, trigger, value],
   );
 
-  // Enhanced blur handler
   const handleBlur = useCallback(() => {
-    // Flush pending changes
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-      onChange(currentValue);
+    if (pending.current) {
+      const edit = pending.current.value;
+      cancelTimer();
+      onChange(edit);
     }
     onBlur();
-  }, [onChange, onBlur, currentValue]);
+  }, [cancelTimer, onBlur, onChange]);
 
   return {
-    onChange: handleChange,
     onBlur: handleBlur,
-    value: currentValue,
+    onChange: handleChange,
+    value: draft && isDebounced ? draft.value : value,
   };
 };
