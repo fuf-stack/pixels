@@ -176,6 +176,26 @@ describe('Debounce and transform', () => {
     };
   };
 
+  it('revalidates zero-delay edits before the next blur', async () => {
+    render(
+      <Form
+        onSubmit={vi.fn()}
+        validation={veto({ text: string().min(3, 'Too short') })}
+        validationTrigger="onBlur"
+      >
+        <TextArea debounceDelay={0} label="Text" name="text" />
+      </Form>,
+    );
+    const control = screen.getByRole('textbox', { name: 'Text' });
+
+    fireEvent.change(control, { target: { value: 'a' } });
+    fireEvent.blur(control);
+    expect(await screen.findByText('Too short')).toBeVisible();
+
+    fireEvent.change(control, { target: { value: 'abc' } });
+    await waitFor(() => expect(screen.queryByText('Too short')).toBeNull());
+  });
+
   it('writes the transformed value before blur at zero delay', () => {
     const { onChange, textArea } = setup(0);
 

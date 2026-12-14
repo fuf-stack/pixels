@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { useFormContext } from '../useFormContext';
 import { useWatchFormReset } from '../useWatchFormReset';
@@ -85,6 +91,7 @@ export const useInputValueDebounce = <TValue = unknown>({
     value: TValue;
   } | null>(null);
   const pending = useRef<{
+    commit: () => void;
     timer: ReturnType<typeof setTimeout>;
     value: TValue;
   } | null>(null);
@@ -96,23 +103,18 @@ export const useInputValueDebounce = <TValue = unknown>({
     }
   }, []);
 
-  useEffect(() => {
+  // cancel before blur or a timeout can overwrite a replacement from the form
+  useLayoutEffect(() => {
     return cancelTimer;
-  }, [cancelTimer]);
-
-  const flush = useCallback(() => {
-    if (pending.current) {
-      const edit = pending.current.value;
-      cancelTimer();
-      onChange(edit);
-    }
-  }, [cancelTimer, onChange]);
+  }, [cancelTimer, value]);
 
   useEffect(() => {
-    if (!isDebounced) {
-      flush();
+    if (!isDebounced && pending.current) {
+      const { commit } = pending.current;
+      cancelTimer();
+      commit();
     }
-  }, [flush, isDebounced]);
+  }, [cancelTimer, isDebounced]);
 
   const cancelPendingChange = useCallback(
     (nextValue: TValue) => {
@@ -175,15 +177,19 @@ export const useInputValueDebounce = <TValue = unknown>({
         pending.current = null;
         executeOnChange();
       }, debounceDelay);
-      pending.current = { timer, value: newValue };
+      pending.current = { commit: executeOnChange, timer, value: newValue };
     },
     [cancelTimer, debounceDelay, isDebounced, name, onChange, trigger, value],
   );
 
   const handleBlur = useCallback(() => {
-    flush();
+    if (pending.current) {
+      const edit = pending.current.value;
+      cancelTimer();
+      onChange(edit);
+    }
     onBlur();
-  }, [flush, onBlur]);
+  }, [cancelTimer, onBlur, onChange]);
 
   return {
     cancelPendingChange,

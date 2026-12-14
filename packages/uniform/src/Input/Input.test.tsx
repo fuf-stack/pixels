@@ -526,6 +526,41 @@ describe('Debounce and transform', () => {
     };
   };
 
+  it('revalidates zero-delay edits before the next blur', async () => {
+    render(
+      <Form
+        onSubmit={vi.fn()}
+        validation={veto({ text: string().min(3, 'Too short') })}
+        validationTrigger="onBlur"
+      >
+        <Input debounceDelay={0} label="Text" name="text" />
+      </Form>,
+    );
+    const control = screen.getByRole('textbox', { name: 'Text' });
+
+    fireEvent.change(control, { target: { value: 'a' } });
+    fireEvent.blur(control);
+    expect(await screen.findByText('Too short')).toBeVisible();
+
+    fireEvent.change(control, { target: { value: 'abc' } });
+    await waitFor(() => expect(screen.queryByText('Too short')).toBeNull());
+  });
+
+  it('preserves spaces and embedded emoji in the transform story', () => {
+    const { formValue, input } = setup({
+      debounceDelay: 1000,
+      transform: stories.WithValueTransform.args?.transform,
+    });
+
+    fireEvent.change(input, { target: { value: 'hello ' } });
+    expect(input).toHaveValue('hello ');
+    fireEvent.change(input, { target: { value: 'hello world 🤡 again' } });
+    expect(input).toHaveValue('hello world 🤡 again');
+    fireEvent.blur(input);
+
+    expect(formValue.textContent).toBe('hello world 🤡 again 🤡');
+  });
+
   it('updates the form immediately when debounceDelay is 0', () => {
     const { formValue, input } = setup({ debounceDelay: 0 });
     fireEvent.change(input, { target: { value: 'Hello' } });
