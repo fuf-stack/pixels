@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.5](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.4...megapixels-v1.1.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @tanstack/react-virtual to v3.14.31 ([#2072](https://github.com/fuf-stack/pixels/issues/2072)) ([aa375b9](https://github.com/fuf-stack/pixels/commit/aa375b95db943623bf8e22eb1e0e00b599090f77))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/uniform bumped to 1.33.1
+
 ## [1.1.4](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.3...megapixels-v1.1.4) (2026-12-13)
 
 
