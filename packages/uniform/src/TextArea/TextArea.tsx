@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import type { InputValueTransform } from '../hooks/useInputValueTransform';
 import type { ClassName } from './textAreaVariants';
 
-import { useInputValueDebounce } from '../hooks/useInputValueDebounce';
 import useUniformField from '../hooks/useUniformField/useUniformField';
 import TextAreaControl from './subcomponents/TextAreaControl';
 
@@ -51,24 +50,16 @@ const TextArea = ({
 }: TextAreaProps) => {
   const { field } = useUniformField({
     ...uniformProps,
-    name,
-    placeholder,
-  });
-
-  // debounce form updates, flush pending edits on blur
-  const { value, onChange, onBlur } = useInputValueDebounce({
     debounceDelay,
     name,
-    onBlur: field.onBlur,
-    onChange: field.onChange,
-    value: field.value,
+    placeholder,
   });
 
   return (
     <TextAreaControl
       className={className}
       endContent={endContent}
-      field={{ ...field, onBlur, onChange, value }}
+      field={field}
       placeholder={placeholder}
       startContent={startContent}
     />

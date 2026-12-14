@@ -302,12 +302,12 @@ export const WithValueTransform: Story = {
     endContent: '🤡',
     transform: {
       toDisplayValue: (value) => {
-        // Remove emoji for display
-        return String(value).replace('🤡', '').trim();
+        // remove only the suffix added for storage
+        return String(value ?? '').replace(/ ?🤡$/, '');
       },
       toFormValue: (value: string) => {
-        // Always add clown emoji to form value
-        return `${value.trim()} 🤡`.trim();
+        // keep spaces while typing so the next word stays separated
+        return `${value} 🤡`.trimStart();
       },
     },
   },

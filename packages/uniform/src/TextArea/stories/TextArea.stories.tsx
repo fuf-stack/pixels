@@ -10,6 +10,7 @@ import { StylingProvider } from '@fuf-stack/pixels/StylingProvider';
 import { string, veto } from '@fuf-stack/veto';
 
 import Form from '../../Form';
+import { useFormContext } from '../../hooks/useFormContext';
 import SubmitButton from '../../SubmitButton';
 import TextArea from '../TextArea';
 
@@ -277,5 +278,50 @@ export const WithValueTransform: Story = {
         expect.anything(),
       );
     });
+  },
+};
+
+const StoredText = () => {
+  const { watch } = useFormContext();
+  return (
+    <output aria-label="Stored value">{String(watch('message') ?? '')}</output>
+  );
+};
+
+export const DebouncedTransform: Story = {
+  args: {
+    debounceDelay: 3000,
+    label: 'Message',
+    name: 'message',
+    transform: {
+      toDisplayValue: (value) => {
+        return String(value ?? '');
+      },
+      toFormValue: (value) => {
+        return value.toLowerCase();
+      },
+    },
+  },
+  render: (args) => {
+    return (
+      <>
+        <TextArea {...args} />
+        <div className="flex gap-2">
+          <span>Stored value</span>
+          <StoredText />
+        </div>
+      </>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const textarea = canvas.getByRole('textbox', { name: 'Message' });
+    const stored = canvas.getByLabelText('Stored value');
+
+    await userEvent.type(textarea, 'HeLLo');
+    await expect(textarea).toHaveValue('hello');
+    await expect(stored).toBeEmptyDOMElement();
+    await userEvent.tab();
+    await expect(stored).toHaveTextContent('hello');
   },
 };

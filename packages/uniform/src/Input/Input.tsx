@@ -2,7 +2,6 @@ import type { InputHTMLAttributes, ReactNode } from 'react';
 import type { InputValueTransform } from '../hooks/useInputValueTransform';
 import type { ClassName } from './inputVariants';
 
-import { useInputValueDebounce } from '../hooks/useInputValueDebounce';
 import useUniformField from '../hooks/useUniformField/useUniformField';
 import InputControl from './subcomponents/InputControl';
 
@@ -67,21 +66,12 @@ const Input = ({
   type = undefined,
   ...uniformProps
 }: InputProps) => {
-  const { field, formReset } = useUniformField({
+  const { clearValue, field, formReset } = useUniformField({
     ...uniformProps,
+    debounceDelay,
     name,
     placeholder,
     type,
-  });
-
-  // debounce form updates, flush pending edits on blur
-  const { value, onChange, onBlur, clear } = useInputValueDebounce({
-    debounceDelay,
-    emptyValue: '',
-    name,
-    onBlur: field.onBlur,
-    onChange: field.onChange,
-    value: field.value,
   });
 
   return (
@@ -91,10 +81,10 @@ const Input = ({
       className={className}
       clearable={clearable}
       endContent={endContent}
-      field={{ ...field, onBlur, onChange, value }}
+      field={field}
       hidePasswordToggle={hidePasswordToggle}
       onClear={onClear}
-      onReset={clear}
+      onReset={clearValue}
       placeholder={placeholder}
       size={size}
       startContent={startContent}

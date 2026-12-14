@@ -12,6 +12,7 @@ import FieldCopyTestIdButton from '../../partials/FieldCopyTestIdButton';
 import FieldValidationError from '../../partials/FieldValidationError';
 import { useController } from '../useController/useController';
 import { useFormContext } from '../useFormContext/useFormContext';
+import { useInputValueDebounce } from '../useInputValueDebounce/useInputValueDebounce';
 import { useInputValueTransform } from '../useInputValueTransform/useInputValueTransform';
 
 /**
@@ -19,6 +20,9 @@ import { useInputValueTransform } from '../useInputValueTransform/useInputValueT
  *
  * Converts stored values for display and edited values back to form values
  * through `transform`, with automatic number conversion for numeric inputs
+ *
+ * With `debounceDelay`, edits show immediately while form updates wait for the
+ * delay or blur; `transform` applies to the displayed value right away
  *
  * Reveals validation errors after editing a nonempty value, blur or submission,
  * keeping pristine fields quiet. Debounces invalid-state changes to avoid
@@ -43,6 +47,7 @@ const useUniformField = <
   const {
     name,
     ariaLabel: customAriaLabel,
+    debounceDelay,
     disabled = false,
     description,
     isArrayValue = false,
@@ -103,20 +108,31 @@ const useUniformField = <
     ref,
   } = controllerField;
 
-  // convert between stored form values and displayed values
   const { toDisplayValue, toFormValue } = useInputValueTransform<TDisplay>({
     transform,
     type,
   });
 
-  const transformedValue = toDisplayValue(fieldValue);
-  const transformedOnChange = (eventOrValue: TDisplay | React.ChangeEvent) => {
-    // accept native events as well as direct values
+  // queue the stored value so a lossy display transform cannot change the commit
+  const debounced = useInputValueDebounce({
+    debounceDelay: debounceDelay ?? 0,
+    emptyValue: null,
+    name,
+    onBlur,
+    onChange: fieldOnChange,
+    value: fieldValue,
+  });
+  const isDebounced = (debounceDelay ?? 0) > 0;
+  const boundOnBlur = isDebounced ? debounced.onBlur : onBlur;
+  // an explicit zero still validates on commit, other fields keep controller timing
+  const updateValue =
+    debounceDelay === undefined ? fieldOnChange : debounced.onChange;
+  const boundValue = toDisplayValue(debounced.value);
+  const boundOnChange = (eventOrValue: TDisplay | React.ChangeEvent) => {
     const displayValue =
       (eventOrValue as React.ChangeEvent<HTMLInputElement>)?.target?.value ??
       eventOrValue;
-    const formValue = toFormValue(displayValue as TDisplay);
-    fieldOnChange(formValue);
+    updateValue(toFormValue(displayValue as TDisplay));
   };
 
   const defaultValue = (getValues() as Record<string, unknown>)?.[
@@ -171,16 +187,17 @@ const useUniformField = <
     invalid,
     label: labelNode,
     name: controllerField.name,
-    onBlur,
-    onChange: transformedOnChange,
+    onBlur: boundOnBlur,
+    onChange: boundOnChange,
     readOnly,
     ref,
     required,
     testId,
-    value: transformedValue,
+    value: boundValue,
   };
 
   return {
+    clearValue: debounced.clear,
     control,
     debugMode,
     field,
