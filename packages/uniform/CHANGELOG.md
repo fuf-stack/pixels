@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.33.1](https://github.com/fuf-stack/pixels/compare/uniform-v1.33.0...uniform-v1.33.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **uniform:** preserve validation and cancel superseded debounced edits ([2785c90](https://github.com/fuf-stack/pixels/commit/2785c903dff59e6cbafa0c9509f1de07ef9eb5dc))
+* **uniform:** transform edits immediately and debounce only form writes ([232608e](https://github.com/fuf-stack/pixels/commit/232608ee168d0b10e2b5bf62678b00fe57f513be))
+* **uniform:** transform edits immediately and debounce only form writes ([346c443](https://github.com/fuf-stack/pixels/commit/346c4435bcf518bd4f64c05878282b52a932c35f))
+
 ## [1.33.0](https://github.com/fuf-stack/pixels/compare/uniform-v1.32.0...uniform-v1.33.0) (2026-12-13)
 
 
