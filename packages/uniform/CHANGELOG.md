@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.0.0-next.12](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.11...uniform-v2.0.0-next.12) (2026-12-14)
+
+
+### Features
+
+* **uniform:** support description help text in all fields ([16e17c1](https://github.com/fuf-stack/pixels/commit/16e17c102099e1e4c5a06d28f4bfa9be814a6016))
+* **uniform:** support description help text in FieldCard and FieldArray ([30f484f](https://github.com/fuf-stack/pixels/commit/30f484fe0443cb4ac1100aae1052c222bb56f679))
+
+
+### Bug Fixes
+
+* **uniform:** keep field descriptions visible above validation errors ([c57d4a7](https://github.com/fuf-stack/pixels/commit/c57d4a7c373c9428baae8122cc0435b784795fa6))
+* **uniform:** link Select descriptions in read-only mode ([ff53f8b](https://github.com/fuf-stack/pixels/commit/ff53f8bd9218a354723287bb0b4185a9d853f70c))
+* **uniform:** preserve validation and cancel superseded debounced edits ([e93fc09](https://github.com/fuf-stack/pixels/commit/e93fc09a3cee631ca209fb425d14057bfb700a34))
+* **uniform:** transform edits immediately and debounce only form writes ([0edc4e2](https://github.com/fuf-stack/pixels/commit/0edc4e205b65805bfbb84b930fcdb5ddaa5096d9))
+* **uniform:** transform edits immediately and debounce only form writes ([173e37d](https://github.com/fuf-stack/pixels/commit/173e37db443480ec688235c7336a0fa88ce6b3f4))
+
 ## [2.0.0-next.11](https://github.com/fuf-stack/pixels/compare/uniform-v2.0.0-next.10...uniform-v2.0.0-next.11) (2026-12-11)
 
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0-next.11](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.10...atelier-v1.0.0-next.11) (2026-12-14)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/uniform bumped to 2.0.0-next.12
+  * devDependencies
+    * @fuf-stack/megapixels bumped to 2.0.0-next.10
+
 ## [1.0.0-next.10](https://github.com/fuf-stack/pixels/compare/atelier-v1.0.0-next.9...atelier-v1.0.0-next.10) (2026-12-11)
 
 
