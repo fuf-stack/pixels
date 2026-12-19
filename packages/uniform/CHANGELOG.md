@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.33.2](https://github.com/fuf-stack/pixels/compare/uniform-v1.33.1...uniform-v1.33.2) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.2
+    * @fuf-stack/pixels bumped to 1.15.3
+
 ## [1.33.1](https://github.com/fuf-stack/pixels/compare/uniform-v1.33.0...uniform-v1.33.1) (2026-12-14)
 
 
