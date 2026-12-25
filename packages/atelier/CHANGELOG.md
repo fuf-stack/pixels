@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.5](https://github.com/fuf-stack/pixels/compare/atelier-v0.4.4...atelier-v0.4.5) (2026-12-25)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.2
+    * @fuf-stack/pixels bumped to 1.15.3
+
 ## [0.4.4](https://github.com/fuf-stack/pixels/compare/atelier-v0.4.3...atelier-v0.4.4) (2026-12-07)
 
 
