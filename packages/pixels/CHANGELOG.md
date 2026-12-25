@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.15.3](https://github.com/fuf-stack/pixels/compare/pixels-v1.15.2...pixels-v1.15.3) (2026-12-25)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.2
+
 ## [1.15.2](https://github.com/fuf-stack/pixels/compare/pixels-v1.15.1...pixels-v1.15.2) (2026-12-07)
 
 
