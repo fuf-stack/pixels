@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.1.6](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.5...megapixels-v1.1.6) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @tanstack/react-virtual to v3.14.32 ([#2088](https://github.com/fuf-stack/pixels/issues/2088)) ([a3294d7](https://github.com/fuf-stack/pixels/commit/a3294d7f34eee8a0d1eeab9ff460394d9074f2c4))
+* **deps:** update dependency @tanstack/react-virtual to v3.14.33 ([#2102](https://github.com/fuf-stack/pixels/issues/2102)) ([d6ef74e](https://github.com/fuf-stack/pixels/commit/d6ef74eadc0d69007853e264df69a4ddd17bc53d))
+* **deps:** update dependency @tanstack/react-virtual to v3.14.34 ([#2108](https://github.com/fuf-stack/pixels/issues/2108)) ([2b7a5a1](https://github.com/fuf-stack/pixels/commit/2b7a5a1086627dba9adcd9a3ad5a211111212b44))
+* **deps:** update dependency @tanstack/react-virtual to v3.15.0 ([#2114](https://github.com/fuf-stack/pixels/issues/2114)) ([7aa9fe4](https://github.com/fuf-stack/pixels/commit/7aa9fe467b94b066a33ac9279c5acdd4f06a3a0b))
+* **deps:** update dependency @tanstack/react-virtual to v3.15.1 ([#2118](https://github.com/fuf-stack/pixels/issues/2118)) ([0dcb590](https://github.com/fuf-stack/pixels/commit/0dcb5905a4aa676912e70459ab9021a3e2e5cde5))
+* **deps:** update dependency @tanstack/react-virtual to v3.15.2 ([#2119](https://github.com/fuf-stack/pixels/issues/2119)) ([b43e9bf](https://github.com/fuf-stack/pixels/commit/b43e9bf2e3b874df20b4f50ab667369e3a33b2d1))
+* **deps:** update dependency @tanstack/react-virtual to v3.15.3 ([#2123](https://github.com/fuf-stack/pixels/issues/2123)) ([27c8f6e](https://github.com/fuf-stack/pixels/commit/27c8f6e9e06c2c18c9a5e59cb75bf141b832449a))
+* **deps:** update dependency @tanstack/react-virtual to v3.15.4 ([#2129](https://github.com/fuf-stack/pixels/issues/2129)) ([dc88b29](https://github.com/fuf-stack/pixels/commit/dc88b2927fe079296ec95c258097b110e8a7e11d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.2
+    * @fuf-stack/pixels bumped to 1.15.3
+    * @fuf-stack/uniform bumped to 1.33.2
+
 ## [1.1.5](https://github.com/fuf-stack/pixels/compare/megapixels-v1.1.4...megapixels-v1.1.5) (2026-12-14)
 
 
