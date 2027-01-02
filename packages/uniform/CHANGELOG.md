@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.33.2](https://github.com/fuf-stack/pixels/compare/uniform-v1.33.1...uniform-v1.33.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency react-hook-form to v7.93.0 ([#2091](https://github.com/fuf-stack/pixels/issues/2091)) ([57aa324](https://github.com/fuf-stack/pixels/commit/57aa3244f80735272d512829a80f78dca454e08d))
+* **deps:** update dependency react-hook-form to v7.94.0 ([#2132](https://github.com/fuf-stack/pixels/issues/2132)) ([8812bb4](https://github.com/fuf-stack/pixels/commit/8812bb4156ce7a85bd55a0187ae8b7a168e798ce))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @fuf-stack/pixel-utils bumped to 1.5.2
+    * @fuf-stack/pixels bumped to 1.15.3
+
 ## [1.33.1](https://github.com/fuf-stack/pixels/compare/uniform-v1.33.0...uniform-v1.33.1) (2026-12-14)
 
 
